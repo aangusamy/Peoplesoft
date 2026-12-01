@@ -1,145 +1,74 @@
-"use client";
+import { ArrowRight, FileText, Mail } from "lucide-react";
+import { products } from "@/lib/products";
+import { Wordmark } from "./Navbar";
 
-import { motion } from "framer-motion";
-import { Zap, Mail } from "lucide-react";
-
-const navLinks = [
-  { label: "Tools", href: "#tools" },
-  { label: "Architecture", href: "#architecture" },
-  { label: "Use Cases", href: "#use-cases" },
-  { label: "Roadmap", href: "#roadmap" },
-];
+const papers = ["PScode Technical Red Paper", "PScode Technical Whitepaper", "PeopleSoft AI Studio Red Paper"];
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-white/8 bg-black/40 backdrop-blur-sm overflow-hidden">
-      {/* Background glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-purple-900/10 rounded-full blur-[80px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* CTA strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16 pb-16 border-b border-white/8"
-        >
-          <h3 className="text-2xl sm:text-3xl font-black text-white mb-4">
-            Ready to bring AI to{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
-              your enterprise?
-            </span>
-          </h3>
-          <p className="text-gray-400 mb-8 max-w-xl mx-auto">
-            PeopleSoft AI Studio is open source and ready to deploy. Start connecting your systems
-            with AI today.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <span className="group relative flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-white overflow-hidden cursor-default select-none">
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-600 opacity-60" />
-              <span className="relative">Open Source — Code Coming Soon</span>
-            </span>
+    <footer
+      id="contact"
+      className="bg-ink text-paper"
+      // Footer stays dark in both themes.
+      style={{ ["--ink" as string]: "14 15 18", ["--paper" as string]: "236 233 226", ["--accent" as string]: "255 112 72", ["--accent-ink" as string]: "20 22 26" }}
+    >
+      <div className="mx-auto max-w-page px-4 py-20 sm:px-6">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-serif text-5xl leading-[1.02] tracking-tight sm:text-6xl">
+              See it on <em className="text-accent">your</em> PeopleSoft.
+            </h2>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-paper/65">
+              We&apos;ll walk through the tools that fit your team — developers, upgrade leads or admins — on a
+              demo environment or your own.
+            </p>
             <a
-              href="mailto:contact@example.com"
-              className="flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-gray-300 border border-white/15 hover:border-white/30 hover:text-white hover:bg-white/5 transition-all duration-300"
+              href="mailto:contact@example.com?subject=PeopleSoft%20AI%20Studio%20demo"
+              className="group mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-accent-ink transition-opacity hover:opacity-90"
             >
-              <Mail className="w-4 h-4" />
-              Contact Us
+              <Mail className="h-4 w-4" /> Request a demo
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </a>
           </div>
-        </motion.div>
-
-        {/* Footer grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 items-start">
-          {/* Brand */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <div className="relative w-8 h-8 flex items-center justify-center">
-                <div className="absolute inset-0 bg-purple-600/30 rounded-lg blur-sm" />
-                <Zap className="relative w-4 h-4 text-purple-400" />
-              </div>
-              <span className="font-bold text-sm">
-                <span className="text-white">PeopleSoft</span>{" "}
-                <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-                  AI Studio
-                </span>
-              </span>
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-paper/15 p-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-paper/55">Technical papers · on request</div>
+              <ul className="mt-4 space-y-3">
+                {papers.map((t) => (
+                  <li key={t} className="flex items-center gap-3 text-[15px]">
+                    <FileText className="h-4 w-4 shrink-0 text-accent" /> {t}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p className="text-gray-500 text-sm leading-relaxed">
-              The AI Gateway for PeopleSoft and Enterprise Systems. Connect. Analyze. Automate.
-            </p>
-          </motion.div>
-
-          {/* Nav links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="sm:text-center"
-          >
-            <div className="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-4">
-              Navigation
-            </div>
-            <nav className="flex flex-col gap-2.5">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="text-sm text-gray-400 hover:text-purple-300 transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-          </motion.div>
-
-          {/* Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="sm:text-right"
-          >
-            <div className="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-4">
-              Links
-            </div>
-            <div className="flex flex-col gap-2.5">
-              <span className="flex items-center gap-2 text-sm text-gray-500 cursor-default select-none sm:justify-end">
-                GitHub — Code Coming Soon
-              </span>
-              <a
-                href="mailto:contact@example.com"
-                className="flex items-center gap-2 text-sm text-gray-400 hover:text-purple-300 transition-colors sm:justify-end"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                Get in Touch
-              </a>
-            </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-12 pt-8 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-600">
-          <span>© {new Date().getFullYear()} PeopleSoft AI Studio. Open Source.</span>
-          <span className="flex items-center gap-1.5 flex-wrap justify-center sm:justify-end">
-            Built by{" "}
-            <span className="text-purple-400 font-semibold">Velu Angusamy</span>
-            <span className="text-gray-700 mx-1">·</span>
-            <span className="text-gray-500">Technical Architect — PeopleSoft HCM & AI</span>
-            <span className="text-gray-700 mx-1">·</span>
-            Contributor{" "}
-            <span className="text-cyan-400 font-semibold">Dhaksith Abhimanyu</span>
-            <span className="text-gray-700 mx-1">·</span>
-            <span className="text-gray-500">Founder — Abhimanyu Intelligence</span>
-          </span>
+        <div className="mt-16 grid gap-10 border-t border-paper/15 pt-10 sm:grid-cols-3">
+          <div>
+            <Wordmark inverted />
+            <p className="mt-3 text-sm leading-relaxed text-paper/55">The modern toolchain for PeopleSoft.</p>
+          </div>
+          <div>
+            <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-paper/55">Products</div>
+            <ul className="grid grid-cols-2 gap-2 text-sm">
+              {products.map((p) => (
+                <li key={p.id}>
+                  <a href={`#p-${p.id}`} className="text-paper/75 hover:text-paper">{p.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="text-sm leading-relaxed text-paper/65">
+            <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-paper/55">People</div>
+            <p><span className="font-medium text-paper">Velu Angusamy</span> — Technical Architect, PeopleSoft HCM &amp; AI</p>
+            <p className="mt-2"><span className="font-medium text-paper">Dhaksith Abhimanyu</span> — Contributor · Founder, Abhimanyu Intelligence</p>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-2 border-t border-paper/15 pt-6 text-xs text-paper/45 sm:flex-row sm:justify-between">
+          <span>© {new Date().getFullYear()} PeopleSoft AI Studio</span>
+          <span>PeopleSoft is a trademark of Oracle. Not affiliated with or endorsed by Oracle.</span>
         </div>
       </div>
     </footer>

@@ -1,165 +1,98 @@
 "use client";
 
-import { motion, type TargetAndTransition, type Transition } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 40 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] },
-});
+const facts = [
+  { value: "6", label: "tools, one suite" },
+  { value: "0", label: "delivered objects rewritten" },
+  { value: "0 / 6,000", label: "checker false positives on delivered PeopleCode" },
+  { value: "4", label: "AI providers — bring your own" },
+];
 
-function AnimatedBlob({
-  className,
-  animate,
-  transition,
-}: {
-  className: string;
-  animate: TargetAndTransition;
-  transition: Transition;
-}) {
+function EditorMock() {
   return (
-    <motion.div
-      className={`absolute rounded-full blur-[120px] pointer-events-none ${className}`}
-      animate={animate}
-      transition={transition}
-    />
+    <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_30px_60px_-30px_rgb(0_0_0/0.35)]">
+      <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+        <div className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-line" />
+          <span className="h-2.5 w-2.5 rounded-full bg-line" />
+          <span className="h-2.5 w-2.5 rounded-full bg-line" />
+        </div>
+        <span className="font-mono text-[11px] text-muted">JOB_DATA.GBL · SavePreChange</span>
+        <span className="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-accent">Review</span>
+      </div>
+      <pre className="overflow-x-auto px-4 py-4 font-mono text-[12px] leading-6 sm:text-[12.5px]">
+        <code>
+          <span className="text-muted">1 </span> <span className="text-accent">Local</span> Rowset &amp;rs = GetLevel0()(1).GetRowset(Scroll.JOB);{"\n"}
+          <span className="text-muted">2 </span> <span className="text-accent">For</span> &amp;i = 1 <span className="text-accent">To</span> &amp;rs.ActiveRowCount{"\n"}
+          <span className="text-muted">3 </span>    <span className="squiggle">SQLExec(&quot;SELECT DESCR FROM PS_DEPT_TBL ...&quot;,</span>{"\n"}
+          <span className="text-muted">4 </span>       &amp;rs(&amp;i).JOB.DEPTID.Value, &amp;descr);{"\n"}
+          <span className="text-muted">5 </span> <span className="text-accent">End-For</span>;
+        </code>
+      </pre>
+      <div className="mx-4 mb-4 rounded-lg border border-accent/30 bg-accent/[0.06] p-3">
+        <div className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-accent">PSiQ · line 3</div>
+        <p className="text-[13px] leading-relaxed">
+          SQLExec inside the loop runs once per row. Read the departments once before the loop, or join
+          the prompt table.
+        </p>
+        <div className="mt-2.5 flex gap-2 font-mono text-[11px]">
+          <span className="rounded bg-ink px-2 py-1 text-paper">Change → diff</span>
+          <span className="rounded border border-line px-2 py-1 text-muted">Ask why</span>
+        </div>
+      </div>
+    </div>
   );
 }
 
 export default function Hero() {
+  const reduce = useReducedMotion();
+  const anim = (d: number) =>
+    reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay: d } };
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
-      {/* Animated background blobs */}
-      <AnimatedBlob
-        className="w-[600px] h-[600px] bg-purple-600/20 -top-32 -left-32"
-        animate={{ x: [0, 60, 0], y: [0, 40, 0], scale: [1, 1.1, 1] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <AnimatedBlob
-        className="w-[500px] h-[500px] bg-blue-600/15 top-1/3 -right-20"
-        animate={{ x: [0, -50, 0], y: [0, 60, 0], scale: [1, 1.15, 1] }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-      />
-      <AnimatedBlob
-        className="w-[400px] h-[400px] bg-cyan-500/10 -bottom-20 left-1/3"
-        animate={{ x: [0, 40, 0], y: [0, -30, 0], scale: [1, 1.2, 1] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 4 }}
-      />
-
-      {/* Grid overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-          backgroundSize: "60px 60px",
-        }}
-      />
-
-      {/* Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
-        {/* Badge */}
-        <motion.div {...fadeUp(0.1)} className="inline-flex items-center gap-2 mb-8">
-          <div className="flex items-center gap-2 px-4 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 backdrop-blur-sm">
-            <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-            <span className="text-xs font-medium text-purple-300 tracking-wider uppercase">
-              AI Gateway for Enterprise
-            </span>
-            <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-          </div>
-        </motion.div>
-
-        {/* Main headline */}
-        <motion.h1
-          {...fadeUp(0.2)}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-none mb-4"
-        >
-          <span className="text-white">PeopleSoft</span>
-          <br />
-          <span className="bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
-            AI Studio
-          </span>
-        </motion.h1>
-
-        {/* Subtext */}
-        <motion.p
-          {...fadeUp(0.35)}
-          className="text-lg sm:text-xl md:text-2xl text-gray-400 font-medium mt-6 mb-3"
-        >
-          AI Gateway for Enterprise Systems
-        </motion.p>
-
-        {/* Tagline */}
-        <motion.div {...fadeUp(0.45)} className="flex items-center justify-center gap-2 mb-10">
-          {["Connect.", "Analyze.", "Automate."].map((word, i) => (
-            <span key={word}>
-              <span
-                className={`text-base sm:text-lg font-semibold ${
-                  i === 0
-                    ? "text-purple-400"
-                    : i === 1
-                    ? "text-blue-400"
-                    : "text-cyan-400"
-                }`}
-              >
-                {word}
-              </span>
-              {i < 2 && <span className="mx-1 text-gray-600">·</span>}
-            </span>
-          ))}
-        </motion.div>
-
-        {/* Description */}
-        <motion.p
-          {...fadeUp(0.55)}
-          className="max-w-2xl mx-auto text-gray-500 text-base sm:text-lg leading-relaxed mb-10"
-        >
-          The central MCP-style gateway that connects AI models to PeopleSoft and enterprise
-          systems. Built for developers, enterprise architects, and teams who demand more.
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div
-          {...fadeUp(0.65)}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <a
-            href="#tools"
-            className="group relative flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-white overflow-hidden transition-all duration-300 hover:scale-105"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-600 opacity-90 group-hover:opacity-100 transition-opacity" />
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-600 blur-xl opacity-40 group-hover:opacity-70 transition-opacity" />
-            <span className="relative">Explore Tools</span>
-            <ArrowRight className="relative w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
-
-          <span className="flex items-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-gray-500 border border-white/10 cursor-default select-none text-sm">
-            Open Source — Code Coming Soon
-          </span>
-        </motion.div>
-
-        {/* Stats */}
-        <motion.div
-          {...fadeUp(0.8)}
-          className="mt-20 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-16"
-        >
-          {[
-            { value: "6+", label: "AI Tools" },
-            { value: "MCP", label: "Gateway Protocol" },
-            { value: "100%", label: "Open Source" },
-          ].map((stat) => (
-            <div key={stat.label} className="text-center">
-              <div className="text-2xl sm:text-3xl font-black bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-                {stat.value}
-              </div>
-              <div className="text-xs text-gray-500 mt-1 uppercase tracking-widest">{stat.label}</div>
-            </div>
-          ))}
+    <section id="top" className="relative overflow-hidden">
+      <div aria-hidden className="grid-bg pointer-events-none absolute inset-0" />
+      <div className="relative mx-auto grid max-w-page gap-14 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-12 lg:pt-24">
+        <div className="min-w-0 lg:col-span-7">
+          <motion.div {...anim(0)} className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" /> AI-native tools for PeopleSoft
+          </motion.div>
+          <motion.h1 {...anim(0.05)} className="font-serif text-[clamp(3rem,8vw,6.2rem)] leading-[0.95] tracking-tight">
+            The modern toolchain for <em className="text-accent">PeopleSoft.</em>
+          </motion.h1>
+          <motion.p {...anim(0.12)} className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
+            Build in the browser. Review PeopleCode with AI inside App Designer. Retrofit Oracle updates three
+            ways. Diagnose a slow system like a doctor. Give every user a modern PeopleSoft — all without
+            rewriting a single delivered object.
+          </motion.p>
+          <motion.div {...anim(0.18)} className="mt-9 flex flex-wrap gap-3">
+            <a href="#suite" className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-accent-ink transition-opacity hover:opacity-90">
+              Explore the suite <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a href="#principles" className="inline-flex items-center rounded-full border border-line bg-surface px-6 py-3 font-medium transition-colors hover:border-ink/40">
+              How we keep it safe
+            </a>
+          </motion.div>
+        </div>
+        <motion.div {...anim(0.25)} className="min-w-0 lg:col-span-5 lg:pt-6">
+          <EditorMock />
         </motion.div>
       </div>
-
-      {/* Bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0a0a0f] to-transparent pointer-events-none" />
+      <div className="relative border-y border-line">
+        <dl className="mx-auto grid max-w-page grid-cols-2 gap-px bg-line lg:grid-cols-4">
+          {facts.map((f) => (
+            <div key={f.label} className="bg-surface px-4 py-6 sm:px-6">
+              <dt className="sr-only">{f.label}</dt>
+              <dd>
+                <div className="font-serif text-3xl tracking-tight sm:text-4xl">{f.value}</div>
+                <div className="mt-1 text-sm text-muted">{f.label}</div>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

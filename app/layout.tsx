@@ -1,40 +1,33 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "PeopleSoft AI Studio — AI Gateway for Enterprise Systems",
+  title: "PeopleSoft AI Studio",
   description:
-    "The AI Gateway (MCP) for PeopleSoft and Enterprise Systems. Connect, analyze, and automate your enterprise workflows with cutting-edge AI.",
-  keywords: [
-    "PeopleSoft",
-    "AI Studio",
-    "MCP Gateway",
-    "Enterprise AI",
-    "AI Automation",
-    "PeopleCode",
-  ],
+    "A suite of AI-native tools for PeopleSoft: build in the browser, review PeopleCode with AI, retrofit upgrades, diagnose slow systems and modernize the user experience.",
+  keywords: ["PeopleSoft", "PeopleCode", "AI", "App Designer", "PUM upgrade", "Fluid", "psadmin"],
   openGraph: {
     title: "PeopleSoft AI Studio",
-    description: "AI Gateway for Enterprise Systems — Connect. Analyze. Automate.",
+    description: "The modern toolchain for PeopleSoft.",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="bg-[#0a0a0f] text-white antialiased">{children}</body>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

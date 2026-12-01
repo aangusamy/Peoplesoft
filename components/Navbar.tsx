@@ -1,136 +1,99 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Zap } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 
-const navLinks = [
-  { label: "Tools", href: "#tools" },
-  { label: "Architecture", href: "#architecture" },
-  { label: "Use Cases", href: "#use-cases" },
+const links = [
+  { label: "Suite", href: "#suite" },
+  { label: "Products", href: "#products" },
+  { label: "Principles", href: "#principles" },
   { label: "Roadmap", href: "#roadmap" },
 ];
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [showNotice, setShowNotice] = useState(false);
-
-  const handleGithubClick = () => {
-    setShowNotice(true);
-    setTimeout(() => setShowNotice(false), 2500);
-  };
-
+function useTheme() {
+  const [dark, setDark] = useState(false);
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("theme");
+    } catch {}
+    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    const isDark =
+      saved === "dark" || (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    setDark(isDark);
   }, []);
+  const toggle = () => {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+    setDark(!dark);
+  };
+  return { dark, toggle };
+}
+
+export function Wordmark({ inverted = false }: { inverted?: boolean }) {
+  return (
+    <a href="#top" className="flex items-center gap-2.5">
+      <span aria-hidden className={`grid h-7 w-7 place-items-center rounded-[6px] font-mono text-[11px] font-bold ${inverted ? "bg-paper text-ink" : "bg-ink text-paper"}`}>
+        PS
+      </span>
+      <span className={`text-[15px] font-semibold tracking-tight ${inverted ? "text-paper" : ""}`}>
+        PeopleSoft <span className="font-serif text-[18px] font-normal italic text-accent">AI Studio</span>
+      </span>
+    </a>
+  );
+}
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const { dark, toggle } = useTheme();
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-black/60 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.4)]"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-2 group">
-            <div className="relative w-8 h-8 flex items-center justify-center">
-              <div className="absolute inset-0 bg-purple-600/30 rounded-lg blur-sm group-hover:bg-purple-500/50 transition-all duration-300" />
-              <Zap className="relative w-4 h-4 text-purple-400" />
-            </div>
-            <span className="font-bold text-sm tracking-tight">
-              <span className="text-white">PeopleSoft</span>{" "}
-              <span className="bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                AI Studio
-              </span>
-            </span>
-          </a>
-
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-sm text-gray-400 hover:text-white transition-colors duration-200 hover:text-purple-300"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* CTA */}
-          <div className="hidden md:flex items-center gap-3 relative">
-            <button
-              onClick={handleGithubClick}
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white border border-white/20 rounded-lg hover:border-purple-500/60 hover:bg-purple-500/10 transition-all duration-300"
-            >
-              Open Source
-            </button>
-            <AnimatePresence>
-              {showNotice && (
-                <motion.div
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  className="absolute top-12 right-0 z-50 whitespace-nowrap px-3 py-2 rounded-lg border border-white/15 bg-[#13131f] text-xs text-gray-300 shadow-xl"
-                >
-                  Open Source — Code Coming Soon
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Mobile Menu Button */}
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-page items-center justify-between px-4 sm:px-6">
+        <Wordmark />
+        <nav className="hidden items-center gap-8 md:flex">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="text-sm text-muted transition-colors hover:text-ink">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
           <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 text-gray-400 hover:text-white transition-colors"
-            aria-label="Toggle menu"
+            onClick={toggle}
+            aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+            className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:text-ink"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <a
+            href="#contact"
+            className="hidden rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-opacity hover:opacity-85 sm:inline-block"
+          >
+            Request a demo
+          </a>
+          <button
+            onClick={() => setOpen(!open)}
+            aria-label="Menu"
+            aria-expanded={open}
+            className="grid h-9 w-9 place-items-center rounded-full border border-line md:hidden"
+          >
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-black/90 backdrop-blur-xl border-b border-white/10"
-          >
-            <div className="px-4 py-4 space-y-3">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="block text-sm text-gray-400 hover:text-purple-300 transition-colors py-2"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <button
-                onClick={() => { setMobileOpen(false); handleGithubClick(); }}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white border border-white/20 rounded-lg w-full justify-center mt-2"
-              >
-                Open Source — Code Coming Soon
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+      {open && (
+        <nav className="border-t border-line bg-paper px-4 py-3 md:hidden">
+          {[...links, { label: "Request a demo", href: "#contact" }].map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block py-2.5 text-base">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
   );
 }

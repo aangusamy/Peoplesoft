@@ -2,90 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Colors are RGB triplets so Tailwind opacity modifiers work. */
 :root {
-  --background: #0a0a0f;
-  --foreground: #f8f8ff;
+  --paper: 245 243 238;
+  --surface: 252 251 248;
+  --ink: 20 22 26;
+  --muted: 92 96 104;
+  --line: 216 212 202;
+  --accent: 214 69 32;
+  --accent-ink: 255 255 255;
+  color-scheme: light;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: 16 17 20;
+    --surface: 24 26 30;
+    --ink: 236 233 226;
+    --muted: 156 158 164;
+    --line: 52 55 62;
+    --accent: 255 112 72;
+    --accent-ink: 20 22 26;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: 16 17 20;
+  --surface: 24 26 30;
+  --ink: 236 233 226;
+  --muted: 156 158 164;
+  --line: 52 55 62;
+  --accent: 255 112 72;
+  --accent-ink: 20 22 26;
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+::selection {
+  background: rgb(var(--accent) / 0.25);
 }
 
-::-webkit-scrollbar-track {
-  background: #0a0a0f;
+/* Faint blueprint grid used behind the hero. */
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(var(--line) / 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.55) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 30% 30%, black 20%, transparent 75%);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #8b5cf6;
-  border-radius: 3px;
+.squiggle {
+  text-decoration: underline wavy rgb(var(--accent));
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #7c3aed;
-}
-
-/* Gradient text utility */
-.gradient-text {
-  background: linear-gradient(135deg, #a78bfa, #60a5fa, #22d3ee);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Glow utilities */
-.glow-purple {
-  box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
-}
-
-.glow-blue {
-  box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
-}
-
-.glow-cyan {
-  box-shadow: 0 0 30px rgba(6, 182, 212, 0.4);
-}
-
-/* Glass card */
-.glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-}
-
-/* Noise texture overlay */
-.noise::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-  pointer-events: none;
-  opacity: 0.03;
-  z-index: 1;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
