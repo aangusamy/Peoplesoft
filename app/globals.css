@@ -2,39 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Colors are RGB triplets so Tailwind opacity modifiers work. */
 :root {
-  --paper: 245 243 238;
-  --surface: 252 251 248;
-  --ink: 20 22 26;
-  --muted: 92 96 104;
-  --line: 216 212 202;
-  --accent: 214 69 32;
-  --accent-ink: 255 255 255;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: 16 17 20;
-    --surface: 24 26 30;
-    --ink: 236 233 226;
-    --muted: 156 158 164;
-    --line: 52 55 62;
-    --accent: 255 112 72;
-    --accent-ink: 20 22 26;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --paper: 16 17 20;
-  --surface: 24 26 30;
-  --ink: 236 233 226;
-  --muted: 156 158 164;
-  --line: 52 55 62;
-  --accent: 255 112 72;
-  --accent-ink: 20 22 26;
   color-scheme: dark;
 }
 
@@ -44,29 +12,23 @@ html {
 }
 
 body {
-  background: rgb(var(--paper));
-  color: rgb(var(--ink));
+  background: #09090b;
+  color: #ededf0;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
 ::selection {
-  background: rgb(var(--accent) / 0.25);
+  background: rgba(59, 130, 246, 0.35);
 }
 
-/* Faint blueprint grid used behind the hero. */
-.grid-bg {
-  background-image:
-    linear-gradient(rgb(var(--line) / 0.55) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--line) / 0.55) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 30% 30%, black 20%, transparent 75%);
+.dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
-.squiggle {
-  text-decoration: underline wavy rgb(var(--accent));
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
+.fade-b {
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

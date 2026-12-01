@@ -1,26 +1,27 @@
 import type { Config } from "tailwindcss";
 
-const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
-
 const config: Config = {
   content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./lib/**/*.ts"],
   theme: {
     extend: {
       colors: {
-        paper: v("paper"),
-        surface: v("surface"),
-        ink: v("ink"),
-        muted: v("muted"),
-        line: v("line"),
-        accent: v("accent"),
-        "accent-ink": v("accent-ink"),
+        bg: "#09090b",
+        panel: "#111114",
+        raised: "#17171b",
+        edge: "#232329",
+        fg: "#ededf0",
+        dim: "#a1a1aa",
+        faint: "#6b6b75",
+        brand: { DEFAULT: "#3b82f6", soft: "#60a5fa" },
+        ok: "#4ade80",
+        warn: "#fbbf24",
+        bad: "#f87171",
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
       },
-      maxWidth: { page: "76rem" },
+      maxWidth: { page: "72rem" },
     },
   },
   plugins: [],

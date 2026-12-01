@@ -1,33 +1,26 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-
 export const metadata: Metadata = {
-  title: "PeopleSoft AI Studio",
+  metadataBase: new URL("https://www.peoplesoftaistudio.com"),
+  title: { default: "PeopleSoft AI Studio — modern tooling for PeopleSoft teams", template: "%s · PeopleSoft AI Studio" },
   description:
-    "A suite of AI-native tools for PeopleSoft: build in the browser, review PeopleCode with AI, retrofit upgrades, diagnose slow systems and modernize the user experience.",
-  keywords: ["PeopleSoft", "PeopleCode", "AI", "App Designer", "PUM upgrade", "Fluid", "psadmin"],
-  openGraph: {
-    title: "PeopleSoft AI Studio",
-    description: "The modern toolchain for PeopleSoft.",
-    type: "website",
-  },
+    "PScode, PSiQ, AI Studio, Upgrade Analyzer, psadmin Doctor and PSX: tools that bring a modern IDE, AI review, upgrade analysis and diagnostics to PeopleSoft.",
+  openGraph: { title: "PeopleSoft AI Studio", description: "Modern tooling for PeopleSoft teams.", type: "website" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
-      <body className="font-sans">{children}</body>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className="font-sans">
+        <Nav />
+        <main>{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
