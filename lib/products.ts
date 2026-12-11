@@ -451,6 +451,7 @@ export const products: Product[] = [
         title: "PSX overview",
         description: "The new homepage, Navigator, Ctrl+K search, Process Monitor and themes, on a live PeopleSoft system.",
         src: "/videos/psx-overview.mp4",
+        captions: "/videos/psx-overview.vtt",
         duration: "1:43",
         posterAt: 11,
       },

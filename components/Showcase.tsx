@@ -37,11 +37,13 @@ const psxMobile: Row = {
   videos: psxMobileVideo ? [psxMobileVideo] : [],
 };
 
-// PSX leads: it is the one people see and feel straight away. PSX Mobile follows it.
+// Pia leads, then PSX and PSX Mobile, then the rest in catalogue order.
+const pia = products.find((p) => p.id === "pia")!;
 const rows: Row[] = [
+  { ...pia, home: "pia" },
   { ...psx, home: "psx", videos: psx.videos?.filter((v) => v.id !== "psx-mobile") },
   psxMobile,
-  ...products.filter((p) => p.id !== "psx").map((p) => ({ ...p, home: p.id })),
+  ...products.filter((p) => p.id !== "psx" && p.id !== "pia").map((p) => ({ ...p, home: p.id })),
 ];
 
 /** The tools, one row each: the story, what it does and the proof on the left; the video, in a glass frame, on the right. */
