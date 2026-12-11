@@ -1,0 +1,569 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:05.396
+In part 1, we met PScode: a PeopleSoft development platform,
+
+2
+00:00:05.396 --> 00:00:07.541
+re-engineered for modern AI.
+
+3
+00:00:08.041 --> 00:00:13.497
+App Designer's tools, the AI assistant building a whole ticket, the SQR editor,
+
+4
+00:00:13.497 --> 00:00:15.017
+and the SQL developer.
+
+5
+00:00:16.117 --> 00:00:19.680
+If you haven't seen it yet, look for part 1 in my previous post.
+
+6
+00:00:21.880 --> 00:00:27.274
+This is part 2. Today, Claude Code builds PeopleSoft from outside PScode,
+
+7
+00:00:27.274 --> 00:00:32.077
+through MCP. Then, we'll go through every tool in the Tools menu.
+
+8
+00:00:34.577 --> 00:00:40.038
+App Designer is a desktop program with no API, so an AI tool can't plug into it.
+
+9
+00:00:40.538 --> 00:00:45.101
+At best, an AI reads the PeopleTools tables. It can't create a record,
+
+10
+00:00:45.101 --> 00:00:48.687
+a page or a program, and nothing checks what it writes.
+
+11
+00:00:49.487 --> 00:00:50.966
+PScode changes that.
+
+12
+00:00:50.966 --> 00:00:57.476
+Its MCP server lets an AI client like Claude Code read and write PeopleSoft definitions,
+
+13
+00:00:57.476 --> 00:01:00.879
+through PScode's checks and your own security.
+
+14
+00:01:02.779 --> 00:01:09.904
+PScode's MCP server is standard MCP, not a plug-in. So any MCP client can use it:
+
+15
+00:01:09.904 --> 00:01:17.030
+Claude Code, OpenAI's Codex, or GitHub Copilot. First, Claude Code. Later, Codex.
+
+16
+00:01:21.165 --> 00:01:26.277
+In PScode, open AI access, and create a personal token. It acts as you,
+
+17
+00:01:26.277 --> 00:01:28.653
+with your PeopleSoft permissions.
+
+18
+00:01:29.885 --> 00:01:35.282
+PScode gives you the command for Claude Code. The URL and the token are hidden here.
+
+19
+00:01:37.797 --> 00:01:42.256
+Paste it into Claude Code, and that's the whole setup. PScode is connected.
+
+20
+00:01:42.629 --> 00:01:49.026
+Claude Code now has 35 PScode tools. Tools that read: search, PeopleCode, where-used,
+
+21
+00:01:49.026 --> 00:01:54.219
+event flow and queries. And tools that write: fields, records, pages,
+
+22
+00:01:54.219 --> 00:01:56.176
+components and PeopleCode.
+
+23
+00:02:01.533 --> 00:02:06.558
+First, reading. Which PeopleCode runs when a user saves the location component,
+
+24
+00:02:06.558 --> 00:02:08.402
+and where is its record used?
+
+25
+00:02:09.776 --> 00:02:14.171
+Claude calls two PScode tools at once: event flow, and where-used.
+
+26
+00:02:14.521 --> 00:02:17.969
+In fifteen seconds, it has the save order, level by level,
+
+27
+00:02:17.969 --> 00:02:20.110
+and everything that uses the record.
+
+28
+00:02:26.000 --> 00:02:31.453
+Now, writing. In the same session, we ask for a small training enrollment tracker:
+
+29
+00:02:31.453 --> 00:02:35.643
+fields, a record, a page, a component, and SaveEdit PeopleCode.
+
+30
+00:02:35.993 --> 00:02:40.452
+And to show PScode's checks, we ask Claude to make two mistakes on purpose.
+
+31
+00:02:42.535 --> 00:02:48.028
+Mistake one. The record is sent before its new field exists. PScode refuses it:
+
+32
+00:02:48.028 --> 00:02:49.767
+the field does not exist.
+
+33
+00:02:50.117 --> 00:02:54.388
+So Claude creates the fields first, and sends the record again. Accepted.
+
+34
+00:02:54.388 --> 00:02:56.261
+Then the page and the component.
+
+35
+00:02:58.060 --> 00:03:02.924
+Mistake two. The SaveEdit program uses a field that isn't on the record.
+
+36
+00:03:02.924 --> 00:03:06.167
+PScode refuses it, and points at the exact line.
+
+37
+00:03:06.517 --> 00:03:10.378
+Claude corrects only that name, and the program is saved as a draft.
+
+38
+00:03:10.728 --> 00:03:16.163
+Finally, it checks its own work. All seven drafts pass. Nothing is in PeopleSoft yet:
+
+39
+00:03:16.163 --> 00:03:18.337
+the drafts wait for the developer.
+
+40
+00:03:23.847 --> 00:03:27.509
+Back in PScode, Claude's drafts are in their own project,
+
+41
+00:03:27.509 --> 00:03:29.308
+for the developer to review.
+
+42
+00:03:30.868 --> 00:03:35.044
+The fields, the record, the page, the component, and the PeopleCode,
+
+43
+00:03:35.044 --> 00:03:36.948
+exactly as Claude corrected it.
+
+44
+00:03:40.551 --> 00:03:44.003
+Then the developer pushes. PScode takes a backup first,
+
+45
+00:03:44.003 --> 00:03:47.015
+and saves everything through Oracle's own tools.
+
+46
+00:03:52.822 --> 00:03:57.213
+And in App Designer, the same project is there: everything Claude wrote,
+
+47
+00:03:57.213 --> 00:03:58.433
+saved in PeopleSoft.
+
+48
+00:04:05.010 --> 00:04:09.836
+Now Codex, on the same server. One command: codex mcp add,
+
+49
+00:04:09.836 --> 00:04:15.079
+with the URL and a token variable. Codex lists PScode, enabled.
+
+50
+00:04:15.429 --> 00:04:20.202
+A real Codex run reads what Claude Code built: what does its SaveEdit check,
+
+51
+00:04:20.202 --> 00:04:22.149
+and which page uses the record?
+
+52
+00:04:22.499 --> 00:04:28.828
+Codex calls seven PScode tools, and answers from PeopleSoft. Same tools, same checks,
+
+53
+00:04:28.828 --> 00:04:30.392
+whichever AI you use.
+
+54
+00:04:36.191 --> 00:04:41.223
+Now, the Tools menu. 18 tools, all live, on your own database. For each one:
+
+55
+00:04:41.223 --> 00:04:45.063
+what it does, an example, and whether App Designer has it.
+
+56
+00:04:46.213 --> 00:04:50.152
+Project files. Copy a project to a file, copy one from a file,
+
+57
+00:04:50.152 --> 00:04:54.283
+or compare a file with your database, through Oracle's own pside.
+
+58
+00:04:54.283 --> 00:04:57.968
+App Designer has these too. Here, they're in your browser.
+
+59
+00:05:01.365 --> 00:05:06.037
+Copy Project to File runs pside on the server, and hands you the project file.
+
+60
+00:05:07.159 --> 00:05:11.894
+Compare with a Project File checks every definition in it against the database.
+
+61
+00:05:11.894 --> 00:05:15.970
+All seven are the same. Copy from File imports, with a backup first.
+
+62
+00:05:18.790 --> 00:05:23.722
+The Project Completeness Check finds what a project needs, but doesn't contain,
+
+63
+00:05:23.722 --> 00:05:28.404
+like a record's index, or translate values. App Designer has no such check:
+
+64
+00:05:28.404 --> 00:05:30.651
+you find out in the target database.
+
+65
+00:05:34.420 --> 00:05:38.836
+Pick the project, and check. Our new project misses four definitions:
+
+66
+00:05:38.836 --> 00:05:44.212
+the record's index, and the three status values. One click adds them to the project.
+
+67
+00:05:45.362 --> 00:05:50.375
+Impact Analysis: everything a change touches. What if DEPTID gets longer?
+
+68
+00:05:50.375 --> 00:05:55.389
+App Designer lists references, but not what to rebuild, or what to check.
+
+69
+00:06:00.487 --> 00:06:06.446
+Name the field, and analyze. 910 tables to alter, 1,200 views to re-create,
+
+70
+00:06:06.446 --> 00:06:10.578
+almost 4,000 places in all, each with what to check.
+
+71
+00:06:11.728 --> 00:06:16.823
+The Class Browser: every application class, with its methods, properties and callers.
+
+72
+00:06:16.823 --> 00:06:20.240
+In App Designer, you open the package, and read the code.
+
+73
+00:06:24.496 --> 00:06:28.088
+Search a package, and pick a class: its methods, with their lines,
+
+74
+00:06:28.088 --> 00:06:30.591
+and for any method, the programs that call it.
+
+75
+00:06:31.741 --> 00:06:37.517
+The Code Quality Report checks PeopleCode like a senior reviewer: unused variables,
+
+76
+00:06:37.517 --> 00:06:40.927
+exceptions caught and ignored, SQL inside a loop.
+
+77
+00:06:40.927 --> 00:06:43.432
+App Designer only checks the syntax.
+
+78
+00:06:47.497 --> 00:06:51.880
+Run it on a project, or on all customized code: 203 programs,
+
+79
+00:06:51.880 --> 00:06:57.054
+in a fraction of a second. Every finding names the program and the line.
+
+80
+00:06:58.204 --> 00:07:03.441
+The Customization Register: every definition changed by someone other than Oracle,
+
+81
+00:07:03.441 --> 00:07:08.551
+by whom, and when. You need it before every upgrade. App Designer can't list it.
+
+82
+00:07:12.595 --> 00:07:17.655
+Every definition customized since a date, counted by type: records, pages,
+
+83
+00:07:17.655 --> 00:07:22.920
+PeopleCode, and more. Filter them, export them, or add them all to a project.
+
+84
+00:07:24.070 --> 00:07:29.999
+Dead Objects finds clean-up candidates: functions nobody calls, records nothing uses,
+
+85
+00:07:29.999 --> 00:07:33.905
+pages in no component. App Designer has nothing like it.
+
+86
+00:07:38.114 --> 00:07:42.746
+It reads all 185,000 texts. Nine functions never called,
+
+87
+00:07:42.746 --> 00:07:47.212
+a record and a field used nowhere, three orphan pages,
+
+88
+00:07:47.212 --> 00:07:50.189
+and 57 customizations in no project.
+
+89
+00:07:51.339 --> 00:07:56.373
+The Trace Analyzer reads PeopleTools traces. Why did this batch program fail,
+
+90
+00:07:56.373 --> 00:08:00.557
+and which SQL took the time? App Designer can switch tracing on.
+
+91
+00:08:00.557 --> 00:08:02.518
+Reading the file is up to you.
+
+92
+00:08:06.218 --> 00:08:10.938
+Open the trace. Problems first: a division by zero, with its line.
+
+93
+00:08:10.938 --> 00:08:16.159
+Then SQL by total time, the slowest executions, and the PeopleCode calls.
+
+94
+00:08:17.309 --> 00:08:22.304
+The Process Monitor: your scheduler requests, next to your code. In App Designer,
+
+95
+00:08:22.304 --> 00:08:23.538
+you'd switch to PIA.
+
+96
+00:08:26.848 --> 00:08:31.965
+Filter by time, status and user. It refreshes every fifteen seconds. Here,
+
+97
+00:08:31.965 --> 00:08:34.663
+only the requests that did not succeed.
+
+98
+00:08:35.813 --> 00:08:40.979
+Find and Replace, across the whole database. Reword a message wherever it appears.
+
+99
+00:08:40.979 --> 00:08:44.318
+App Designer's Find In can search, but never replace.
+
+100
+00:08:49.612 --> 00:08:55.143
+More than 180,000 texts, searched in about three seconds. You preview each change,
+
+101
+00:08:55.143 --> 00:08:58.380
+and the replace becomes drafts, for you to push.
+
+102
+00:08:59.530 --> 00:09:04.364
+Code Generators write the PeopleCode you'd type by hand: data access classes,
+
+103
+00:09:04.364 --> 00:09:08.696
+effective-dated selects, rowset loops, and component interface calls.
+
+104
+00:09:08.696 --> 00:09:10.642
+App Designer writes none of it.
+
+105
+00:09:15.551 --> 00:09:19.558
+Name the record, the package and the class: Load, Save and Delete,
+
+106
+00:09:19.558 --> 00:09:21.439
+and a property for every field.
+
+107
+00:09:23.816 --> 00:09:27.613
+Switch the kind, and get an effective-dated select, for any record.
+
+108
+00:09:28.763 --> 00:09:33.516
+Diagrams: record relationships, App Engine flows, and package classes,
+
+109
+00:09:33.516 --> 00:09:37.861
+drawn from the database. App Designer shows lists, not pictures.
+
+110
+00:09:42.099 --> 00:09:47.132
+For the location table: the records that prompt on it, its parent and child records,
+
+111
+00:09:47.132 --> 00:09:49.288
+and the prompt tables of its fields.
+
+112
+00:09:51.658 --> 00:09:55.434
+And an App Engine program, section by section, step by step.
+
+113
+00:09:56.584 --> 00:10:01.960
+Security Answers: who can open this component, and why can, or can't, this user?
+
+114
+00:10:01.960 --> 00:10:05.992
+App Designer can't tell you. In PIA, it takes several pages.
+
+115
+00:10:10.098 --> 00:10:16.012
+For the location component: seven permission lists, 152 users, and the menu path.
+
+116
+00:10:17.538 --> 00:10:19.479
+Name a user, and it shows why.
+
+117
+00:10:21.057 --> 00:10:25.603
+Peer Reviews: a colleague reviews your drafts before they reach PeopleSoft.
+
+118
+00:10:25.603 --> 00:10:30.209
+App Designer saves straight into the database, so there's nothing to review.
+
+119
+00:10:33.785 --> 00:10:38.138
+Ask for a review. The reviewer compares each draft with the database,
+
+120
+00:10:38.138 --> 00:10:40.410
+comments line by line, and approves.
+
+121
+00:10:40.410 --> 00:10:44.132
+An administrator can require that approval before any push.
+
+122
+00:10:45.282 --> 00:10:50.270
+The Technical Specification: the project's document, written from the database.
+
+123
+00:10:50.270 --> 00:10:54.690
+App Designer prints definitions. The document is still yours to write.
+
+124
+00:10:58.392 --> 00:11:02.811
+Pick the project, and build. Records, fields, pages, components,
+
+125
+00:11:02.811 --> 00:11:07.715
+and every PeopleCode program. Print it to PDF, or download it for Word.
+
+126
+00:11:08.865 --> 00:11:13.922
+Git Export: every push, committed to a git repository, as readable files.
+
+127
+00:11:13.922 --> 00:11:16.417
+App Designer has no version control.
+
+128
+00:11:19.692 --> 00:11:25.881
+An administrator sets the folder once. Then PeopleCode, SQL and HTML go in as text,
+
+129
+00:11:25.881 --> 00:11:28.417
+and the other definitions as JSON.
+
+130
+00:11:29.567 --> 00:11:34.641
+Compare Environments: is this definition the same in test and in production?
+
+131
+00:11:34.641 --> 00:11:39.850
+App Designer needs a compare report, project by project. Here, it's one click.
+
+132
+00:11:43.524 --> 00:11:48.248
+Choose the other database, and compare one definition, or a whole project.
+
+133
+00:11:48.248 --> 00:11:51.759
+This demo has only one database, so everything matches.
+
+134
+00:11:52.909 --> 00:11:58.993
+Version History: every version of your PeopleCode, SQL and HTML, kept automatically.
+
+135
+00:11:58.993 --> 00:12:01.528
+App Designer keeps only the latest.
+
+136
+00:12:05.192 --> 00:12:10.237
+Here is the program Claude wrote, saved by the push. Later changes, made here,
+
+137
+00:12:10.237 --> 00:12:13.405
+in App Designer, or by a migration, are kept too.
+
+138
+00:12:15.259 --> 00:12:20.901
+That was part 2. App Designer gives an AI read access, at best. PScode reads,
+
+139
+00:12:20.901 --> 00:12:26.323
+writes and checks, it plugs into the AI tools you already use through MCP,
+
+140
+00:12:26.323 --> 00:12:29.766
+and it brings the tools App Designer never had.
+
+141
+00:12:32.266 --> 00:12:38.155
+In part 3, the AI finishes the job. It tests its own pages in PIA, fixes what fails,
+
+142
+00:12:38.155 --> 00:12:41.589
+and hands you a change that works. See you there.

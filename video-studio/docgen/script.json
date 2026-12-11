@@ -1,0 +1,530 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "output": "docgen-demo",
+  "intro": {
+    "beats": [
+      {
+        "id": "i1",
+        "text": "Introducing PS Document Generator."
+      },
+      {
+        "id": "i2",
+        "text": "Point it at any PeopleSoft component. It gathers everything that component really uses, from your own exported metadata. Then AI writes the documentation from that evidence, with a source cited for every statement."
+      },
+      {
+        "id": "i3",
+        "text": "Let's run it, on a real PeopleSoft system."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "term",
+      "num": "01",
+      "title": "Build the dossier",
+      "tag": "Local · no AI",
+      "rec": "rec/dossier-s5.json",
+      "cmd": "python psaistudio.py",
+      "cut": "prompt_preview.txt",
+      "hold": 3.0,
+      "speed": [
+        [
+          0,
+          "@BUILD COMPONENT DOSSIER",
+          0.35
+        ],
+        [
+          "@BUILD COMPONENT DOSSIER",
+          "@Loading PeopleSoft Metadata",
+          0.3
+        ],
+        [
+          "@Loading PeopleSoft Metadata",
+          "@Dossier lookups",
+          4
+        ]
+      ],
+      "focus": [
+        [
+          0,
+          "full"
+        ],
+        [
+          "@COMPONENT DOSSIER —",
+          {
+            "top": "COMPONENT DOSSIER —",
+            "z": [
+              700,
+              400,
+              1400
+            ]
+          }
+        ],
+        [
+          "@COMPONENT DOSSIER —",
+          {
+            "top": "Total characters",
+            "z": [
+              700,
+              400,
+              1400
+            ]
+          },
+          "a6"
+        ]
+      ],
+      "beats": [
+        {
+          "id": "a1",
+          "at": 0.3,
+          "label": "Start the studio",
+          "text": "Start PeopleSoft AI Studio from the command line. Option one builds a component dossier, with no AI involved."
+        },
+        {
+          "id": "a2",
+          "at": "@BUILD COMPONENT DOSSIER",
+          "label": "Name the component",
+          "text": "Enter the component. Here, USERMAINT: User Profiles, where every PeopleSoft account is managed.",
+          "say": "Enter the component. Here, User Maint: User Profiles, where every PeopleSoft account is managed."
+        },
+        {
+          "id": "a3",
+          "at": "@Loading PeopleSoft Metadata",
+          "label": "Load the parsed indexes",
+          "text": "It loads the indexes parsed from your exports: almost three gigabytes of PeopleSoft metadata, every SQR and COBOL program, and a cross reference of ninety thousand tables."
+        },
+        {
+          "id": "a4",
+          "at": "@COMPONENT DOSSIER —",
+          "label": "The dossier",
+          "hl": [
+            "Pages:",
+            "Records:",
+            "PeopleCode programs:",
+            "App packages:",
+            "SQL definitions:",
+            "AE programs:",
+            "Security objects:"
+          ],
+          "text": "Here's the dossier. Fourteen pages, fifty-eight records and eighty-seven PeopleCode programs, plus app packages, SQL, Application Engine programs and security."
+        },
+        {
+          "id": "a5",
+          "at": "@COMPONENT DOSSIER —",
+          "label": "Why each object is in",
+          "hl": [
+            "By level:",
+            "Unresolved refs:"
+          ],
+          "text": "Each object is tagged with why it's in: used directly, explicitly referenced, or a supporting dependency. And nothing is left unresolved."
+        },
+        {
+          "id": "a6",
+          "at": "@COMPONENT DOSSIER —",
+          "label": "Counted, before any AI",
+          "hl": [
+            "Estimated tokens:",
+            "Tokens by object type:"
+          ],
+          "text": "Then it counts the evidence: about a hundred and thirty-six thousand tokens, by object type. All saved, ready for the next step."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "term",
+      "num": "02",
+      "title": "Write the document",
+      "tag": "Generate · AI",
+      "rec": "rec/generate.json",
+      "hold": 4.0,
+      "speed": [
+        [
+          0,
+          "@Evidence:",
+          0.5
+        ],
+        [
+          "@Run verification",
+          "@Done.",
+          10
+        ]
+      ],
+      "focus": [
+        [
+          0,
+          "full"
+        ]
+      ],
+      "beats": [
+        {
+          "id": "b1",
+          "at": 0.3,
+          "label": "Option five",
+          "text": "Now option five: generate the documentation, for the same component."
+        },
+        {
+          "id": "b2",
+          "at": "@Model [",
+          "label": "Model and document type",
+          "text": "Choose the model, and the document type: the technical document."
+        },
+        {
+          "id": "b3",
+          "at": "@Evidence:",
+          "label": "The cost, up front",
+          "hl": [
+            "Evidence:",
+            "Estimated cost:"
+          ],
+          "text": "Before anything is sent, it shows the size of the evidence and the estimated cost: about a dollar twenty, with caching."
+        },
+        {
+          "id": "b4",
+          "at": "@Run verification",
+          "label": "Nine sections",
+          "text": "It writes nine sections, one request each, over the same evidence."
+        },
+        {
+          "id": "b5",
+          "at": "@[1] Business",
+          "label": "Cached after the first",
+          "hl": [
+            "cache read 141,288"
+          ],
+          "text": "After the first, the evidence is read from the cache, at a tenth of the price."
+        },
+        {
+          "id": "b6",
+          "at": "@[2] Navigation",
+          "label": "Cited, from the dossier only",
+          "text": "Each section is written from the dossier alone, and every statement has to cite the object it came from."
+        },
+        {
+          "id": "b7",
+          "at": "@[4] Pages",
+          "label": "Rules, flow, integrations",
+          "text": "The data model and pages, the business rules, the end-to-end process flow, batch and integrations, and what's custom versus delivered."
+        },
+        {
+          "id": "b9",
+          "at": "@[6] End-to-End",
+          "label": "Cost, section by section",
+          "text": "Each section's cost shows up the moment it lands. The longest, like the business rules and the process flow, take a minute and a half each."
+        },
+        {
+          "id": "b8",
+          "at": "@Done.",
+          "label": "Done, in Word",
+          "hl": [
+            "Done.",
+            "Document:"
+          ],
+          "text": "Done in under ten minutes, for a dollar twenty-one. The document is saved in Word."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "doc",
+      "num": "03",
+      "title": "The document",
+      "tag": "Word · 41 pages",
+      "focus": [
+        [
+          "c1",
+          -0.6,
+          {
+            "p": 1,
+            "y": 620,
+            "w": 2600
+          }
+        ],
+        [
+          "c1",
+          1.6,
+          {
+            "p": 1,
+            "y": 760,
+            "w": 1900
+          }
+        ],
+        [
+          "c2",
+          0.0,
+          {
+            "p": 1,
+            "y": 880,
+            "w": 1420
+          }
+        ],
+        [
+          "c3",
+          0.0,
+          {
+            "p": 1,
+            "y": 930,
+            "w": 860,
+            "x": 520,
+            "mark": [
+              "[src: PTPT1100]",
+              "[src: USERMAINT]"
+            ]
+          }
+        ],
+        [
+          "c4",
+          0.0,
+          {
+            "p": 3,
+            "y": 1480,
+            "w": 1500,
+            "tr": 1.6
+          }
+        ],
+        [
+          "c5",
+          0.0,
+          {
+            "p": 9,
+            "y": 560,
+            "w": 1500,
+            "tr": 1.6
+          }
+        ]
+      ],
+      "beats": [
+        {
+          "id": "c1",
+          "label": "Forty-one pages",
+          "text": "Here's what it wrote: forty-one pages, in Word."
+        },
+        {
+          "id": "c2",
+          "label": "Who uses it, and how",
+          "text": "Section one is the business capability: who uses User Profiles, how they reach it, and which permission list and role grant access."
+        },
+        {
+          "id": "c3",
+          "label": "Every statement cited",
+          "text": "And every statement carries a citation: the object in the export it came from. So every claim can be checked."
+        },
+        {
+          "id": "c4",
+          "label": "The data model",
+          "text": "Section three maps the data model: the operator definition record, the tables under it, its views and its work records."
+        },
+        {
+          "id": "c5",
+          "label": "Page by page",
+          "text": "Section four goes page by page: every field group on User Profiles, the record and field behind it, and what drives it."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "doc",
+      "num": "04",
+      "title": "Rules & process flow",
+      "tag": "Sections 5 – 6",
+      "focus": [
+        [
+          "d1",
+          -0.6,
+          {
+            "p": 14,
+            "y": 760,
+            "w": 1500,
+            "tr": 1.6
+          }
+        ],
+        [
+          "d1",
+          2.2,
+          {
+            "p": 14,
+            "y": 760,
+            "w": 1500,
+            "mark": [
+              "message set 48"
+            ]
+          }
+        ],
+        [
+          "d2",
+          0.0,
+          {
+            "p": 14,
+            "y": 1300,
+            "w": 1500
+          }
+        ],
+        [
+          "d2",
+          3.0,
+          {
+            "p": 16,
+            "y": 420,
+            "w": 1500,
+            "tr": 1.4
+          }
+        ],
+        [
+          "d3",
+          0.0,
+          {
+            "p": 21,
+            "y": 560,
+            "w": 1500,
+            "tr": 1.6
+          }
+        ],
+        [
+          "d4",
+          0.0,
+          {
+            "p": 23,
+            "y": 1420,
+            "w": 1500,
+            "tr": 1.4
+          }
+        ],
+        [
+          "d4",
+          3.2,
+          {
+            "p": 24,
+            "y": 700,
+            "w": 1500,
+            "tr": 1.6
+          }
+        ],
+        [
+          "d5",
+          0.0,
+          {
+            "p": 25,
+            "y": 560,
+            "w": 1500,
+            "tr": 1.4,
+            "mark": [
+              "ROLESYNCH_MSG/ROLESYNCHEXT_MSG"
+            ]
+          }
+        ]
+      ],
+      "beats": [
+        {
+          "id": "d1",
+          "label": "Business rules",
+          "text": "Section five lists the business rules, with the message each one raises, by message set and number."
+        },
+        {
+          "id": "d2",
+          "label": "Traced to the PeopleCode",
+          "text": "Password rules, account locks, role assignment. Each one traced to the PeopleCode event that enforces it."
+        },
+        {
+          "id": "d3",
+          "label": "Event by event",
+          "text": "Section six walks the process flow, event by event: the search, the component build, page activation, field edits, and the save sequence."
+        },
+        {
+          "id": "d4",
+          "label": "At save, step by step",
+          "text": "Right down to what happens at save, step by step, in the order PeopleSoft runs it."
+        },
+        {
+          "id": "d5",
+          "label": "Batch & integrations",
+          "text": "Section seven covers the batch side: the dynamic role Application Engine programs, and the messages they publish to Integration Broker."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "doc",
+      "num": "05",
+      "title": "Honest about gaps",
+      "tag": "Sections 8 – 9 · Appendix",
+      "focus": [
+        [
+          "e1",
+          -0.6,
+          {
+            "p": 32,
+            "y": 1150,
+            "w": 1500,
+            "tr": 1.6
+          }
+        ],
+        [
+          "e1",
+          2.6,
+          {
+            "p": 32,
+            "y": 1150,
+            "w": 1500,
+            "mark": [
+              "high confidence"
+            ]
+          }
+        ],
+        [
+          "e2",
+          0.0,
+          {
+            "p": 33,
+            "y": 260,
+            "w": 1500,
+            "tr": 1.2
+          }
+        ],
+        [
+          "e3",
+          0.0,
+          {
+            "p": 37,
+            "y": 520,
+            "w": 1500,
+            "tr": 1.4,
+            "mark": [
+              "PeopleCode programs"
+            ]
+          }
+        ]
+      ],
+      "beats": [
+        {
+          "id": "e1",
+          "label": "Custom or delivered",
+          "text": "Section eight weighs custom against delivered. Here: delivered and unmodified, with high confidence, and the evidence for it."
+        },
+        {
+          "id": "e2",
+          "label": "What it can't prove",
+          "text": "Section nine says what it can't prove: objects the export doesn't contain, logic that depends on configuration, and open questions to confirm."
+        },
+        {
+          "id": "e3",
+          "label": "Inventory, not AI",
+          "text": "And the appendix, the full object inventory, is generated from the dossier itself, not written by the AI."
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "beats": [
+      {
+        "id": "o1",
+        "text": "PS Document Generator. The evidence is gathered on your machine. The cost is shown before the AI writes. And every statement is cited back to source."
+      },
+      {
+        "id": "o2",
+        "text": "It writes the business requirements document too, from the same evidence. Part of PeopleSoft AI Studio."
+      }
+    ]
+  }
+}

@@ -2,75 +2,305 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Colors are RGB triplets so Tailwind opacity modifiers work. */
-:root {
-  --paper: 245 243 238;
-  --surface: 252 251 248;
-  --ink: 20 22 26;
-  --muted: 92 96 104;
-  --line: 216 212 202;
-  --accent: 214 69 32;
-  --accent-ink: 255 255 255;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: 16 17 20;
-    --surface: 24 26 30;
-    --ink: 236 233 226;
-    --muted: 156 158 164;
-    --line: 52 55 62;
-    --accent: 255 112 72;
-    --accent-ink: 20 22 26;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --paper: 16 17 20;
-  --surface: 24 26 30;
-  --ink: 236 233 226;
-  --muted: 156 158 164;
-  --line: 52 55 62;
-  --accent: 255 112 72;
-  --accent-ink: 20 22 26;
-  color-scheme: dark;
-}
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
 body {
-  background: rgb(var(--paper));
-  color: rgb(var(--ink));
-  -webkit-font-smoothing: antialiased;
+  @apply bg-page font-sans text-[16px] text-body antialiased;
   overflow-x: hidden;
+  font-feature-settings: "cv11", "ss01";
 }
 
 ::selection {
-  background: rgb(var(--accent) / 0.25);
+  background: rgb(122 157 255 / 0.3);
 }
 
-/* Faint blueprint grid used behind the hero. */
-.grid-bg {
-  background-image:
-    linear-gradient(rgb(var(--line) / 0.55) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--line) / 0.55) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 30% 30%, black 20%, transparent 75%);
-}
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 xl:px-14;
+  }
+  .section {
+    @apply py-20 lg:py-24;
+  }
 
-.squiggle {
-  text-decoration: underline wavy rgb(var(--accent));
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
+  .btn {
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 text-[14.5px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt;
+  }
+  .btn-primary {
+    @apply btn bg-cobalt-dark text-white hover:bg-cobalt-deep;
+  }
+  .btn-secondary {
+    @apply btn border border-line-strong bg-surface text-ink hover:border-cobalt/60;
+  }
+  .btn-dark {
+    @apply btn bg-ink text-page hover:bg-ink/85;
+  }
+
+  .label {
+    @apply text-[12px] font-semibold uppercase tracking-[0.09em] text-cobalt;
+  }
+  .h1 {
+    @apply font-display text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.03em] text-ink sm:text-[3.4rem] lg:text-[3.75rem];
+  }
+  .h2 {
+    @apply font-display text-[1.9rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-[2.35rem];
+  }
+  .h3 {
+    @apply font-display text-lg font-semibold tracking-[-0.01em] text-ink;
+  }
+  .lead {
+    @apply text-[17px] leading-relaxed text-body sm:text-lg;
+  }
+  .link {
+    @apply font-medium text-cobalt underline-offset-4 hover:underline;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Orbit: pause the rotation while the visitor points at it or uses the keyboard inside it */
+.orbit:hover .spin,
+.orbit:focus-within .spin {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ showcase visuals */
+.text-gradient {
+  background: linear-gradient(100deg, #afc3ff 0%, #7a9dff 30%, #5fd3c0 62%, #f5be68 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-gradient-soft {
+  background: linear-gradient(180deg, #ffffff 20%, #9fb0d0 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* fine engineering grid that fades out toward the edges */
+.bg-grid {
+  background-image: linear-gradient(rgb(122 157 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(122 157 255 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+}
+
+/* soft colour fields behind the hero */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* film grain, so large gradients don't band */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* a window frame with a thin gradient border and a coloured glow; --glow sets the colour */
+.glow-frame {
+  --glow: 122 157 255;
+  border-radius: 14px;
+  padding: 1px;
+  background: linear-gradient(140deg, rgb(var(--glow) / 0.7), rgb(255 255 255 / 0.08) 40%, rgb(var(--glow) / 0.35));
+  box-shadow: 0 40px 90px -30px rgb(var(--glow) / 0.45), 0 30px 60px -30px rgb(0 0 0 / 0.9);
+}
+.glow-frame > .inner {
+  border-radius: 13px;
+  overflow: hidden;
+  background: #0b1428;
+}
+
+/* a glass bezel around a video: a tinted rim, a soft top highlight and a sheen across the screen */
+.glossy {
+  --glow: 122 157 255;
+  position: relative;
+  border-radius: 22px;
+  padding: 10px;
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.03) 38%, rgb(var(--glow) / 0.1) 100%),
+    rgb(12 20 40 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -1px 0 rgb(var(--glow) / 0.25),
+    0 50px 100px -40px rgb(var(--glow) / 0.55),
+    0 30px 60px -30px rgb(0 0 0 / 0.9);
+  backdrop-filter: blur(14px);
+}
+.glossy-screen {
+  position: relative;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #0b1428;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(var(--glow) / 0.3) inset;
+}
+.glossy-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.05) 28%, transparent 46%);
+  mix-blend-mode: screen;
+}
+
+.chrome-dots {
+  display: flex;
+  gap: 6px;
+}
+.chrome-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.18);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 60s linear infinite;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+.floaty-2 {
+  animation: floaty 9s ease-in-out -3s infinite;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .floaty,
+  .floaty-2,
+  .rise {
+    animation: none !important;
+  }
+}
+
+/* landing globe */
+@keyframes globe-zoom {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.18);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+.globe-preview {
+  animation: globe-zoom 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes band {
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+.globe-band {
+  stroke-dasharray: 160 240;
+  animation: band 9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-preview,
+  .globe-band {
+    animation: none !important;
+  }
+}
+.globe-core {
+  animation: pulse2 4s ease-in-out infinite;
+}
+@keyframes beam {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+.globe-beam {
+  animation: beam 1.1s linear infinite;
+}
+/* a tool flashes as it passes the front of the globe */
+.globe-flash-ring {
+  opacity: 0;
+}
+.globe-node[data-flash="1"] .globe-flash-ring {
+  animation: flash-ring 0.9s ease-out infinite;
+}
+.globe-node[data-flash="1"] .globe-orb {
+  animation: orb-flash 0.9s ease-in-out infinite;
+}
+@keyframes flash-ring {
+  from {
+    transform: scale(0.7);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@keyframes orb-flash {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  45% {
+    filter: brightness(1.9) saturate(1.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-core,
+  .globe-beam {
+    animation: none !important;
   }
 }

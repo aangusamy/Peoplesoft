@@ -1,0 +1,329 @@
+WEBVTT
+
+1
+00:00:01.400 --> 00:00:05.603
+Meet PScode. PeopleSoft development, right in your browser.
+
+2
+00:00:08.361 --> 00:00:13.409
+Developers sign in with their own PeopleSoft user ID and password, and that's it.
+
+3
+00:00:13.409 --> 00:00:16.276
+There's nothing to install on their computers.
+
+4
+00:00:16.875 --> 00:00:21.232
+Under the hood, PScode never writes to PeopleTools tables itself.
+
+5
+00:00:21.232 --> 00:00:25.455
+Every change goes through Oracle's own tools, signed in as you,
+
+6
+00:00:25.455 --> 00:00:28.203
+and a backup is taken before every write.
+
+7
+00:00:28.803 --> 00:00:34.242
+Let's take a tour. App Designer first, then the SQR editor, the SQL developer,
+
+8
+00:00:34.242 --> 00:00:36.334
+and finally, the AI assistant.
+
+9
+00:00:41.350 --> 00:00:47.952
+Ctrl+O opens any definition. Records, fields, pages, components, App Engine programs,
+
+10
+00:00:47.952 --> 00:00:49.350
+and 15 more types.
+
+11
+00:00:49.950 --> 00:00:54.898
+Here's the JOB record, read live from the database. Fields, keys, edits,
+
+12
+00:00:54.898 --> 00:01:00.740
+defaults and long names, all in one grid. You can change field and record properties,
+
+13
+00:01:00.740 --> 00:01:05.139
+indexes and translate values, just as you would in App Designer.
+
+14
+00:01:05.739 --> 00:01:09.579
+The PeopleCode tab shows every event on every field, at a glance.
+
+15
+00:01:10.178 --> 00:01:14.902
+Open a program, and you get a modern code editor, with syntax colors, folding,
+
+16
+00:01:14.902 --> 00:01:15.810
+and a mini map.
+
+17
+00:01:16.410 --> 00:01:19.247
+Hover over a field to see its type and its label.
+
+18
+00:01:20.446 --> 00:01:24.650
+Press F12 on a declared function, and you land right on its source,
+
+19
+00:01:24.650 --> 00:01:25.779
+in another record.
+
+20
+00:01:26.378 --> 00:01:29.258
+Ctrl+Shift+O lists every function in the program,
+
+21
+00:01:29.258 --> 00:01:31.903
+so you can jump straight to the one you need.
+
+22
+00:01:32.504 --> 00:01:38.588
+As you type, PScode checks your syntax, and every record and field name, instantly.
+
+23
+00:01:38.588 --> 00:01:43.939
+The checker passes all 27,000 delivered programs, with zero false alarms.
+
+24
+00:01:44.941 --> 00:01:49.335
+When you save, PScode compiles the program with App Designer itself,
+
+25
+00:01:49.335 --> 00:01:52.631
+running hidden on the server, and signed in as you.
+
+26
+00:01:52.631 --> 00:01:56.121
+Errors come back exactly as App Designer reports them,
+
+27
+00:01:56.121 --> 00:01:58.189
+and a save takes under a second.
+
+28
+00:01:58.790 --> 00:02:03.585
+Pages open in a visual designer, drawn the way App Designer draws them.
+
+29
+00:02:03.585 --> 00:02:07.840
+Select a control to see its properties, move it, or add fields,
+
+30
+00:02:07.840 --> 00:02:09.393
+grids and scroll areas.
+
+31
+00:02:09.994 --> 00:02:14.005
+Application Engine programs, components, menus, file layouts,
+
+32
+00:02:14.005 --> 00:02:16.569
+messages and services are all here too.
+
+33
+00:02:16.569 --> 00:02:20.383
+And every one of them is saved through Oracle's own tools.
+
+34
+00:02:20.982 --> 00:02:26.778
+Find In searches all the PeopleCode, SQL and HTML in the database.
+
+35
+00:02:26.778 --> 00:02:30.994
+That's 185,000 texts, in a fraction of a second.
+
+36
+00:02:33.612 --> 00:02:38.565
+Find Definition References shows where a definition is used, before you change it.
+
+37
+00:02:39.507 --> 00:02:42.098
+And you work in projects, just like before.
+
+38
+00:02:42.098 --> 00:02:45.713
+Build creates your SQL scripts with your own build settings.
+
+39
+00:02:45.713 --> 00:02:47.882
+Push sends all your changes at once,
+
+40
+00:02:47.882 --> 00:02:51.859
+and every push keeps a backup that you can restore with one click.
+
+41
+00:02:57.067 --> 00:03:02.112
+Next, SQR. PScode reads your SQR folders: your custom home,
+
+42
+00:03:02.112 --> 00:03:07.755
+the application home and PS_HOME, in the same order as SQR itself.
+
+43
+00:03:08.367 --> 00:03:10.543
+Open a program, and it's locked to you,
+
+44
+00:03:10.543 --> 00:03:13.444
+so two developers never overwrite each other's work.
+
+45
+00:03:14.033 --> 00:03:18.790
+The outline lists every procedure and include file. Click one to jump straight to it.
+
+46
+00:03:19.391 --> 00:03:23.975
+PScode checks the program as you type: procedure calls, include files,
+
+47
+00:03:23.975 --> 00:03:29.213
+begin and end pairs, and table names. Here it caught a typo in a procedure name.
+
+48
+00:03:29.213 --> 00:03:34.452
+And in this delivered program, it found calls to a procedure that doesn't exist.
+
+49
+00:03:35.051 --> 00:03:40.677
+Compile runs the real SQR compiler on the server, with the SQL blocks taken out,
+
+50
+00:03:40.677 --> 00:03:43.350
+so nothing in the database can change.
+
+51
+00:03:43.700 --> 00:03:46.566
+Every save keeps the earlier version in a history.
+
+52
+00:03:46.566 --> 00:03:51.380
+And with an administrator's permission, you can run reports and download the output.
+
+53
+00:03:56.301 --> 00:04:02.079
+Now the SQL developer. You connect with your own database login, kept only in memory,
+
+54
+00:04:02.079 --> 00:04:03.234
+for your session.
+
+55
+00:04:05.085 --> 00:04:09.832
+Browse tables, views and indexes. Columns show their PeopleSoft labels,
+
+56
+00:04:09.832 --> 00:04:13.042
+and one click opens the record behind the table.
+
+57
+00:04:13.644 --> 00:04:17.390
+The worksheet completes table and column names as you type.
+
+58
+00:04:17.390 --> 00:04:19.041
+Ctrl+Enter runs the query.
+
+59
+00:04:25.545 --> 00:04:29.678
+And it understands PeopleSoft meta SQL. %Table, %DateOut,
+
+60
+00:04:29.678 --> 00:04:35.550
+and effective date checks are expanded for you, and you can see exactly what ran.
+
+61
+00:04:36.950 --> 00:04:39.211
+Press F10 for the execution plan.
+
+62
+00:04:40.711 --> 00:04:45.909
+Everything you query runs read only. Data changes are a switch for the administrator.
+
+63
+00:04:45.909 --> 00:04:48.600
+They're never allowed on PeopleTools tables,
+
+64
+00:04:48.600 --> 00:04:51.719
+and each one saves a restore script before it runs.
+
+65
+00:04:55.932 --> 00:05:00.069
+And finally, the assistant, powered by Claude. Click the spark button.
+
+66
+00:05:00.069 --> 00:05:01.724
+It knows what you have open,
+
+67
+00:05:01.724 --> 00:05:05.447
+and it works with the same tools and permissions that you have.
+
+68
+00:05:06.047 --> 00:05:09.785
+Ask it for a query. It looks up the real records and fields,
+
+69
+00:05:09.785 --> 00:05:14.956
+then writes the SQL straight into your worksheet. It doesn't run it. You review it,
+
+70
+00:05:14.956 --> 00:05:16.202
+and run it yourself.
+
+71
+00:05:21.785 --> 00:05:26.366
+Ask about a program, and it reads the PeopleCode, follows the references,
+
+72
+00:05:26.366 --> 00:05:30.320
+and explains it in plain words. When you ask for a code change,
+
+73
+00:05:30.320 --> 00:05:32.579
+it writes a draft for you to review.
+
+74
+00:05:32.579 --> 00:05:35.780
+The assistant never saves to PeopleSoft on its own.
+
+75
+00:05:36.130 --> 00:05:39.408
+If you prefer Claude Code, or another MCP client,
+
+76
+00:05:39.408 --> 00:05:44.023
+the same tools are available there too, with a personal access token.
+
+77
+00:05:46.155 --> 00:05:48.672
+A few more things. Light and dark themes,
+
+78
+00:05:49.022 --> 00:05:50.643
+a command search for everything,
+
+79
+00:05:51.843 --> 00:05:55.964
+and admin pages for environments, locks and the audit log,
+
+80
+00:05:55.964 --> 00:06:01.292
+with access taken from PeopleSoft security. PScode runs on your own server,
+
+81
+00:06:01.292 --> 00:06:07.118
+with Oracle and SQL Server databases, and one address can serve several databases.
+
+82
+00:06:09.467 --> 00:06:12.240
+PScode. Build PeopleSoft from anywhere.

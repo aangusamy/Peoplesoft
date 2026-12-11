@@ -1,0 +1,738 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "output": "pia-demo",
+  "intro": {
+    "beats": [
+      {
+        "id": "i1",
+        "text": "Introducing Pia, the PeopleSoft Intelligent Assistant."
+      },
+      {
+        "id": "i2",
+        "text": "Pia lives inside PeopleSoft. Tell it what you need in plain words, and it does the work on screen, in your own session, and checks with you before anything is saved."
+      },
+      {
+        "id": "i3",
+        "text": "It reads documents, runs your runbooks, troubleshoots failed processes and security access, and answers questions from your data."
+      },
+      {
+        "id": "i4",
+        "text": "Here it is, live, on a PeopleSoft HCM demo system."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "clip": "s1_task",
+      "num": "01",
+      "title": "Do a task",
+      "tag": "You confirm first",
+      "end": 104.5,
+      "speed": [
+        [
+          "@open|2.5",
+          "@ask",
+          2.0
+        ],
+        [
+          "@ask|1.0",
+          "@sent|-0.3",
+          1.5
+        ],
+        [
+          "@sent|0.6",
+          "@answered|-0.3",
+          3.0
+        ],
+        [
+          "@reply|0.8",
+          "@card|-0.3",
+          2.5
+        ],
+        [
+          "@card|7",
+          "@confirm|-0.5",
+          2.0
+        ],
+        [
+          "@confirm|1.5",
+          "@done|-0.5",
+          4.0
+        ]
+      ],
+      "focus": [
+        [
+          0,
+          "full"
+        ],
+        [
+          "@open|1.2",
+          "top"
+        ],
+        [
+          "@ask|0.5",
+          "bot"
+        ],
+        [
+          "@answered|-0.2",
+          "top"
+        ],
+        [
+          "@reply|0.3",
+          "bot"
+        ],
+        [
+          "@confirm|0.6",
+          "full"
+        ],
+        [
+          "@done|0.4",
+          "bot"
+        ]
+      ],
+      "beats": [
+        {
+          "id": "a1",
+          "at": 0,
+          "label": "Ask Pia",
+          "text": "Pia is on every PeopleSoft page. One click opens it."
+        },
+        {
+          "id": "a2",
+          "at": "@open|1.5",
+          "label": "Based on your roles",
+          "text": "It opens on what you can ask it, based on your own roles."
+        },
+        {
+          "id": "a3",
+          "at": "@ask|0.5",
+          "label": "In your own words",
+          "text": "Ask in your own words: add a friend as an emergency contact for an employee, with a phone number."
+        },
+        {
+          "id": "a4",
+          "at": "@answered",
+          "label": "It asks, it doesn't guess",
+          "text": "Pia doesn't guess. An employee can have only one primary contact, and the phone field takes digits only, so it asks."
+        },
+        {
+          "id": "a5",
+          "at": "@reply|0.5",
+          "label": "Your answer",
+          "text": "You answer in a few words."
+        },
+        {
+          "id": "a6",
+          "at": "@card",
+          "label": "Confirm card",
+          "text": "Then a summary card shows exactly what will be entered. Nothing runs until you click Confirm.",
+          "wait": "@confirm|-0.2"
+        },
+        {
+          "id": "a7",
+          "at": "@confirm|1.0",
+          "label": "Done on screen",
+          "text": "Now Pia does the work on screen, in a PeopleSoft workspace, step by step. It runs in your own session, so it can only do what your roles allow."
+        },
+        {
+          "id": "a8",
+          "at": "@done",
+          "label": "Saved",
+          "text": "PeopleSoft saved it, and Pia tells you what changed."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "clip": "s2_doc",
+      "num": "02",
+      "title": "Read a document",
+      "tag": "Form to PeopleSoft",
+      "end": 171.5,
+      "speed": [
+        [
+          "@sent|0.6",
+          "@review|-0.3",
+          3.0
+        ],
+        [
+          "@review|8",
+          "@flag|-0.5",
+          5.0
+        ],
+        [
+          "@flag|6",
+          "@fix|-0.5",
+          2.0
+        ],
+        [
+          "@create|1.5",
+          "@done|-0.5",
+          8.0
+        ]
+      ],
+      "focus": [
+        [
+          0,
+          "full"
+        ],
+        [
+          "@sent|0.4",
+          "top"
+        ],
+        [
+          "@review|0.5",
+          "mid"
+        ],
+        [
+          "@flag|0.2",
+          "table"
+        ],
+        [
+          "@password|0.2",
+          "mid"
+        ],
+        [
+          "@create|1.2",
+          "full"
+        ],
+        [
+          "@done|0.4",
+          "bot"
+        ]
+      ],
+      "overlay": [
+        {
+          "img": "docs/form.png",
+          "crop": [
+            0,
+            0,
+            1588,
+            1680
+          ],
+          "from": 0.3,
+          "to": "@sent|-0.6",
+          "box": [
+            190,
+            196,
+            620
+          ]
+        },
+        {
+          "img": "docs/form.png",
+          "crop": [
+            950,
+            738,
+            1300,
+            838
+          ],
+          "from": "b:b3|0.8",
+          "to": "@fix|-0.5",
+          "box": [
+            1330,
+            918,
+            360
+          ]
+        }
+      ],
+      "beats": [
+        {
+          "id": "b1",
+          "at": 0,
+          "label": "Attach a form",
+          "text": "Now a document: an access request form for three new joiners. Attach the PDF, and say, create these users."
+        },
+        {
+          "id": "b2",
+          "at": "@review",
+          "label": "One review table",
+          "text": "Pia reads the form and puts all three people in one review table. Nothing is created yet."
+        },
+        {
+          "id": "b3",
+          "at": "@flag",
+          "label": "Flagged for you",
+          "text": "One role was handwritten over the typed one. HR Admin is not an exact PeopleSoft role, so Pia flags it for you to check."
+        },
+        {
+          "id": "b4",
+          "at": "@fix|-0.3",
+          "label": "Fix it in the table",
+          "text": "You fix it right in the table, and type the password on the card. It never reaches the service, or the AI."
+        },
+        {
+          "id": "b5",
+          "at": "@create|1.2",
+          "label": "One by one",
+          "text": "Then it creates the users one by one, on screen, with a result for every row."
+        },
+        {
+          "id": "b6",
+          "at": "@done",
+          "label": "All three saved",
+          "text": "All three user profiles are saved, with the corrected role."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "clip": "s3_runbook",
+      "num": "03",
+      "title": "Run a runbook",
+      "tag": "Checks · tasks · sign-off",
+      "end": 169.5,
+      "speed": [
+        [
+          "@inputs|0.8",
+          "@steps|-0.3",
+          2.5
+        ],
+        [
+          "@steps|5",
+          "@start|-0.5",
+          3.5
+        ],
+        [
+          "@start|3",
+          "@processes|-0.3",
+          2.5
+        ],
+        [
+          "@processes|1.7",
+          "@approval|-0.3",
+          12.0
+        ],
+        [
+          "@approval|7",
+          "@approve|-0.5",
+          4.0
+        ],
+        [
+          "@approve|0.5",
+          "@done|-0.3",
+          2.0
+        ]
+      ],
+      "focus": [
+        [
+          0,
+          "full"
+        ],
+        [
+          "@tile|1.4",
+          "top"
+        ],
+        [
+          "@steps|0.3",
+          "runsteps"
+        ],
+        [
+          "@start|0.8",
+          "full"
+        ],
+        [
+          "@approval|0.2",
+          "bot"
+        ],
+        [
+          "@done|0.3",
+          "bot"
+        ]
+      ],
+      "beats": [
+        {
+          "id": "c1",
+          "at": 0,
+          "label": "Your checklist",
+          "text": "Runbooks are the checklists your team already follows. Pick one, and Pia asks for its inputs."
+        },
+        {
+          "id": "c2",
+          "at": "@steps",
+          "label": "Seven steps",
+          "text": "This one has seven steps: three read-only checks, a task, two reports, and an HR sign-off."
+        },
+        {
+          "id": "c3",
+          "at": "@start|1.0",
+          "label": "Checks, then the task",
+          "text": "The checks run first. One finds a data problem and warns, without stopping the run. Then the task runs on screen."
+        },
+        {
+          "id": "c4",
+          "at": "@processes",
+          "label": "Reports followed",
+          "text": "It submits both reports, and follows them in Process Monitor until they succeed."
+        },
+        {
+          "id": "c5",
+          "at": "@approval",
+          "label": "A person signs off",
+          "text": "The last step waits for a person. Approve, and the run is complete, with every step and its result logged."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "clip": "s4_troubleshoot",
+      "num": "04",
+      "title": "Troubleshoot a process",
+      "tag": "Read-only",
+      "end": 64.5,
+      "speed": [
+        [
+          "@ask|1.5",
+          "@sent|-0.3",
+          1.5
+        ],
+        [
+          "@sent|9",
+          "@diagnosis|-0.3",
+          4.0
+        ],
+        [
+          "@diagnosis|1",
+          "@card|-0.3",
+          2.0
+        ]
+      ],
+      "focus": [
+        [
+          0,
+          "bot"
+        ],
+        [
+          "@sent|0.3",
+          "top"
+        ],
+        [
+          "@card|0.2",
+          "top"
+        ],
+        [
+          "@evidence|0.3",
+          "mid"
+        ],
+        [
+          "@fix|0.3",
+          "code"
+        ]
+      ],
+      "beats": [
+        {
+          "id": "d1",
+          "at": 0,
+          "label": "Why did it fail?",
+          "text": "When a process fails, just ask: why did process 557280 fail?",
+          "say": "When a process fails, just ask: why did process five five seven, two eight zero, fail?"
+        },
+        {
+          "id": "d2",
+          "at": "@sent|1.5",
+          "label": "Investigates like an admin",
+          "text": "Pia investigates like an admin would: the log files, the message log, earlier runs, and the PeopleCode itself. All of it read-only."
+        },
+        {
+          "id": "d3",
+          "at": "@card",
+          "label": "Diagnosis",
+          "text": "In under half a minute: a code issue, with high confidence. A hard-coded division by zero, in step two."
+        },
+        {
+          "id": "d4",
+          "at": "@evidence",
+          "label": "Evidence",
+          "text": "Every finding comes with its evidence."
+        },
+        {
+          "id": "d5",
+          "at": "@fix",
+          "label": "The fix",
+          "text": "And the fix: corrected code, and how to run it again."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "clip": "s5_access",
+      "num": "05",
+      "title": "Security access",
+      "tag": "Least privilege",
+      "end": 136.5,
+      "speed": [
+        [
+          "@ask|1.5",
+          "@sent|-0.3",
+          1.5
+        ],
+        [
+          "@sent|0.6",
+          "@result|-0.3",
+          5.0
+        ],
+        [
+          "@result|4",
+          "@chain|-0.3",
+          2.0
+        ],
+        [
+          "@fix|8",
+          "@apply|-0.3",
+          2.5
+        ],
+        [
+          "@apply|1.5",
+          "@approve_card|-0.3",
+          3.0
+        ],
+        [
+          "@approve_card|6",
+          "@approve|-0.5",
+          4.0
+        ],
+        [
+          "@approve|1.2",
+          "@saved|-0.3",
+          3.0
+        ]
+      ],
+      "focus": [
+        [
+          0,
+          "bot"
+        ],
+        [
+          "@sent|0.3",
+          "top"
+        ],
+        [
+          "@chain|0.2",
+          "top"
+        ],
+        [
+          "@fix|0.2",
+          "mid"
+        ],
+        [
+          "@apply|1.0",
+          "full"
+        ],
+        [
+          "@approve_card|0.2",
+          "card"
+        ],
+        [
+          "@saved|0.3",
+          "bot"
+        ]
+      ],
+      "beats": [
+        {
+          "id": "e1",
+          "at": 0,
+          "label": "Who can't get in?",
+          "text": "Security next. Why can't ABSMITH open Create Job Opening?",
+          "say": "Security next. Why can't A B Smith open Create Job Opening?"
+        },
+        {
+          "id": "e2",
+          "at": "@result",
+          "label": "The security chain",
+          "text": "Pia walks the whole security chain in the PeopleTools tables: the user, roles, permission lists, page actions and menu links."
+        },
+        {
+          "id": "e3",
+          "at": "@fix",
+          "label": "Smallest fix",
+          "text": "One permission list is missing. The smallest fix is an existing role, Hiring Manager, with its side effects spelled out."
+        },
+        {
+          "id": "e4",
+          "at": "@apply|1.0",
+          "label": "Apply",
+          "text": "Click Apply, and Pia makes exactly that change, on the User Profile page."
+        },
+        {
+          "id": "e5",
+          "at": "@approve_card",
+          "label": "You approve the save",
+          "text": "Then it stops. Saving needs your approval, and the service enforces that, not the AI."
+        },
+        {
+          "id": "e6",
+          "at": "@saved",
+          "label": "Saved and explained",
+          "text": "Approved and saved. It even offers to turn what it did into a reusable task."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "clip": "s6_data",
+      "num": "06",
+      "title": "Ask the data",
+      "tag": "Curated PS Queries",
+      "end": 75.0,
+      "speed": [
+        [
+          "@ask|1.5",
+          "@sent|-0.3",
+          2.0
+        ],
+        [
+          "@sent|0.6",
+          "@answer|-0.3",
+          4.0
+        ],
+        [
+          "@answer|2",
+          "@chart|-0.3",
+          1.5
+        ],
+        [
+          "@chart|5",
+          "@summary|-0.3",
+          1.5
+        ]
+      ],
+      "focus": [
+        [
+          0,
+          "bot"
+        ],
+        [
+          "@sent|0.3",
+          "top"
+        ],
+        [
+          "@answer|0.2",
+          "answer"
+        ],
+        [
+          "@chart|0.2",
+          "chart"
+        ],
+        [
+          "@summary|0.3",
+          "answer2"
+        ]
+      ],
+      "beats": [
+        {
+          "id": "f1",
+          "at": 0,
+          "label": "A question",
+          "text": "Questions about your data: how many active employees in each department? Top ten, as a chart."
+        },
+        {
+          "id": "f2",
+          "at": "@sent|1.0",
+          "label": "Curated queries",
+          "text": "Answers come only from PS Queries your team wrote for Pia, in Query Manager. It picks the right one and runs it in PeopleSoft."
+        },
+        {
+          "id": "f3",
+          "at": "@answer",
+          "label": "With the caveats",
+          "text": "The top ten, with the caveats a careful analyst would add: job rows are not people, and inactive rows were left out."
+        },
+        {
+          "id": "f4",
+          "at": "@chart",
+          "label": "As a chart",
+          "text": "And the chart, with the full result ready to download to Excel."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "clip": "s7_audit",
+      "num": "07",
+      "title": "Audit and admin",
+      "tag": "Every call logged",
+      "end": 53.1,
+      "speed": [
+        [
+          "@audit|3",
+          "@byfeature|-0.5",
+          2.5
+        ],
+        [
+          "@log|1.5",
+          "@log|6.3",
+          3.0
+        ]
+      ],
+      "focus": [
+        [
+          0,
+          "full"
+        ],
+        [
+          "@features|1.0",
+          "menu"
+        ],
+        [
+          "@audit|0.8",
+          "full"
+        ],
+        [
+          "@byfeature|0.2",
+          "cost"
+        ],
+        [
+          "@log|0.4",
+          "full"
+        ],
+        [
+          "@log|6.4",
+          "log"
+        ]
+      ],
+      "beats": [
+        {
+          "id": "g1",
+          "at": "@features|0.5",
+          "label": "More for admins",
+          "text": "Admins get more: watchdogs that keep an eye on jobs overnight, regression tests, and Excel loads through Component Interfaces."
+        },
+        {
+          "id": "g2",
+          "at": "@audit",
+          "label": "Audit dashboard",
+          "text": "And everything Pia does is audited: who asked, what ran, every Claude call, and what it cost."
+        },
+        {
+          "id": "g3",
+          "at": "@byfeature",
+          "label": "Cost by feature",
+          "text": "Cost by day, by feature and by user, with a monthly budget and alerts."
+        },
+        {
+          "id": "g4",
+          "at": "@log|6.5",
+          "label": "Audit log",
+          "text": "And a full audit log, to filter and export."
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "beats": [
+      {
+        "id": "o1",
+        "text": "Pia, the PeopleSoft Intelligent Assistant."
+      },
+      {
+        "id": "o2",
+        "text": "Nothing is saved without your approval. It works in your own session, with your own roles. Passwords never reach the AI. And everything it does is audited."
+      },
+      {
+        "id": "o3",
+        "text": "Part of PeopleSoft AI Studio."
+      }
+    ]
+  }
+}

@@ -1,0 +1,318 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:03.589
+Introducing PS Upgrade Analyzer.
+
+2
+00:00:04.139 --> 00:00:05.236
+Every PUM image,
+
+3
+00:00:05.236 --> 00:00:09.009
+tax update or bundle touches objects you've customized.
+
+4
+00:00:09.009 --> 00:00:12.439
+It compares Oracle's delivered project three ways,
+
+5
+00:00:12.439 --> 00:00:16.829
+with your customized source and the vanilla demo, and tells you,
+
+6
+00:00:16.829 --> 00:00:19.435
+for every object, what to do, and why.
+
+7
+00:00:19.985 --> 00:00:22.453
+Let's run it on a demo project,
+
+8
+00:00:22.453 --> 00:00:25.638
+built from a real HCM 9.2 demo database.
+
+9
+00:00:38.178 --> 00:00:42.120
+Three App Designer exports go in: Oracle's delivered project,
+
+10
+00:00:42.120 --> 00:00:45.416
+your customized source, and Oracle's demo database,
+
+11
+00:00:45.416 --> 00:00:48.195
+the base your customizations were built on.
+
+12
+00:00:48.545 --> 00:00:52.826
+This demo project holds forty-seven real HCM definitions,
+
+13
+00:00:52.826 --> 00:00:55.680
+with Oracle-style updates marked DEMO,
+
+14
+00:00:55.680 --> 00:00:59.660
+and customer changes marked HRMOD, by two developers.
+
+15
+00:01:02.019 --> 00:01:05.718
+The demo export is eleven gigabytes. It's indexed once,
+
+16
+00:01:05.718 --> 00:01:09.685
+so a run reads only the objects in the project: forty-five,
+
+17
+00:01:09.685 --> 00:01:13.518
+out of almost six hundred thousand, in under two seconds.
+
+18
+00:01:13.868 --> 00:01:17.910
+AI is used only where you and Oracle both changed a program:
+
+19
+00:01:17.910 --> 00:01:21.818
+three conflicts to resolve, and six clean merges to check.
+
+20
+00:01:21.818 --> 00:01:23.233
+Nothing else is sent.
+
+21
+00:01:23.583 --> 00:01:27.665
+You see the token estimate first, and you decide. Here, we say no.
+
+22
+00:01:27.665 --> 00:01:30.324
+The analysis still runs in full without it.
+
+23
+00:01:31.475 --> 00:01:35.205
+Forty-two of forty-seven objects need no investigation.
+
+24
+00:01:35.205 --> 00:01:38.257
+Five go to a developer, each with its reason.
+
+25
+00:01:38.257 --> 00:01:40.427
+The whole run took four seconds.
+
+26
+00:01:42.227 --> 00:01:44.344
+The report opens with the summary:
+
+27
+00:01:44.344 --> 00:01:48.392
+how many objects need no investigation, and with what confidence.
+
+28
+00:01:48.992 --> 00:01:52.444
+Thirty-two objects you never customized migrate as delivered,
+
+29
+00:01:52.444 --> 00:01:54.538
+and one delete goes straight through.
+
+30
+00:01:55.138 --> 00:01:57.981
+Five need a developer: three real conflicts,
+
+31
+00:01:57.981 --> 00:02:00.307
+a customized program Oracle deletes,
+
+32
+00:02:00.307 --> 00:02:03.408
+and a change that uses something Oracle changed.
+
+33
+00:02:04.008 --> 00:02:07.776
+Then, a card for each of your fourteen customized objects,
+
+34
+00:02:07.776 --> 00:02:09.725
+the ones to investigate first.
+
+35
+00:02:10.325 --> 00:02:13.321
+Search by object or status, filter by type,
+
+36
+00:02:13.321 --> 00:02:18.197
+or expand every card at once. The page is a single file you can share.
+
+37
+00:02:20.197 --> 00:02:22.770
+Here, your developer changed a payroll check,
+
+38
+00:02:22.770 --> 00:02:24.314
+to skip the interface user.
+
+39
+00:02:24.914 --> 00:02:29.373
+Oracle changed the very same condition, to cover Global Payroll too.
+
+40
+00:02:29.973 --> 00:02:33.896
+Both touched the same lines, so the merge marks a conflict: yours,
+
+41
+00:02:33.896 --> 00:02:36.928
+the base, and Oracle's, lined up for the developer.
+
+42
+00:02:37.528 --> 00:02:40.519
+With AI turned on, only this program is sent.
+
+43
+00:02:40.519 --> 00:02:45.239
+Its answer is used only if every change from both sides is still in it.
+
+44
+00:02:45.239 --> 00:02:47.832
+Otherwise, it stays with the developer.
+
+45
+00:02:48.432 --> 00:02:52.430
+The email check is another one. Your developer blocks spaces.
+
+46
+00:02:52.430 --> 00:02:56.624
+Oracle now rejects a second at sign. Both rewrote the same line,
+
+47
+00:02:56.624 --> 00:02:58.459
+so it waits for a developer.
+
+48
+00:03:00.459 --> 00:03:04.629
+This program merges cleanly. But your new lines read the phone record,
+
+49
+00:03:04.629 --> 00:03:07.726
+and Oracle changed that record in this same project.
+
+50
+00:03:07.726 --> 00:03:09.632
+So it's flagged for a developer.
+
+51
+00:03:10.232 --> 00:03:13.470
+And here, Oracle deletes a program you customized.
+
+52
+00:03:13.470 --> 00:03:17.421
+Your work isn't deleted silently: a developer confirms first.
+
+53
+00:03:19.421 --> 00:03:22.019
+Where your change and Oracle's don't overlap,
+
+54
+00:03:22.019 --> 00:03:25.714
+you get the merged PeopleCode, ready to paste into App Designer.
+
+55
+00:03:26.314 --> 00:03:29.285
+A line merge can still hide a logical clash,
+
+56
+00:03:29.285 --> 00:03:32.728
+so it's rated medium confidence. With the AI check,
+
+57
+00:03:32.728 --> 00:03:34.686
+a clean result is rated high.
+
+58
+00:03:35.286 --> 00:03:38.434
+Records and fields are merged on their definitions:
+
+59
+00:03:38.434 --> 00:03:40.595
+your query security record is kept,
+
+60
+00:03:40.595 --> 00:03:42.817
+along with Oracle's new description.
+
+61
+00:03:43.417 --> 00:03:46.208
+And where Oracle didn't change your object at all,
+
+62
+00:03:46.208 --> 00:03:48.050
+the answer is simple: keep yours.
+
+63
+00:03:56.398 --> 00:04:00.041
+Everything from the run is in one folder: the report,
+
+64
+00:04:00.041 --> 00:04:02.377
+a CSV with a row for every object,
+
+65
+00:04:02.377 --> 00:04:07.051
+the manifest of what would be sent to AI, and the merged PeopleCode,
+
+66
+00:04:07.051 --> 00:04:08.494
+one file per program.
+
+67
+00:04:14.842 --> 00:04:18.466
+The CSV gives the same answer, ready for a tracker:
+
+68
+00:04:18.466 --> 00:04:22.232
+thirty-three with no retrofit, nine simple retrofits,
+
+69
+00:04:22.232 --> 00:04:23.653
+five to investigate.
+
+70
+00:04:24.003 --> 00:04:27.065
+Filter it to the five, and each comes with its reason.
+
+71
+00:04:27.065 --> 00:04:29.389
+That's the work list for your developers.
+
+72
+00:04:30.043 --> 00:04:33.958
+And each conflict file is already merged around the clash: yours,
+
+73
+00:04:33.958 --> 00:04:37.211
+the base, and Oracle's, marked the way Git marks them.
+
+74
+00:04:39.211 --> 00:04:42.523
+PS Upgrade Analyzer. A true three-way compare.
+
+75
+00:04:42.523 --> 00:04:46.051
+A clear answer for every object, with its reason.
+
+76
+00:04:46.051 --> 00:04:50.155
+And AI only for real conflicts, checked before it's used.
+
+77
+00:04:50.705 --> 00:04:52.410
+With your metadata index,
+
+78
+00:04:52.410 --> 00:04:57.047
+it also lists custom objects elsewhere that use what Oracle changed.
+
+79
+00:04:57.047 --> 00:04:59.025
+Part of PeopleSoft AI Studio.
+

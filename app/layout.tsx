@@ -1,33 +1,36 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { VideoModalProvider } from "@/components/VideoModal";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const display = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "PeopleSoft AI Studio",
+  title: { default: "PeopleSoft AI Studio — PeopleSoft, re-engineered for the AI era", template: "%s · PeopleSoft AI Studio" },
   description:
-    "A suite of AI-native tools for PeopleSoft: build in the browser, review PeopleCode with AI, retrofit upgrades, diagnose slow systems and modernize the user experience.",
-  keywords: ["PeopleSoft", "PeopleCode", "AI", "App Designer", "PUM upgrade", "Fluid", "psadmin"],
+    "AI-powered and independent tools that develop, understand, upgrade and modernize PeopleSoft — each with a working product, demo videos and a technical red paper. Designed and engineered by Velu Angusamy.",
+  keywords: ["PeopleSoft", "PeopleCode", "App Designer", "PUM upgrade", "Fluid", "psadmin", "PeopleSoft AI"],
   openGraph: {
     title: "PeopleSoft AI Studio",
-    description: "The modern toolchain for PeopleSoft.",
+    description: "PeopleSoft, re-engineered for the AI era.",
     type: "website",
   },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
-      <body className="font-sans">{children}</body>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-page"
+        >
+          Skip to content
+        </a>
+        <VideoModalProvider>{children}</VideoModalProvider>
+      </body>
     </html>
   );
 }

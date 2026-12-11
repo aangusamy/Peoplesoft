@@ -1,0 +1,214 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:06.107
+Introducing PSiQ, an AI assistant for PeopleSoft developers.
+
+2
+00:00:06.657 --> 00:00:10.910
+It runs in its own window, right beside Application Designer.
+
+3
+00:00:10.910 --> 00:00:14.466
+It explains, reviews, changes and fixes PeopleCode,
+
+4
+00:00:14.466 --> 00:00:17.046
+with live context from your database.
+
+5
+00:00:17.596 --> 00:00:21.979
+It plans Classic to Fluid conversions, diagnoses slow processes,
+
+6
+00:00:21.979 --> 00:00:25.129
+and maps who can open what. Let's see it live,
+
+7
+00:00:25.129 --> 00:00:27.047
+on a real PeopleSoft system.
+
+8
+00:00:29.397 --> 00:00:32.670
+First, a change. Open a program in App Designer,
+
+9
+00:00:32.670 --> 00:00:35.875
+and PSiQ picks up the editor you're working in.
+
+10
+00:00:36.397 --> 00:00:39.384
+Describe the change in plain English, and press Change.
+
+11
+00:00:39.734 --> 00:00:43.211
+PSiQ estimates the cost before anything is sent.
+
+12
+00:00:43.561 --> 00:00:46.111
+The change comes back as a diff. Accept,
+
+13
+00:00:46.111 --> 00:00:48.980
+and it goes into the editor as one undo step.
+
+14
+00:00:49.797 --> 00:00:52.673
+Now save. App Designer finds a syntax error.
+
+15
+00:00:54.197 --> 00:00:58.424
+PSiQ captures the error. Press Fix error, confirm the cost,
+
+16
+00:00:58.424 --> 00:01:00.789
+and it proposes the smallest fix.
+
+17
+00:01:02.297 --> 00:01:04.562
+Accept, save again, and it compiles.
+
+18
+00:01:04.562 --> 00:01:07.204
+App Designer's own Save is still the gate.
+
+19
+00:01:15.197 --> 00:01:16.942
+Next, Explain and Review,
+
+20
+00:01:16.942 --> 00:01:20.573
+on an L D A P sign-in function in record PeopleCode.
+
+21
+00:01:21.464 --> 00:01:24.557
+Select the code, ask a question, and press Explain.
+
+22
+00:01:34.064 --> 00:01:37.989
+Again, PSiQ asks before it sends, with the cost up front.
+
+23
+00:01:38.664 --> 00:01:42.021
+The answer is in plain language: what the function does,
+
+24
+00:01:42.021 --> 00:01:45.619
+and the records and queries it uses, read from the database.
+
+25
+00:01:53.464 --> 00:01:54.401
+Now, Review.
+
+26
+00:02:01.964 --> 00:02:06.076
+Review marks show up right inside App Designer's own editor,
+
+27
+00:02:06.076 --> 00:02:08.407
+with every finding listed in PSiQ.
+
+28
+00:02:14.664 --> 00:02:18.845
+Classic to Fluid. Pick a classic component. Here, User Profiles.
+
+29
+00:02:23.564 --> 00:02:27.851
+PSiQ reads the whole component from the database, read only,
+
+30
+00:02:27.851 --> 00:02:29.495
+and estimates the cost.
+
+31
+00:02:33.064 --> 00:02:35.389
+Confirm, and it writes the conversion plan.
+
+32
+00:02:48.230 --> 00:02:51.532
+You get a preview of every page, classic beside Fluid,
+
+33
+00:02:51.532 --> 00:02:53.243
+on a desktop and on a phone.
+
+34
+00:03:07.480 --> 00:03:11.385
+And the plan itself, in Word. The Fluid pages, the build steps,
+
+35
+00:03:11.385 --> 00:03:15.352
+and a plan check that's worked out from the data, not by the AI.
+
+36
+00:03:18.930 --> 00:03:22.749
+Diagnose. This Application Engine process is slow. Why?
+
+37
+00:03:23.580 --> 00:03:26.737
+Name the process, say what you see, and pick its trace file.
+
+38
+00:03:40.830 --> 00:03:45.108
+The trace is analysed on your PC first. More than a million lines,
+
+39
+00:03:45.108 --> 00:03:45.950
+read locally.
+
+40
+00:03:46.580 --> 00:03:49.347
+Only a summary and the hot code go to the AI,
+
+41
+00:03:49.347 --> 00:03:51.252
+and you confirm the cost first.
+
+42
+00:03:52.914 --> 00:03:57.366
+Back comes the diagnosis: the slowest SQL and PeopleCode, ranked,
+
+43
+00:03:57.366 --> 00:03:59.696
+with the evidence saved beside it.
+
+44
+00:04:12.614 --> 00:04:15.217
+Security. Who can open a component, and how?
+
+45
+00:04:21.014 --> 00:04:25.188
+Permission lists, roles, menu paths, and every user with access,
+
+46
+00:04:25.188 --> 00:04:28.907
+with findings flagged in red. Straight from the database,
+
+47
+00:04:28.907 --> 00:04:30.081
+with no AI at all.
+
+48
+00:04:37.514 --> 00:04:39.370
+Or run it for the whole database.
+
+49
+00:04:46.214 --> 00:04:49.779
+A security matrix of every user, role and permission list,
+
+50
+00:04:49.779 --> 00:04:52.422
+with its findings, and the files behind it.
+
+51
+00:04:54.214 --> 00:04:58.655
+PSiQ. Read only on the database. You approve every AI call.
+
+52
+00:04:58.655 --> 00:05:02.193
+And App Designer's Save stays the compile gate.
+
+53
+00:05:02.743 --> 00:05:04.791
+Part of PeopleSoft AI Studio.
+

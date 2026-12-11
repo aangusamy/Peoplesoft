@@ -1,0 +1,509 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "output": "upgrade-demo",
+  "intro": {
+    "beats": [
+      {
+        "id": "i1",
+        "text": "Introducing PS Upgrade Analyzer."
+      },
+      {
+        "id": "i2",
+        "text": "Every PUM image, tax update or bundle touches objects you've customized. It compares Oracle's delivered project three ways, with your customized source and the vanilla demo, and tells you, for every object, what to do, and why."
+      },
+      {
+        "id": "i3",
+        "text": "Let's run it on a demo project, built from a real HCM 9.2 demo database."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "term",
+      "num": "01",
+      "title": "Run the analysis",
+      "tag": "Local · AI optional",
+      "rec": "rec/run.json",
+      "cmd": "python upgrade_impact_analyzer.py --delivered source_code\\demo_project\\delivered --source source_code\\demo_project\\source --llm anthropic --no-impact",
+      "hold": 2.0,
+      "speed": [],
+      "focus": [
+        [
+          0,
+          "full"
+        ]
+      ],
+      "beats": [
+        {
+          "id": "a1",
+          "at": "@Drop the XML",
+          "label": "Three exports",
+          "hl": [
+            "source_code\\demo_project\\delivered",
+            "source_code\\demo_project\\source",
+            "source_code\\oracle_demo"
+          ],
+          "text": "Three App Designer exports go in: Oracle's delivered project, your customized source, and Oracle's demo database, the base your customizations were built on."
+        },
+        {
+          "id": "a2",
+          "at": "@Drop the XML",
+          "label": "A demo project",
+          "hl": [
+            "source_code\\demo_project\\delivered",
+            "source_code\\demo_project\\source"
+          ],
+          "text": "This demo project holds forty-seven real HCM definitions, with Oracle-style updates marked DEMO, and customer changes marked HRMOD, by two developers.",
+          "say": "This demo project holds forty-seven real HCM definitions, with Oracle-style updates marked demo, and customer changes marked H R mod, by two developers.",
+          "wait": "@Reading 1 delivered|-0.001"
+        },
+        {
+          "id": "a3",
+          "at": "@Read HCM_52_FULL",
+          "label": "Only what the project needs",
+          "hl": [
+            "Read HCM_52_FULL"
+          ],
+          "text": "The demo export is eleven gigabytes. It's indexed once, so a run reads only the objects in the project: forty-five, out of almost six hundred thousand, in under two seconds."
+        },
+        {
+          "id": "a4",
+          "at": "@LLM anthropic",
+          "label": "AI only for conflicts",
+          "hl": [
+            "LLM anthropic",
+            "Not cached"
+          ],
+          "text": "AI is used only where you and Oracle both changed a program: three conflicts to resolve, and six clean merges to check. Nothing else is sent."
+        },
+        {
+          "id": "a5",
+          "at": "@Send to the LLM",
+          "label": "You decide",
+          "hl": [
+            "Send to the LLM",
+            "Not sent"
+          ],
+          "text": "You see the token estimate first, and you decide. Here, we say no. The analysis still runs in full without it.",
+          "wait": "@Not sent|-0.2"
+        },
+        {
+          "id": "a6",
+          "at": "@Objects analyzed",
+          "label": "The verdict",
+          "hl": [
+            "No investigation needed",
+            "Needs investigation:"
+          ],
+          "text": "Forty-two of forty-seven objects need no investigation. Five go to a developer, each with its reason. The whole run took four seconds."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "web",
+      "num": "02",
+      "title": "The report",
+      "tag": "impact_report.html",
+      "focus": [
+        [
+          "b1",
+          -0.6,
+          {
+            "y": 330,
+            "w": 1480
+          }
+        ],
+        [
+          "b1",
+          2.5,
+          {
+            "y": 200,
+            "w": 1000,
+            "x": 500,
+            "mark": [
+              "42"
+            ]
+          }
+        ],
+        [
+          "b2",
+          0.0,
+          {
+            "y": 200,
+            "w": 1000,
+            "x": 500,
+            "mark": [
+              "No retrofit: migrate as delivered",
+              "No retrofit: delete as delivered"
+            ]
+          }
+        ],
+        [
+          "b3",
+          0.0,
+          {
+            "y": 200,
+            "w": 1100,
+            "x": 900,
+            "mark": [
+              "conflict not resolved",
+              "Oracle deletes a customized object",
+              "your change uses objects Oracle changed"
+            ]
+          }
+        ],
+        [
+          "b4",
+          0.0,
+          {
+            "y": 520,
+            "w": 1480
+          }
+        ],
+        [
+          "b5",
+          0.0,
+          {
+            "y": 600,
+            "w": 1300,
+            "x": 740,
+            "mark": [
+              "Expand / collapse",
+              "14 of 14 objects"
+            ]
+          }
+        ]
+      ],
+      "beats": [
+        {
+          "id": "b1",
+          "label": "The summary",
+          "text": "The report opens with the summary: how many objects need no investigation, and with what confidence."
+        },
+        {
+          "id": "b2",
+          "label": "No retrofit",
+          "text": "Thirty-two objects you never customized migrate as delivered, and one delete goes straight through."
+        },
+        {
+          "id": "b3",
+          "label": "Why a developer must look",
+          "text": "Five need a developer: three real conflicts, a customized program Oracle deletes, and a change that uses something Oracle changed."
+        },
+        {
+          "id": "b4",
+          "label": "A card per customization",
+          "text": "Then, a card for each of your fourteen customized objects, the ones to investigate first."
+        },
+        {
+          "id": "b5",
+          "label": "Find any object",
+          "text": "Search by object or status, filter by type, or expand every card at once. The page is a single file you can share."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "web",
+      "num": "03",
+      "title": "A real conflict",
+      "tag": "Investigate",
+      "focus": [
+        [
+          "c1",
+          -0.6,
+          {
+            "y": 930,
+            "w": 1300,
+            "tr": 1.4,
+            "mark": [
+              "%OperatorId <> \"HR_BATCH\" Then /* HRMOD-031 HRDEV01: skip for the interface u"
+            ]
+          }
+        ],
+        [
+          "c2",
+          0.0,
+          {
+            "y": 1180,
+            "w": 1300,
+            "mark": [
+              "INSTALLATION.INSTALLED_GP = \"Y\" Then /* DEMO 2611-03: Global Payroll too */"
+            ]
+          }
+        ],
+        [
+          "c3",
+          0.0,
+          {
+            "y": 1500,
+            "w": 1300
+          }
+        ],
+        [
+          "c4",
+          0.0,
+          {
+            "y": 1330,
+            "w": 1480
+          }
+        ],
+        [
+          "c5",
+          -0.6,
+          {
+            "y": 1900,
+            "w": 1300,
+            "tr": 1.4,
+            "mark": [
+              "/* HRMOD-014 HRDEV01: no spaces in an email address */"
+            ]
+          }
+        ],
+        [
+          "c5",
+          4.6,
+          {
+            "y": 2200,
+            "w": 1300,
+            "mark": [
+              "/* DEMO 2611-07: reject a second @ */"
+            ]
+          }
+        ]
+      ],
+      "beats": [
+        {
+          "id": "c1",
+          "label": "Your change",
+          "text": "Here, your developer changed a payroll check, to skip the interface user."
+        },
+        {
+          "id": "c2",
+          "label": "Oracle's change",
+          "text": "Oracle changed the very same condition, to cover Global Payroll too."
+        },
+        {
+          "id": "c3",
+          "label": "Lined up for a developer",
+          "text": "Both touched the same lines, so the merge marks a conflict: yours, the base, and Oracle's, lined up for the developer."
+        },
+        {
+          "id": "c4",
+          "label": "With AI on",
+          "text": "With AI turned on, only this program is sent. Its answer is used only if every change from both sides is still in it. Otherwise, it stays with the developer."
+        },
+        {
+          "id": "c5",
+          "label": "Another conflict",
+          "text": "The email check is another one. Your developer blocks spaces. Oracle now rejects a second at sign. Both rewrote the same line, so it waits for a developer.",
+          "say": "The email check is another one. Your developer blocks spaces. Oracle now rejects a second at sign. Both rewrote the same line, so it waits for a developer."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "web",
+      "num": "04",
+      "title": "What else needs a look",
+      "tag": "Investigate",
+      "focus": [
+        [
+          "d1",
+          -0.6,
+          {
+            "y": 4560,
+            "w": 1300,
+            "tr": 1.6,
+            "mark": [
+              "Your change uses Record PERSONAL_PHONE (Take delivered)"
+            ]
+          }
+        ],
+        [
+          "d1",
+          5.5,
+          {
+            "y": 4580,
+            "w": 1300,
+            "mark": [
+              "If None(PERSONAL_PHONE.PHONE) Then"
+            ]
+          }
+        ],
+        [
+          "d2",
+          0.0,
+          {
+            "y": 4030,
+            "w": 1300,
+            "tr": 1.2,
+            "mark": [
+              "Oracle deletes a customized object"
+            ]
+          }
+        ]
+      ],
+      "beats": [
+        {
+          "id": "d1",
+          "label": "Uses what Oracle changed",
+          "text": "This program merges cleanly. But your new lines read the phone record, and Oracle changed that record in this same project. So it's flagged for a developer."
+        },
+        {
+          "id": "d2",
+          "label": "Oracle deletes your program",
+          "text": "And here, Oracle deletes a program you customized. Your work isn't deleted silently: a developer confirms first."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "web",
+      "num": "05",
+      "title": "Simple retrofits",
+      "tag": "Simple retrofit",
+      "focus": [
+        [
+          "e1",
+          -0.6,
+          {
+            "y": 6500,
+            "w": 1300,
+            "tr": 1.6
+          }
+        ],
+        [
+          "e2",
+          0.0,
+          {
+            "y": 6000,
+            "w": 1300,
+            "mark": [
+              "medium"
+            ]
+          }
+        ],
+        [
+          "e3",
+          0.0,
+          {
+            "y": 5330,
+            "w": 1300,
+            "tr": 1.2
+          }
+        ],
+        [
+          "e4",
+          0.0,
+          {
+            "y": 12250,
+            "w": 1300,
+            "tr": 1.8
+          }
+        ]
+      ],
+      "beats": [
+        {
+          "id": "e1",
+          "label": "Merged, ready to paste",
+          "text": "Where your change and Oracle's don't overlap, you get the merged PeopleCode, ready to paste into App Designer."
+        },
+        {
+          "id": "e2",
+          "label": "Medium, until AI checks it",
+          "text": "A line merge can still hide a logical clash, so it's rated medium confidence. With the AI check, a clean result is rated high."
+        },
+        {
+          "id": "e3",
+          "label": "Records and fields too",
+          "text": "Records and fields are merged on their definitions: your query security record is kept, along with Oracle's new description."
+        },
+        {
+          "id": "e4",
+          "label": "Keep yours",
+          "text": "And where Oracle didn't change your object at all, the answer is simple: keep yours."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "term",
+      "num": "06",
+      "title": "The hand-off",
+      "tag": "Plain files",
+      "rec": "rec/files.json",
+      "hold": 2.5,
+      "speed": [],
+      "focus": [
+        [
+          0,
+          "full"
+        ]
+      ],
+      "beats": [
+        {
+          "id": "f1",
+          "at": "@impact_analysis.csv",
+          "label": "One folder per run",
+          "hl": [
+            "impact_report.html",
+            "impact_analysis.csv",
+            "manifest.csv"
+          ],
+          "text": "Everything from the run is in one folder: the report, a CSV with a row for every object, the manifest of what would be sent to AI, and the merged PeopleCode, one file per program.",
+          "wait": "@$csv = Import-Csv|-0.05"
+        },
+        {
+          "id": "f2",
+          "at": "@Count Name",
+          "label": "The same answer, as data",
+          "hl": [
+            "investigate",
+            "simple retrofit",
+            "no retrofit"
+          ],
+          "text": "The CSV gives the same answer, ready for a tracker: thirty-three with no retrofit, nine simple retrofits, five to investigate."
+        },
+        {
+          "id": "f3",
+          "at": "@conflict not resolved",
+          "label": "A work list",
+          "hl": [
+            "conflict not resolved",
+            "Oracle deletes",
+            "your change uses"
+          ],
+          "text": "Filter it to the five, and each comes with its reason. That's the work list for your developers."
+        },
+        {
+          "id": "f4",
+          "at": "@<<<<<<< yours",
+          "label": "Conflicts, marked",
+          "hl": [
+            "<<<<<<< yours",
+            "||||||| base",
+            "=======",
+            ">>>>>>> delivered"
+          ],
+          "text": "And each conflict file is already merged around the clash: yours, the base, and Oracle's, marked the way Git marks them."
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "beats": [
+      {
+        "id": "o1",
+        "text": "PS Upgrade Analyzer. A true three-way compare. A clear answer for every object, with its reason. And AI only for real conflicts, checked before it's used."
+      },
+      {
+        "id": "o2",
+        "text": "With your metadata index, it also lists custom objects elsewhere that use what Oracle changed. Part of PeopleSoft AI Studio."
+      }
+    ]
+  }
+}

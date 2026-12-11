@@ -1,0 +1,152 @@
+panel {"x":988,"y":12,"width":440,"height":786,"top":12,"right":1428,"bottom":798,"left":988}
+<div#psa-hdr> 
+  <span.psa-av> 
+    <i> 
+    <i> 
+  <div.psa-who> 
+    <div.psa-name> 
+      <small> PeopleSoft Intelligent Assistant
+    <div#psa-status> Ready
+  <button#psa-rec.psa-ib> 
+    <span> 
+  <button#psa-new.psa-ib> 
+    <svg> 
+      <path> 
+      <path> 
+  <button#psa-wide.psa-ib> 
+    <svg> 
+      <path> 
+      <path> 
+      <path> 
+      <path> 
+  <button#psa-close.psa-ib> 
+    <svg> 
+      <path> 
+      <path> 
+<div#psa-ctx> 
+<div#psa-log> 
+  <div.psa-welcome> 
+    <h2> Good evening, Velu
+    <p> I'm Pia, your PeopleSoft Intelligent Assistant. Tell me in your own words what y
+    <div.psa-news> 
+      <button.psa-news-x> ×
+      <b> What's new
+      <ul> 
+        <li> 
+          <strong> Pia
+        <li> Processes of yours that failed in the last 24 hours show up here: one click to f
+        <li> Cards that fit the page you are on come first.
+    <div.psa-sec> I CAN
+    <div.psa-grid> 
+      <button.psa-tile> 
+        <span.psa-tic> 
+          <svg> 
+            <path> 
+            <path> 
+        <span.psa-tt> 
+          <b> Run: Add an emergency contact
+          <small> 7 steps · Checks the scheduler and HR data quality, adds one emergency contact, 
+      <button.psa-tile> 
+        <span.psa-tic> 
+          <svg> 
+            <path> 
+            <path> 
+        <span.psa-tt> 
+          <b> Run: Set up a test user
+          <small> 6 steps · Creates a test user profile with the Employee role, syncs portal secur
+      <button.psa-tile> 
+        <span.psa-tic> 
+          <svg> 
+            <path> 
+        <span.psa-tt> 
+          <b> Watch something for me
+          <small> Failed or stuck processes, data checks: I alert by email
+      <button.psa-tile> 
+        <span.psa-tic> 
+          <svg> 
+            <path> 
+        <span.psa-tt> 
+          <b> What happened overnight?
+          <small> 4 monitors running
+      <button.psa-tile> 
+        <span.psa-tic> 
+          <svg> 
+            <path> 
+        <span.psa-tt> 
+          <b> Troubleshoot a process
+          <small> Why did my last process fail?
+      <button.psa-tile> 
+        <span.psa-tic> 
+          <svg> 
+            <rect> 
+            <path> 
+        <span.psa-tt> 
+          <b> Check someone's access
+          <small> Why can't a user open a page?
+      <button.psa-tile> 
+        <span.psa-tic> 
+          <svg> 
+            <rect> 
+            <path> 
+            <path> 
+        <span.psa-tt> 
+          <b> Review absence approvals
+          <small> I check each request and recommend
+      <button.psa-tile> 
+        <span.psa-tic> 
+          <svg> 
+            <path> 
+            <path> 
+        <span.psa-tt> 
+          <b> Ask the data
+          <small> How many, who, which: from your PS Queries
+      <button.psa-tile> 
+        <span.psa-tic> 
+          <svg> 
+            <path> 
+        <span.psa-tt> 
+          <b> Audit dashboard
+          <small> Who used the agent, what it cost, what failed
+      <button.psa-tile> 
+        <span.psa-tic> 
+          <svg> 
+            <path> 
+        <span.psa-tt> 
+          <b> Add an emergency contact for an employee
+          <small> Add Ryan Harris as an emergency contact for employee KU0010, he's her child, pho
+      <button.psa-tile> 
+        <span.psa-tic> 
+          <svg> 
+            <path> 
+        <span.psa-tt> 
+          <b> Location Table Per705
+          <small> add new location chn02 (dlf tech park) in setid share, then run the location tab
+      <button.psa-tile.psa-new> 
+        <span.psa-tic> 
+          <svg> 
+            <path> 
+        <span.psa-tt> 
+          <b> Something new
+          <small> Describe it and I will work it out on screen
+<div#psa-recentpop> 
+<div#psa-files> 
+<form#psa-form> 
+  <button#psa-hist.psa-ib> 
+    <svg> 
+      <circle> 
+      <path> 
+  <button#psa-attach.psa-ib> 
+    <svg> 
+      <path> 
+  <input#psa-file> 
+  <textarea#psa-input> 
+  <button#psa-send> 
+    <svg> 
+      <path> 
+      <path> 
+<div#psa-bar> 
+  <button#psa-feat> 
+    <span> ▾
+  <div#psa-featmenu> 
+  <span#psa-hint> Enter to send · Shift+Enter new line · Ctrl+/
+  <button#psa-dogs> ◉ 4 watchdogs (0 active)

@@ -1,0 +1,322 @@
+WEBVTT
+
+1
+00:00:01.300 --> 00:00:04.692
+Introducing Pia, the PeopleSoft Intelligent Assistant.
+
+2
+00:00:05.242 --> 00:00:09.224
+Pia lives inside PeopleSoft. Tell it what you need in plain words,
+
+3
+00:00:09.224 --> 00:00:12.362
+and it does the work on screen, in your own session,
+
+4
+00:00:12.362 --> 00:00:15.077
+and checks with you before anything is saved.
+
+5
+00:00:15.627 --> 00:00:17.985
+It reads documents, runs your runbooks,
+
+6
+00:00:17.985 --> 00:00:21.070
+troubleshoots failed processes and security access,
+
+7
+00:00:21.070 --> 00:00:23.307
+and answers questions from your data.
+
+8
+00:00:23.857 --> 00:00:27.676
+Here it is, live, on a PeopleSoft HCM demo system.
+
+9
+00:00:29.676 --> 00:00:33.345
+Pia is on every PeopleSoft page. One click opens it.
+
+10
+00:00:33.695 --> 00:00:36.810
+It opens on what you can ask it, based on your own roles.
+
+11
+00:00:38.787 --> 00:00:40.151
+Ask in your own words:
+
+12
+00:00:40.151 --> 00:00:43.435
+add a friend as an emergency contact for an employee,
+
+13
+00:00:43.435 --> 00:00:44.675
+with a phone number.
+
+14
+00:00:47.368 --> 00:00:51.552
+Pia doesn't guess. An employee can have only one primary contact,
+
+15
+00:00:51.552 --> 00:00:54.771
+and the phone field takes digits only, so it asks.
+
+16
+00:00:56.834 --> 00:00:58.349
+You answer in a few words.
+
+17
+00:01:01.168 --> 00:01:04.432
+Then a summary card shows exactly what will be entered.
+
+18
+00:01:04.432 --> 00:01:06.629
+Nothing runs until you click Confirm.
+
+19
+00:01:11.789 --> 00:01:15.565
+Now Pia does the work on screen, in a PeopleSoft workspace,
+
+20
+00:01:15.565 --> 00:01:18.253
+step by step. It runs in your own session,
+
+21
+00:01:18.253 --> 00:01:20.813
+so it can only do what your roles allow.
+
+22
+00:01:22.380 --> 00:01:25.367
+PeopleSoft saved it, and Pia tells you what changed.
+
+23
+00:01:28.699 --> 00:01:32.962
+Now a document: an access request form for three new joiners.
+
+24
+00:01:32.962 --> 00:01:36.038
+Attach the PDF, and say, create these users.
+
+25
+00:01:43.342 --> 00:01:47.612
+Pia reads the form and puts all three people in one review table.
+
+26
+00:01:47.612 --> 00:01:49.123
+Nothing is created yet.
+
+27
+00:01:55.834 --> 00:01:58.840
+One role was handwritten over the typed one.
+
+28
+00:01:58.840 --> 00:02:01.642
+HR Admin is not an exact PeopleSoft role,
+
+29
+00:02:01.642 --> 00:02:03.898
+so Pia flags it for you to check.
+
+30
+00:02:07.525 --> 00:02:11.460
+You fix it right in the table, and type the password on the card.
+
+31
+00:02:11.460 --> 00:02:13.882
+It never reaches the service, or the AI.
+
+32
+00:02:19.065 --> 00:02:22.069
+Then it creates the users one by one, on screen,
+
+33
+00:02:22.069 --> 00:02:23.822
+with a result for every row.
+
+34
+00:02:30.821 --> 00:02:34.234
+All three user profiles are saved, with the corrected role.
+
+35
+00:02:35.684 --> 00:02:39.453
+Runbooks are the checklists your team already follows. Pick one,
+
+36
+00:02:39.453 --> 00:02:41.103
+and Pia asks for its inputs.
+
+37
+00:02:46.085 --> 00:02:50.766
+This one has seven steps: three read-only checks, a task, two reports,
+
+38
+00:02:50.766 --> 00:02:52.037
+and an HR sign-off.
+
+39
+00:02:56.258 --> 00:02:59.928
+The checks run first. One finds a data problem and warns,
+
+40
+00:02:59.928 --> 00:03:03.469
+without stopping the run. Then the task runs on screen.
+
+41
+00:03:05.270 --> 00:03:06.748
+It submits both reports,
+
+42
+00:03:06.748 --> 00:03:10.134
+and follows them in Process Monitor until they succeed.
+
+43
+00:03:14.852 --> 00:03:18.868
+The last step waits for a person. Approve, and the run is complete,
+
+44
+00:03:18.868 --> 00:03:21.145
+with every step and its result logged.
+
+45
+00:03:29.667 --> 00:03:34.851
+When a process fails, just ask: why did process 557280 fail?
+
+46
+00:03:36.912 --> 00:03:41.384
+Pia investigates like an admin would: the log files, the message log,
+
+47
+00:03:41.384 --> 00:03:45.339
+earlier runs, and the PeopleCode itself. All of it read-only.
+
+48
+00:03:54.359 --> 00:03:58.221
+In under half a minute: a code issue, with high confidence.
+
+49
+00:03:58.221 --> 00:04:01.036
+A hard-coded division by zero, in step two.
+
+50
+00:04:01.386 --> 00:04:03.391
+Every finding comes with its evidence.
+
+51
+00:04:10.100 --> 00:04:13.108
+And the fix: corrected code, and how to run it again.
+
+52
+00:04:18.549 --> 00:04:22.581
+Security next. Why can't ABSMITH open Create Job Opening?
+
+53
+00:04:31.952 --> 00:04:36.557
+Pia walks the whole security chain in the PeopleTools tables: the user,
+
+54
+00:04:36.557 --> 00:04:39.995
+roles, permission lists, page actions and menu links.
+
+55
+00:04:47.602 --> 00:04:51.906
+One permission list is missing. The smallest fix is an existing role,
+
+56
+00:04:51.906 --> 00:04:55.026
+Hiring Manager, with its side effects spelled out.
+
+57
+00:04:59.544 --> 00:05:02.552
+Click Apply, and Pia makes exactly that change,
+
+58
+00:05:02.552 --> 00:05:04.152
+on the User Profile page.
+
+59
+00:05:09.247 --> 00:05:11.903
+Then it stops. Saving needs your approval,
+
+60
+00:05:11.903 --> 00:05:14.559
+and the service enforces that, not the AI.
+
+61
+00:05:23.487 --> 00:05:24.768
+Approved and saved.
+
+62
+00:05:24.768 --> 00:05:28.543
+It even offers to turn what it did into a reusable task.
+
+63
+00:05:29.993 --> 00:05:31.633
+Questions about your data:
+
+64
+00:05:31.633 --> 00:05:35.796
+how many active employees in each department? Top ten, as a chart.
+
+65
+00:05:36.871 --> 00:05:40.732
+Answers come only from PS Queries your team wrote for Pia,
+
+66
+00:05:40.732 --> 00:05:45.191
+in Query Manager. It picks the right one and runs it in PeopleSoft.
+
+67
+00:05:46.600 --> 00:05:50.302
+The top ten, with the caveats a careful analyst would add:
+
+68
+00:05:50.302 --> 00:05:53.939
+job rows are not people, and inactive rows were left out.
+
+69
+00:05:57.048 --> 00:06:00.461
+And the chart, with the full result ready to download to Excel.
+
+70
+00:06:10.273 --> 00:06:14.273
+Admins get more: watchdogs that keep an eye on jobs overnight,
+
+71
+00:06:14.273 --> 00:06:18.337
+regression tests, and Excel loads through Component Interfaces.
+
+72
+00:06:19.221 --> 00:06:22.572
+And everything Pia does is audited: who asked, what ran,
+
+73
+00:06:22.572 --> 00:06:24.725
+every Claude call, and what it cost.
+
+74
+00:06:30.918 --> 00:06:35.313
+Cost by day, by feature and by user, with a monthly budget and alerts.
+
+75
+00:06:40.688 --> 00:06:43.248
+And a full audit log, to filter and export.
+
+76
+00:06:46.098 --> 00:06:48.765
+Pia, the PeopleSoft Intelligent Assistant.
+
+77
+00:06:49.315 --> 00:06:53.452
+Nothing is saved without your approval. It works in your own session,
+
+78
+00:06:53.452 --> 00:06:56.449
+with your own roles. Passwords never reach the AI.
+
+79
+00:06:56.449 --> 00:06:58.488
+And everything it does is audited.
+
+80
+00:06:59.038 --> 00:07:01.086
+Part of PeopleSoft AI Studio.
+

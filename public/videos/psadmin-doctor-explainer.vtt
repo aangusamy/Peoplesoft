@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:04.973
+psadmin Doctor. When PeopleSoft is slow, get a diagnosis.
+
+2
+00:00:06.600 --> 00:00:11.087
+PeopleSoft is slow. It's the hardest ticket an administrator gets.
+
+3
+00:00:11.087 --> 00:00:15.234
+The cause could be the SQL, the app server, Tuxedo, the host,
+
+4
+00:00:15.234 --> 00:00:18.973
+or the database. And everyone is waiting for an answer.
+
+5
+00:00:20.573 --> 00:00:24.987
+psadmin Doctor runs a consultation, the way a doctor would. First,
+
+6
+00:00:24.987 --> 00:00:28.465
+an interview. What's slow, for whom, and since when.
+
+7
+00:00:28.465 --> 00:00:33.080
+Then an examination of the domain, Tuxedo, the host and the database.
+
+8
+00:00:33.080 --> 00:00:36.424
+Then a differential diagnosis, and a prescription.
+
+9
+00:00:38.024 --> 00:00:42.497
+It reads online and App Engine traces, and ranks slow SQL, loops,
+
+10
+00:00:42.497 --> 00:00:47.177
+and duplicate queries by impact. Every cause is scored with reasons,
+
+11
+00:00:47.177 --> 00:00:50.205
+and only evidence can make a cause probable.
+
+12
+00:00:51.805 --> 00:00:55.426
+It runs locally, or offline on copied domain files.
+
+13
+00:00:55.426 --> 00:00:57.555
+Database checks are read only,
+
+14
+00:00:57.555 --> 00:01:00.466
+and no Oracle Diagnostics Pack is needed.
+
+15
+00:01:02.066 --> 00:01:06.290
+psadmin Doctor. Request a demo, and get your system a check-up.
+

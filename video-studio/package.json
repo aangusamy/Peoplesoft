@@ -1,0 +1,14 @@
+{
+  "name": "psai-video-studio",
+  "private": true,
+  "type": "module",
+  "description": "Builds the website's trailer and explainer videos. See README.md.",
+  "scripts": {
+    "voice": "python tts.py",
+    "preview": "node render.mjs --preview",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

@@ -1,0 +1,281 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:02.535
+Introducing PSX Mobile.
+
+2
+00:00:04.538 --> 00:00:09.112
+First, the challenge. This is a classic PeopleSoft page on a phone.
+
+3
+00:00:09.112 --> 00:00:13.619
+It's the desktop page, shrunk down to fit. Tiny text. Pinch, zoom,
+
+4
+00:00:13.619 --> 00:00:14.984
+and scroll sideways.
+
+5
+00:00:15.784 --> 00:00:20.682
+Oracle's answer is Fluid. But that means converting every page, one by one.
+
+6
+00:00:20.682 --> 00:00:24.339
+A new page, new PeopleCode, and a full round of testing.
+
+7
+00:00:25.842 --> 00:00:28.549
+That's where PSX Mobile comes into play.
+
+8
+00:00:28.549 --> 00:00:35.860
+Would you believe that one JavaScript file can turn your classic presentation layer into a Fluid experience?
+
+9
+00:00:35.860 --> 00:00:38.770
+Same pages, same PeopleCode, no conversion.
+
+10
+00:00:39.670 --> 00:00:41.757
+Let's pick up the phone, and see it live.
+
+11
+00:00:43.961 --> 00:00:49.060
+Here's the sign-in page, in the same design. User I D, password, and sign in.
+
+12
+00:00:49.360 --> 00:00:54.039
+This is the homepage on a phone. A greeting, your workspaces across the top,
+
+13
+00:00:54.039 --> 00:00:56.933
+a few quick counts, and your tiles, two by two.
+
+14
+00:00:57.233 --> 00:00:59.670
+Tap a workspace, and the tiles change with it.
+
+15
+00:01:00.169 --> 00:01:05.075
+At the bottom, a tab bar, just like an app. Home, Search, Navigator, Favorites,
+
+16
+00:01:05.075 --> 00:01:05.758
+and Recent.
+
+17
+00:01:06.058 --> 00:01:07.541
+Let's open the Navigator.
+
+18
+00:01:08.966 --> 00:01:13.425
+It's full screen. Your recent pages first, then every area you can open.
+
+19
+00:01:13.725 --> 00:01:15.277
+We go one level at a time.
+
+20
+00:01:19.605 --> 00:01:20.663
+PeopleTools.
+
+21
+00:01:21.869 --> 00:01:22.699
+Security.
+
+22
+00:01:24.108 --> 00:01:25.217
+User Profiles.
+
+23
+00:01:26.019 --> 00:01:30.243
+Each level shows its page and folder counts, and has its own search box.
+
+24
+00:01:30.543 --> 00:01:32.468
+And here's the User Profiles page.
+
+25
+00:01:35.425 --> 00:01:37.947
+A classic component, laid out for the phone.
+
+26
+00:01:37.947 --> 00:01:40.182
+Let's look for users starting with A C.
+
+27
+00:01:41.472 --> 00:01:44.501
+The results come back as a list. We'll open Alan Carr.
+
+28
+00:01:46.183 --> 00:01:51.558
+On top, a header like Fluid. Search to go back, the page and the user, and Save.
+
+29
+00:01:51.558 --> 00:01:56.530
+Tabs become pills, sections become cards, and check boxes become switches.
+
+30
+00:01:56.830 --> 00:01:58.497
+Let's update Alan's email.
+
+31
+00:01:59.691 --> 00:02:04.235
+Edit Email Addresses opens as a full-screen sheet. We type the new address.
+
+32
+00:02:04.535 --> 00:02:05.562
+And tap OK.
+
+33
+00:02:06.263 --> 00:02:07.964
+PeopleSoft checks the address,
+
+34
+00:02:07.964 --> 00:02:12.047
+and its warning comes up as a sheet from the bottom, with large buttons.
+
+35
+00:02:12.047 --> 00:02:12.955
+We'll accept it.
+
+36
+00:02:13.532 --> 00:02:16.391
+Save is now filled, because there's something to save.
+
+37
+00:02:16.691 --> 00:02:17.524
+Tap Save.
+
+38
+00:02:19.919 --> 00:02:20.616
+Saved.
+
+39
+00:02:21.216 --> 00:02:25.763
+Next, search. From any page, tap the search icon, and type what you want.
+
+40
+00:02:25.763 --> 00:02:28.192
+Each result shows where the page lives.
+
+41
+00:02:28.492 --> 00:02:31.351
+Modify a Person, in Workforce Administration.
+
+42
+00:02:33.201 --> 00:02:34.949
+We search by employee I D.
+
+43
+00:02:39.547 --> 00:02:44.944
+Here's Steve Warner. Biographical details in one column, with large, easy fields.
+
+44
+00:02:45.244 --> 00:02:48.316
+On Contact Information, let's add his mobile number.
+
+45
+00:02:48.616 --> 00:02:50.728
+Pick the phone type, and type the number.
+
+46
+00:02:52.838 --> 00:02:53.628
+And Save.
+
+47
+00:02:56.210 --> 00:03:01.176
+Saved. That's PeopleSoft's own save, with its PeopleCode and validation,
+
+48
+00:03:01.176 --> 00:03:02.418
+exactly as before.
+
+49
+00:03:02.821 --> 00:03:04.762
+Now Departments, from search again.
+
+50
+00:03:08.074 --> 00:03:10.634
+The Set I D is already filled in. Search.
+
+51
+00:03:13.074 --> 00:03:16.551
+The departments come back as cards. Let's open the first one.
+
+52
+00:03:19.512 --> 00:03:23.181
+Each section is a card. Swipe to move around, and switch tabs.
+
+53
+00:03:26.347 --> 00:03:30.059
+Look-ups open as full-screen sheets, with their results as cards.
+
+54
+00:03:31.873 --> 00:03:34.512
+Finally, let's submit a process. Back home.
+
+55
+00:03:37.504 --> 00:03:38.680
+Into the Navigator.
+
+56
+00:03:44.882 --> 00:03:45.940
+PeopleTools.
+
+57
+00:03:48.764 --> 00:03:49.892
+Process Scheduler.
+
+58
+00:03:50.704 --> 00:03:52.287
+And a quick search in this folder.
+
+59
+00:03:53.118 --> 00:03:54.761
+Schedule Process Requests.
+
+60
+00:03:57.898 --> 00:03:59.459
+We open our run control.
+
+61
+00:04:01.051 --> 00:04:01.810
+Tap Run.
+
+62
+00:04:05.826 --> 00:04:10.285
+The Process Scheduler Request opens as a sheet, with OK always at hand.
+
+63
+00:04:16.192 --> 00:04:17.970
+Select the process, and OK.
+
+64
+00:04:21.030 --> 00:04:24.465
+Submitted. PeopleSoft gives us the process instance number.
+
+65
+00:04:27.371 --> 00:04:30.528
+So what's behind all this? Two HTML objects.
+
+66
+00:04:31.797 --> 00:04:36.192
+PSX live J S is the engine, a single JavaScript file.
+
+67
+00:04:39.376 --> 00:04:42.341
+And PSX config J S holds the settings.
+
+68
+00:04:42.641 --> 00:04:47.096
+To give a classic page this design, you add its component name to one list,
+
+69
+00:04:47.096 --> 00:04:47.868
+fluid layout.
+
+70
+00:04:50.268 --> 00:04:53.617
+PSX Mobile. Classic pages, made for mobile.

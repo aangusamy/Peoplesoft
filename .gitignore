@@ -33,3 +33,26 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Video studio (generated)
+/video-studio/node_modules
+/video-studio/out
+/video-studio/audio
+.recovered/
+
+# Raw recordings and originals (site serves the compressed copies in public/videos)
+/Videos/
+
+# Video studio generated media (keep scripts only)
+/video-studio/**/out/
+/video-studio/**/audio/
+/video-studio/**/clips/
+/video-studio/**/rec/
+/video-studio/**/frames/
+/video-studio/**/*.jpg
+/video-studio/**/*.png
+/video-studio/**/*.wav
+/video-studio/**/*.mp3
+/video-studio/**/*.mp4
+/video-studio/**/*.log
+__pycache__/

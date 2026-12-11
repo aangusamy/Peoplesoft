@@ -1,0 +1,82 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "output": "psiq-demo",
+  "intro": {
+    "beats": [
+      { "id": "i1", "text": "Introducing PSiQ, an AI assistant for PeopleSoft developers." },
+      { "id": "i2", "text": "It runs in its own window, right beside Application Designer. It explains, reviews, changes and fixes PeopleCode, with live context from your database." },
+      { "id": "i3", "text": "It plans Classic to Fluid conversions, diagnoses slow processes, and maps who can open what. Let's see it live, on a real PeopleSoft system." }
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1", "num": "01", "title": "Change & Fix error", "tag": "Code Assist \u00b7 AI", "src": "C:/Velu/2026/4PSiQ/VIDEOS/1.mp4", "end": 46,
+      "speed": [[46, 51, 2]],
+      "focus": [[0, "full"], [7.5, "panel"], [14.5, "full"], [21.5, "dialogL"], [25, "panel"], [27.5, "dialogC"], [31, "panel"], [37, "full"]],
+      "beats": [
+        { "id": "a1", "at": 0.6, "label": "Open a program", "text": "First, a change. Open a program in App Designer, and PSiQ picks up the editor you're working in." },
+        { "id": "a2", "at": 7.6, "label": "Describe the change", "text": "Describe the change in plain English, and press Change." },
+        { "id": "a3", "at": 10.4, "label": "Cost first", "text": "PSiQ estimates the cost before anything is sent." },
+        { "id": "a4", "at": 14.2, "label": "Accept the diff", "text": "The change comes back as a diff. Accept, and it goes into the editor as one undo step." },
+        { "id": "a5", "at": 21.0, "label": "Save fails", "text": "Now save. App Designer finds a syntax error." },
+        { "id": "a6", "at": 25.4, "label": "Fix error", "text": "PSiQ captures the error. Press Fix error, confirm the cost, and it proposes the smallest fix." },
+        { "id": "a7", "at": 33.5, "label": "Save compiles", "text": "Accept, save again, and it compiles. App Designer's own Save is still the gate." }
+      ]
+    },
+    {
+      "id": "s2", "num": "02", "title": "Explain & Review", "tag": "Code Assist \u00b7 AI", "src": "C:/Velu/2026/4PSiQ/VIDEOS/2.mp4", "end": 73.6,
+      "speed": [[0, 7, 1.5], [23, 32, 3], [52, 61, 3]],
+      "focus": [[0, "full"], [13.5, "panel"], [21.5, "dialogR"], [24, "panel"], [33, "panel"], [40, "full"], [49, "dialogL"], [52.5, "full"]],
+      "beats": [
+        { "id": "b1", "at": 0.6, "label": "Record PeopleCode", "text": "Next, Explain and Review, on an L D A P sign-in function in record PeopleCode." },
+        { "id": "b2", "at": 9.0, "label": "Ask a question", "text": "Select the code, ask a question, and press Explain." },
+        { "id": "b3", "at": 21.6, "label": "You approve the call", "text": "Again, PSiQ asks before it sends, with the cost up front." },
+        { "id": "b4", "at": 32.2, "label": "Plain-language answer", "text": "The answer is in plain language: what the function does, and the records and queries it uses, read from the database." },
+        { "id": "b5", "at": 47.0, "label": "Review", "text": "Now, Review." },
+        { "id": "b6", "at": 61.5, "label": "Marks in the editor", "text": "Review marks show up right inside App Designer's own editor, with every finding listed in PSiQ." }
+      ]
+    },
+    {
+      "id": "s3", "num": "03", "title": "Classic to Fluid", "tag": "Modernize \u00b7 AI", "src": "C:/Velu/2026/4PSiQ/VIDEOS/3.mp4", "end": 80.6,
+      "speed": [[15, 21, 2], [28, 40, 3], [40, 47, 1.5], [64, 70, 2]],
+      "focus": [[0, "full"], [6.5, "dialogTL"], [15, "panel"], [21.5, "dialogR"], [27, "panel"], [41, "full"]],
+      "beats": [
+        { "id": "c1", "at": 0.6, "label": "Pick a component", "text": "Classic to Fluid. Pick a classic component. Here, User Profiles." },
+        { "id": "c2", "at": 9.5, "label": "Read only", "text": "PSiQ reads the whole component from the database, read only, and estimates the cost." },
+        { "id": "c3", "at": 22.0, "label": "Write the plan", "text": "Confirm, and it writes the conversion plan." },
+        { "id": "c4", "at": 47.5, "label": "Classic beside Fluid", "text": "You get a preview of every page, classic beside Fluid, on a desktop and on a phone." },
+        { "id": "c5", "at": 69.5, "label": "The plan, in Word", "text": "And the plan itself, in Word. The Fluid pages, the build steps, and a plan check that's worked out from the data, not by the AI." }
+      ]
+    },
+    {
+      "id": "s4", "num": "04", "title": "Diagnose", "tag": "Diagnose \u00b7 local analysis + AI", "src": "C:/Velu/2026/4PSiQ/VIDEOS/4.mp4", "end": 85.6,
+      "speed": [[5, 21, 2], [31, 50, 4], [54, 61, 3], [70, 80, 2]],
+      "focus": [[0, "full"], [3, "dialogTL"], [23, "full"], [27, "dialogTL"], [30.5, "panel"], [51.5, "dialogC"], [54.5, "panel"], [69.5, "full"]],
+      "beats": [
+        { "id": "d1", "at": 0.6, "label": "A slow process", "text": "Diagnose. This Application Engine process is slow. Why?" },
+        { "id": "d2", "at": 5.5, "label": "Name it, add the trace", "text": "Name the process, say what you see, and pick its trace file." },
+        { "id": "d3", "at": 30.5, "label": "Read on your PC", "text": "The trace is analysed on your PC first. More than a million lines, read locally." },
+        { "id": "d4", "at": 50.5, "label": "Only a summary is sent", "text": "Only a summary and the hot code go to the AI, and you confirm the cost first." },
+        { "id": "d5", "at": 61.5, "label": "Diagnosis", "text": "Back comes the diagnosis: the slowest SQL and PeopleCode, ranked, with the evidence saved beside it." }
+      ]
+    },
+    {
+      "id": "s5", "num": "05", "title": "Security", "tag": "Security \u00b7 database only, no AI", "src": "C:/Velu/2026/4PSiQ/VIDEOS/5.mp4", "end": 44.4,
+      "speed": [[31, 37, 2]],
+      "focus": [[0, "dialogTL"], [8.5, "full"]],
+      "beats": [
+        { "id": "e1", "at": 0.6, "label": "Who can open it?", "text": "Security. Who can open a component, and how?" },
+        { "id": "e2", "at": 9.0, "label": "Straight from the database", "text": "Permission lists, roles, menu paths, and every user with access, with findings flagged in red. Straight from the database, with no AI at all." },
+        { "id": "e3", "at": 25.5, "label": "The whole database", "text": "Or run it for the whole database." },
+        { "id": "e4", "at": 37.2, "label": "Security matrix", "text": "A security matrix of every user, role and permission list, with its findings, and the files behind it." }
+      ]
+    }
+  ],
+  "outro": {
+    "beats": [
+      { "id": "o1", "text": "PSiQ. Read only on the database. You approve every AI call. And App Designer's Save stays the compile gate." },
+      { "id": "o2", "text": "Part of PeopleSoft AI Studio." }
+    ]
+  }
+}

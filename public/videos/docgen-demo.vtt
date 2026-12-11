@@ -1,0 +1,306 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:03.653
+Introducing PS Document Generator.
+
+2
+00:00:04.203 --> 00:00:06.635
+Point it at any PeopleSoft component.
+
+3
+00:00:06.635 --> 00:00:09.856
+It gathers everything that component really uses,
+
+4
+00:00:09.856 --> 00:00:11.959
+from your own exported metadata.
+
+5
+00:00:11.959 --> 00:00:15.377
+Then AI writes the documentation from that evidence,
+
+6
+00:00:15.377 --> 00:00:18.006
+with a source cited for every statement.
+
+7
+00:00:18.556 --> 00:00:21.223
+Let's run it, on a real PeopleSoft system.
+
+8
+00:00:23.830 --> 00:00:27.373
+Start PeopleSoft AI Studio from the command line.
+
+9
+00:00:27.373 --> 00:00:31.638
+Option one builds a component dossier, with no AI involved.
+
+10
+00:00:32.384 --> 00:00:35.842
+Enter the component. Here, USERMAINT: User Profiles,
+
+11
+00:00:35.842 --> 00:00:38.635
+where every PeopleSoft account is managed.
+
+12
+00:00:38.985 --> 00:00:42.064
+It loads the indexes parsed from your exports:
+
+13
+00:00:42.064 --> 00:00:45.142
+almost three gigabytes of PeopleSoft metadata,
+
+14
+00:00:45.142 --> 00:00:47.016
+every SQR and COBOL program,
+
+15
+00:00:47.016 --> 00:00:50.228
+and a cross reference of ninety thousand tables.
+
+16
+00:00:53.812 --> 00:00:56.281
+Here's the dossier. Fourteen pages,
+
+17
+00:00:56.281 --> 00:01:00.300
+fifty-eight records and eighty-seven PeopleCode programs,
+
+18
+00:01:00.300 --> 00:01:04.884
+plus app packages, SQL, Application Engine programs and security.
+
+19
+00:01:05.234 --> 00:01:08.895
+Each object is tagged with why it's in: used directly,
+
+20
+00:01:08.895 --> 00:01:12.285
+explicitly referenced, or a supporting dependency.
+
+21
+00:01:12.285 --> 00:01:14.386
+And nothing is left unresolved.
+
+22
+00:01:14.736 --> 00:01:16.476
+Then it counts the evidence:
+
+23
+00:01:16.476 --> 00:01:20.391
+about a hundred and thirty-six thousand tokens, by object type.
+
+24
+00:01:20.391 --> 00:01:22.565
+All saved, ready for the next step.
+
+25
+00:01:24.365 --> 00:01:28.930
+Now option five: generate the documentation, for the same component.
+
+26
+00:01:30.065 --> 00:01:33.798
+Choose the model, and the document type: the technical document.
+
+27
+00:01:41.365 --> 00:01:42.853
+Before anything is sent,
+
+28
+00:01:42.853 --> 00:01:46.387
+it shows the size of the evidence and the estimated cost:
+
+29
+00:01:46.387 --> 00:01:48.618
+about a dollar twenty, with caching.
+
+30
+00:01:48.968 --> 00:01:52.936
+It writes nine sections, one request each, over the same evidence.
+
+31
+00:01:53.286 --> 00:01:56.296
+After the first, the evidence is read from the cache,
+
+32
+00:01:56.296 --> 00:01:57.659
+at a tenth of the price.
+
+33
+00:01:58.009 --> 00:02:00.686
+Each section is written from the dossier alone,
+
+34
+00:02:00.686 --> 00:02:03.876
+and every statement has to cite the object it came from.
+
+35
+00:02:04.985 --> 00:02:07.793
+The data model and pages, the business rules,
+
+36
+00:02:07.793 --> 00:02:11.037
+the end-to-end process flow, batch and integrations,
+
+37
+00:02:11.037 --> 00:02:13.220
+and what's custom versus delivered.
+
+38
+00:02:24.085 --> 00:02:27.551
+Each section's cost shows up the moment it lands. The longest,
+
+39
+00:02:27.551 --> 00:02:30.067
+like the business rules and the process flow,
+
+40
+00:02:30.067 --> 00:02:31.744
+take a minute and a half each.
+
+41
+00:02:41.895 --> 00:02:44.783
+Done in under ten minutes, for a dollar twenty-one.
+
+42
+00:02:44.783 --> 00:02:46.482
+The document is saved in Word.
+
+43
+00:02:48.282 --> 00:02:51.205
+Here's what it wrote: forty-one pages, in Word.
+
+44
+00:02:51.805 --> 00:02:55.765
+Section one is the business capability: who uses User Profiles,
+
+45
+00:02:55.765 --> 00:02:59.976
+how they reach it, and which permission list and role grant access.
+
+46
+00:03:00.576 --> 00:03:02.972
+And every statement carries a citation:
+
+47
+00:03:02.972 --> 00:03:07.211
+the object in the export it came from. So every claim can be checked.
+
+48
+00:03:07.811 --> 00:03:11.975
+Section three maps the data model: the operator definition record,
+
+49
+00:03:11.975 --> 00:03:15.256
+the tables under it, its views and its work records.
+
+50
+00:03:15.856 --> 00:03:20.132
+Section four goes page by page: every field group on User Profiles,
+
+51
+00:03:20.132 --> 00:03:23.387
+the record and field behind it, and what drives it.
+
+52
+00:03:25.387 --> 00:03:27.604
+Section five lists the business rules,
+
+53
+00:03:27.604 --> 00:03:31.104
+with the message each one raises, by message set and number.
+
+54
+00:03:31.704 --> 00:03:34.606
+Password rules, account locks, role assignment.
+
+55
+00:03:34.606 --> 00:03:38.125
+Each one traced to the PeopleCode event that enforces it.
+
+56
+00:03:38.725 --> 00:03:42.837
+Section six walks the process flow, event by event: the search,
+
+57
+00:03:42.837 --> 00:03:46.100
+the component build, page activation, field edits,
+
+58
+00:03:46.100 --> 00:03:47.536
+and the save sequence.
+
+59
+00:03:48.136 --> 00:03:51.234
+Right down to what happens at save, step by step,
+
+60
+00:03:51.234 --> 00:03:53.256
+in the order PeopleSoft runs it.
+
+61
+00:03:53.856 --> 00:03:56.149
+Section seven covers the batch side:
+
+62
+00:03:56.149 --> 00:03:59.014
+the dynamic role Application Engine programs,
+
+63
+00:03:59.014 --> 00:04:02.325
+and the messages they publish to Integration Broker.
+
+64
+00:04:04.325 --> 00:04:07.464
+Section eight weighs custom against delivered. Here:
+
+65
+00:04:07.464 --> 00:04:10.301
+delivered and unmodified, with high confidence,
+
+66
+00:04:10.301 --> 00:04:11.749
+and the evidence for it.
+
+67
+00:04:12.349 --> 00:04:14.851
+Section nine says what it can't prove:
+
+68
+00:04:14.851 --> 00:04:17.155
+objects the export doesn't contain,
+
+69
+00:04:17.155 --> 00:04:21.565
+logic that depends on configuration, and open questions to confirm.
+
+70
+00:04:22.165 --> 00:04:25.090
+And the appendix, the full object inventory,
+
+71
+00:04:25.090 --> 00:04:29.077
+is generated from the dossier itself, not written by the AI.
+
+72
+00:04:31.277 --> 00:04:35.559
+PS Document Generator. The evidence is gathered on your machine.
+
+73
+00:04:35.559 --> 00:04:38.168
+The cost is shown before the AI writes.
+
+74
+00:04:38.168 --> 00:04:41.112
+And every statement is cited back to source.
+
+75
+00:04:41.662 --> 00:04:44.808
+It writes the business requirements document too,
+
+76
+00:04:44.808 --> 00:04:48.211
+from the same evidence. Part of PeopleSoft AI Studio.
+

@@ -1,0 +1,10 @@
+import { chromium } from "../video-studio/node_modules/playwright-core/index.mjs";
+const [out, path = ""] = process.argv.slice(2);
+const b = await chromium.launch({ channel: "msedge" });
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
+await p.goto("http://localhost:3000/" + path, { waitUntil: "networkidle" });
+await p.waitForTimeout(1000);
+await p.screenshot({ path: out, fullPage: false });
+const over = await p.evaluate(() => document.documentElement.scrollWidth);
+console.log("scrollWidth", over);
+await b.close();

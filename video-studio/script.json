@@ -1,0 +1,600 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "videos": [
+    {
+      "id": "trailer",
+      "output": "peoplesoft-ai-studio-trailer",
+      "scenes": [
+        {
+          "id": "open",
+          "type": "title",
+          "min": 7,
+          "kicker": "Introducing",
+          "title": "PeopleSoft AI Studio",
+          "subtitle": "PeopleSoft, re-engineered for the AI era",
+          "vo": "Meet PeopleSoft AI Studio. AI powered and independent tools, for the people who build, upgrade, and run PeopleSoft."
+        },
+        {
+          "id": "why",
+          "type": "points",
+          "heading": "PeopleSoft runs the business. The tools around it haven't kept up.",
+          "items": [
+            {
+              "text": "Development tied to a thick client",
+              "cue": "Development"
+            },
+            {
+              "text": "Upgrades that mean months of manual retrofits",
+              "cue": "Upgrades"
+            },
+            {
+              "text": "Slow systems — and guesswork to find the cause",
+              "cue": "slows"
+            }
+          ],
+          "vo": "PeopleSoft runs payroll, benefits and finance for organizations around the world. But the tools around it haven't kept up. Development is tied to a thick client. Upgrades mean months of manual retrofits. And when the system slows down, finding the cause is guesswork."
+        },
+        {
+          "id": "suite",
+          "type": "lanes",
+          "heading": "One suite for the whole PeopleSoft lifecycle",
+          "lanes": [
+            {
+              "label": "Build",
+              "products": [
+                "PScode",
+                "PSiQ"
+              ],
+              "cue": "Build"
+            },
+            {
+              "label": "Understand & Upgrade",
+              "products": [
+                "PS Document Generator",
+                "PS Upgrade Analyzer"
+              ],
+              "cue": "Understand"
+            },
+            {
+              "label": "Run & Experience",
+              "products": [
+                "PSX",
+                "PSX Mobile",
+                "PS Pulse",
+                "Pia"
+              ],
+              "cue": "And run"
+            }
+          ],
+          "more": {
+            "text": "PSAccelerate and more, coming next",
+            "cue": "more"
+          },
+          "vo": "PeopleSoft AI Studio brings it up to date, with one suite across the whole lifecycle. Build. Understand and upgrade. And run. With more on the way."
+        },
+        {
+          "id": "psx",
+          "type": "product",
+          "product": "psx",
+          "lane": "Run & Experience",
+          "name": "PSX",
+          "tagline": "A modern layer for PeopleSoft.",
+          "bullets": [
+            "New homepage and Navigator",
+            "Ctrl+K search everywhere",
+            "Only one delivered object touched"
+          ],
+          "visual": {
+            "type": "clip",
+            "src": "C:/Velu/2026/7PSMOdernize/psx-navigation/PSX.mp4",
+            "segments": [
+              [
+                37,
+                46
+              ],
+              [
+                64,
+                73
+              ]
+            ]
+          },
+          "vo": "PSX gives every user a modern PeopleSoft. A new homepage, navigation, and Ctrl+K search, across Fluid and classic pages, while touching just one delivered object."
+        },
+        {
+          "id": "psxmobile",
+          "type": "product",
+          "product": "psx-mobile",
+          "lane": "Run & Experience",
+          "name": "PSX Mobile",
+          "tagline": "Classic pages, made for mobile.",
+          "bullets": [
+            "Classic pages on a phone, no Fluid conversion",
+            "A homepage, Navigator and search, like an app",
+            "PeopleSoft's own save and validation"
+          ],
+          "visual": {
+            "type": "clip",
+            "src": "../public/videos/psx-mobile.mp4",
+            "segments": [
+              [
+                50,
+                58
+              ],
+              [
+                132,
+                141
+              ]
+            ]
+          },
+          "vo": "PSX Mobile takes your classic pages to the phone, with no conversion to Fluid. The same pages and the same PeopleCode, laid out like an app, and saved by PeopleSoft itself."
+        },
+        {
+          "id": "pscode",
+          "type": "product",
+          "product": "pscode",
+          "lane": "Build",
+          "name": "PScode",
+          "tagline": "Build PeopleSoft from anywhere.",
+          "bullets": [
+            "App Designer definitions in the browser",
+            "Instant syntax and reference checks",
+            "AI assistant that knows your database"
+          ],
+          "visual": {
+            "type": "clip",
+            "src": "../Videos/PScode-Tour.mp4",
+            "segments": [
+              [
+                75,
+                83
+              ],
+              [
+                321,
+                330
+              ]
+            ]
+          },
+          "vo": "PScode is PeopleSoft development in your browser. Records, pages, PeopleCode, SQR and SQL, with instant checks, and an AI assistant that knows your database."
+        },
+        {
+          "id": "psiq",
+          "type": "product",
+          "product": "psiq",
+          "lane": "Build",
+          "name": "PSiQ",
+          "tagline": "An AI pair-programmer beside App Designer.",
+          "bullets": [
+            "Explain, review, change and fix PeopleCode",
+            "Live context from your database",
+            "Cost shown before every AI call"
+          ],
+          "visual": {
+            "type": "clip",
+            "src": "C:/Velu/2026/4PSiQ/VIDEOS/final/PSiQ_demo_music.mp4",
+            "segments": [
+              [
+                124,
+                138
+              ]
+            ],
+            "crop": [
+              440,
+              40,
+              1440,
+              810
+            ]
+          },
+          "vo": "PSiQ sits right beside App Designer. It explains, reviews and fixes PeopleCode, with live context from your database, and shows you the cost before every call."
+        },
+        {
+          "id": "pia",
+          "type": "product",
+          "product": "pia",
+          "lane": "Run & Experience",
+          "name": "Pia",
+          "tagline": "PeopleSoft iNtelligent Assistant.",
+          "bullets": [
+            "Runs your runbooks inside PeopleSoft",
+            "You approve the steps that matter",
+            "Explains why a process failed, and how to fix it"
+          ],
+          "visual": {
+            "type": "clip",
+            "src": "C:/Velu/2026/Presentation/Videos/Pia.mp4",
+            "segments": [
+              [
+                44,
+                51
+              ],
+              [
+                215,
+                225
+              ]
+            ]
+          },
+          "vo": "Pia, the PeopleSoft intelligent assistant, works inside PeopleSoft. Give it a runbook, and watch it work on screen, step by step, with your approval. And when a process fails, it tells you what went wrong, where, and how to fix it."
+        },
+        {
+          "id": "docgen",
+          "type": "product",
+          "product": "docgen",
+          "lane": "Understand & Upgrade",
+          "name": "PS Document Generator",
+          "tagline": "Understand and document any PeopleSoft system.",
+          "bullets": [
+            "Five source layers indexed locally",
+            "Dependency dossiers and impact analysis",
+            "Documentation with citations"
+          ],
+          "visual": {
+            "type": "sources"
+          },
+          "vo": "PS Document Generator maps your entire system. PeopleCode, SQR, COBOL, PL/SQL, and security. Ask questions, trace dependencies, and get documentation where every statement is cited."
+        },
+        {
+          "id": "upgrade",
+          "type": "product",
+          "product": "upgrade",
+          "lane": "Understand & Upgrade",
+          "name": "PS Upgrade Analyzer",
+          "tagline": "Retrofit Oracle updates with confidence.",
+          "bullets": [
+            "True three-way compare",
+            "A clear outcome for every object",
+            "Merged PeopleCode, ready to paste"
+          ],
+          "visual": {
+            "type": "worklist"
+          },
+          "vo": "PS Upgrade Analyzer compares every Oracle update three ways with your customizations, and tells you, object by object, whether it needs no retrofit, a simple one, or a developer's attention."
+        },
+        {
+          "id": "pulse",
+          "type": "product",
+          "product": "pulse",
+          "lane": "Run & Experience",
+          "name": "PS Pulse",
+          "tagline": "When PeopleSoft is slow, get a diagnosis.",
+          "bullets": [
+            "Trace analysis ranked by impact",
+            "Examines app server, Tuxedo, host and database",
+            "Diagnosis and prescription"
+          ],
+          "visual": {
+            "type": "differential"
+          },
+          "vo": "And when PeopleSoft is slow, PS Pulse reads the traces, examines the app server, Tuxedo, the host and the database, and gives you a diagnosis, and a prescription."
+        },
+        {
+          "id": "more",
+          "type": "more",
+          "heading": "And more on the way",
+          "next": {
+            "name": "PSAccelerate",
+            "product": "psaccelerate",
+            "tagline": "Classic components that feel faster, without changing delivered objects.",
+            "cue": "PSAccelerate"
+          },
+          "vo": "And there's more coming. Next up is PSAccelerate, to make classic components feel faster, without changing delivered objects. And more tools are on the way."
+        },
+        {
+          "id": "rules",
+          "type": "tiles",
+          "heading": "Built for systems that can't break",
+          "items": [
+            {
+              "icon": "shield",
+              "title": "Read-only by default",
+              "body": "Database reads through read-only access. Changes only through PeopleSoft's own paths.",
+              "cue": "read-only"
+            },
+            {
+              "icon": "layers",
+              "title": "Nothing delivered rewritten",
+              "body": "PSX adds one small stub to a single delivered object. That's the only one.",
+              "cue": "delivered"
+            },
+            {
+              "icon": "eye",
+              "title": "AI you can inspect",
+              "body": "PSiQ and PS Upgrade Analyzer show the cost and exactly what is sent, before the call.",
+              "cue": "cost"
+            },
+            {
+              "icon": "cpu",
+              "title": "Analysis on your machine",
+              "body": "PS Document Generator, PS Upgrade Analyzer and PS Pulse parse and analyse locally.",
+              "cue": "own machine"
+            }
+          ],
+          "vo": "Every tool is built for systems that can't break. Database access is read-only by default. Nothing delivered is rewritten. Where AI is used, you can see what it costs, and what is sent. And the analysis runs on your own machine."
+        },
+        {
+          "id": "end",
+          "type": "outro",
+          "min": 8,
+          "title": "PeopleSoft AI Studio",
+          "subtitle": "PeopleSoft, re-engineered for the AI era",
+          "cta": "Book a live demo on your own PeopleSoft",
+          "vo": "PeopleSoft AI Studio. PeopleSoft, re-engineered for the AI era. Book a demo, and see it on your own system."
+        }
+      ]
+    },
+    {
+      "id": "ai-studio",
+      "output": "ai-studio-explainer",
+      "scenes": [
+        {
+          "id": "open",
+          "type": "title",
+          "product": "ai-studio",
+          "min": 6,
+          "kicker": "Understand & Upgrade",
+          "title": "AI Studio",
+          "subtitle": "Understand any PeopleSoft system.",
+          "vo": "AI Studio. Understand any PeopleSoft system."
+        },
+        {
+          "id": "problem",
+          "type": "points",
+          "heading": "Every change starts with digging",
+          "items": [
+            {
+              "text": "Years of customizations",
+              "cue": "years"
+            },
+            {
+              "text": "Knowledge that left with the team",
+              "cue": "moved on"
+            },
+            {
+              "text": "Documentation that's out of date",
+              "cue": "documentation"
+            }
+          ],
+          "vo": "Every PeopleSoft system carries years of customizations. The people who built them have moved on, and the documentation, if there is any, is out of date. So every change starts with days of digging."
+        },
+        {
+          "id": "how",
+          "type": "visual",
+          "heading": "Parse once, locally. Ask anything.",
+          "visual": {
+            "type": "sources"
+          },
+          "vo": "AI Studio parses and indexes everything on your machine. Online metadata and PeopleCode, SQR, COBOL, PL/SQL, and the security matrix. Then you ask a question, or generate a dossier."
+        },
+        {
+          "id": "features",
+          "type": "tiles",
+          "heading": "What you get",
+          "items": [
+            {
+              "icon": "network",
+              "title": "Dependency dossiers",
+              "body": "Every object a component really uses, and why.",
+              "cue": "dossiers"
+            },
+            {
+              "icon": "target",
+              "title": "Impact analysis",
+              "body": "See what a change touches before you make it.",
+              "cue": "impact"
+            },
+            {
+              "icon": "file",
+              "title": "Documentation with citations",
+              "body": "Every claim links back to source.",
+              "cue": "documents"
+            },
+            {
+              "icon": "zap",
+              "title": "Parse once, query many",
+              "body": "Indexes reload from cache in seconds.",
+              "cue": "reload"
+            }
+          ],
+          "vo": "You get dependency dossiers for any component, impact analysis before a change, and documents where every claim links back to the source. Once parsed, the indexes reload in seconds."
+        },
+        {
+          "id": "safety",
+          "type": "checklist",
+          "heading": "Your code stays with you",
+          "items": [
+            {
+              "text": "All parsing happens on your machine",
+              "cue": "Parsing"
+            },
+            {
+              "text": "Only relevant snippets are sent to the AI — never the full index",
+              "cue": "snippets"
+            },
+            {
+              "text": "Bring your own provider: Claude, OpenAI, Azure OpenAI or Gemini",
+              "cue": "provider"
+            }
+          ],
+          "vo": "Parsing runs on your machine. Only the relevant snippets are sent to the AI, never the full index. And you bring your own provider."
+        },
+        {
+          "id": "end",
+          "type": "outro",
+          "product": "ai-studio",
+          "min": 7,
+          "title": "AI Studio",
+          "subtitle": "Understand any PeopleSoft system.",
+          "cta": "Book a live demo on your own PeopleSoft",
+          "vo": "AI Studio. Request a demo, and see it on your own code."
+        }
+      ]
+    },
+    {
+      "id": "upgrade",
+      "output": "upgrade-analyzer-explainer",
+      "scenes": [
+        {
+          "id": "open",
+          "type": "title",
+          "product": "upgrade",
+          "min": 6,
+          "kicker": "Understand & Upgrade",
+          "title": "Upgrade Analyzer",
+          "subtitle": "Retrofit Oracle updates with confidence.",
+          "vo": "Upgrade Analyzer. Retrofit Oracle updates with confidence."
+        },
+        {
+          "id": "problem",
+          "type": "points",
+          "heading": "Every update lands on your customizations",
+          "items": [
+            {
+              "text": "PUM images, tax updates and bundles",
+              "cue": "PUM"
+            },
+            {
+              "text": "Your changes mixed with Oracle's",
+              "cue": "which changes"
+            },
+            {
+              "text": "Weeks of side-by-side compares",
+              "cue": "weeks"
+            }
+          ],
+          "vo": "Every PUM image, tax update, or bundle touches objects you've customized. Working out which changes are yours, which are Oracle's, and what to do with each one, takes weeks of side-by-side compares."
+        },
+        {
+          "id": "how",
+          "type": "visual",
+          "heading": "A true three-way compare",
+          "visual": {
+            "type": "threeway"
+          },
+          "vo": "Upgrade Analyzer reads three exports. Oracle's delivered project, your customized source, and the vanilla demo. It compares every object three ways, so it knows which lines are yours, and which are Oracle's."
+        },
+        {
+          "id": "outcomes",
+          "type": "visual",
+          "heading": "One clear outcome for every object",
+          "visual": {
+            "type": "worklist"
+          },
+          "vo": "Each object gets one of three outcomes. No retrofit. A simple retrofit, with a confidence level. Or investigate, with the reason spelled out. Where changes don't overlap, you get the merged PeopleCode, ready to paste."
+        },
+        {
+          "id": "safety",
+          "type": "checklist",
+          "heading": "AI only where it helps",
+          "items": [
+            {
+              "text": "AI is optional — runs fully without it",
+              "cue": "optional"
+            },
+            {
+              "text": "A manifest lists exactly what will be sent, before you confirm",
+              "cue": "manifest"
+            },
+            {
+              "text": "Searchable HTML worklist, plus CSV for Excel",
+              "cue": "worklist"
+            }
+          ],
+          "vo": "AI is optional. It only steps in for real conflicts, and a manifest shows exactly what will be sent, before you confirm. Results come as a searchable worklist, and a CSV for Excel."
+        },
+        {
+          "id": "end",
+          "type": "outro",
+          "product": "upgrade",
+          "min": 7,
+          "title": "Upgrade Analyzer",
+          "subtitle": "Retrofit Oracle updates with confidence.",
+          "cta": "Book a live demo on your own PeopleSoft",
+          "vo": "Upgrade Analyzer. Request a demo, and see it on your next update."
+        }
+      ]
+    },
+    {
+      "id": "doctor",
+      "output": "psadmin-doctor-explainer",
+      "scenes": [
+        {
+          "id": "open",
+          "type": "title",
+          "product": "doctor",
+          "min": 6,
+          "kicker": "Run & Experience",
+          "title": "psadmin Doctor",
+          "subtitle": "When PeopleSoft is slow, get a diagnosis.",
+          "vo": "psadmin Doctor. When PeopleSoft is slow, get a diagnosis."
+        },
+        {
+          "id": "problem",
+          "type": "points",
+          "heading": "“PeopleSoft is slow.”",
+          "items": [
+            {
+              "text": "Could be the SQL or the app server",
+              "cue": "SQL"
+            },
+            {
+              "text": "Could be Tuxedo, the host or the database",
+              "cue": "Tuxedo"
+            },
+            {
+              "text": "And everyone is waiting for an answer",
+              "cue": "everyone"
+            }
+          ],
+          "vo": "PeopleSoft is slow. It's the hardest ticket an administrator gets. The cause could be the SQL, the app server, Tuxedo, the host, or the database. And everyone is waiting for an answer."
+        },
+        {
+          "id": "how",
+          "type": "visual",
+          "heading": "A consultation, the way a doctor would run it",
+          "visual": {
+            "type": "consult"
+          },
+          "vo": "psadmin Doctor runs a consultation, the way a doctor would. First, an interview. What's slow, for whom, and since when. Then an examination of the domain, Tuxedo, the host and the database. Then a differential diagnosis, and a prescription."
+        },
+        {
+          "id": "diagnosis",
+          "type": "visual",
+          "heading": "Every cause scored, with reasons",
+          "visual": {
+            "type": "differential"
+          },
+          "vo": "It reads online and App Engine traces, and ranks slow SQL, loops, and duplicate queries by impact. Every cause is scored with reasons, and only evidence can make a cause probable."
+        },
+        {
+          "id": "safety",
+          "type": "checklist",
+          "heading": "Safe on production",
+          "items": [
+            {
+              "text": "Runs locally — or offline on copied domain files",
+              "cue": "locally"
+            },
+            {
+              "text": "Database checks are read-only",
+              "cue": "read only"
+            },
+            {
+              "text": "No Oracle Diagnostics Pack needed",
+              "cue": "Diagnostics"
+            }
+          ],
+          "vo": "It runs locally, or offline on copied domain files. Database checks are read only, and no Oracle Diagnostics Pack is needed."
+        },
+        {
+          "id": "end",
+          "type": "outro",
+          "product": "doctor",
+          "min": 7,
+          "title": "psadmin Doctor",
+          "subtitle": "When PeopleSoft is slow, get a diagnosis.",
+          "cta": "Book a live demo on your own PeopleSoft",
+          "vo": "psadmin Doctor. Request a demo, and get your system a check-up."
+        }
+      ]
+    }
+  ]
+}

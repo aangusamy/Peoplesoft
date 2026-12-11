@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PScode: Technical Red Paper</title>
+<style>
+  @page { size: A4; margin: 24mm 19mm 20mm 19mm; }
+  :root {
+    --red: #a30d0d; --red-d: #7a0707; --pale: #fdeaea; --pale-b: #e3a3a3;
+    --ink: #1b1b1b; --muted: #5a5a5a; --line: #d9d9d9; --green: #1a6b2f; --gfill: #eaf5ec; --blue: #1f4e79; --bfill: #eef3f8;
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 10.6pt; line-height: 1.45; color: var(--ink); background: #fff; }
+  .serif { font-family: Georgia, Cambria, "Times New Roman", serif; }
+
+  /* ---------- cover ---------- */
+  .cover { height: 247mm; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+  .cover .kicker { margin-top: 26mm; color: var(--red); font-weight: 700; letter-spacing: .55em; font-size: 12.5pt; }
+  .cover h1 { font-family: Georgia, Cambria, serif; color: var(--red-d); font-size: 44pt; margin: 4mm 0 2mm; line-height: 1.05; }
+  .cover .tag { font-family: Georgia, Cambria, serif; font-style: italic; color: #444; font-size: 15pt; }
+  .cover .rule { width: 100%; border-top: 2.2pt solid var(--red); margin: 9mm 0 7mm; }
+  .cover .for { font-size: 11pt; color: #333; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin-top: 18mm; border-top: 1.4pt solid var(--red); border-bottom: 1.4pt solid var(--red); background: var(--pale); }
+  .stats div { padding: 4mm 2mm 3.5mm; border-right: 0.6pt solid var(--pale-b); }
+  .stats div:last-child { border-right: 0; }
+  .stats b { display: block; font-family: Georgia, Cambria, serif; color: var(--red-d); font-size: 21pt; line-height: 1.05; }
+  .stats span { font-size: 8.6pt; color: #444; }
+  .cover .ver { margin-top: 20mm; color: #555; font-size: 10pt; }
+  .cover .auth { color: var(--red); font-weight: 700; font-size: 12pt; margin-top: 1mm; }
+  .cover .foot { position: absolute; bottom: 0; left: 0; right: 0; border-top: 0.6pt solid var(--red); padding-top: 1.5mm; text-align: left; font-size: 8pt; color: #555; }
+
+  /* ---------- sections ---------- */
+  .sec { break-before: page; }
+  .label { color: var(--red); font-weight: 700; letter-spacing: .42em; font-size: 9.5pt; margin: 0 0 2mm; text-transform: uppercase; }
+  h2 { color: var(--red-d); font-size: 17pt; margin: 0 0 2mm; line-height: 1.2; }
+  .hr { border-top: 1.6pt solid var(--red); margin: 2mm 0 4mm; }
+  h3 { color: var(--red-d); font-size: 12pt; margin: 5mm 0 1.5mm; break-after: avoid; }
+  h4 { font-size: 10.8pt; margin: 3.5mm 0 1mm; break-after: avoid; }
+  p { margin: 0 0 2.4mm; text-align: justify; }
+  ul, ol { margin: 0 0 2.6mm; padding-left: 6mm; }
+  li { margin-bottom: 0.9mm; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9pt; }
+  .callout { background: var(--pale); border: 0.8pt solid var(--red); border-left: 5pt solid var(--red); padding: 3mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .callout .t { color: var(--red); font-weight: 700; font-size: 9.6pt; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 1mm; }
+  .callout p:last-child { margin-bottom: 0; }
+  .plain { background: #f6f6f6; border-left: 4pt solid #888; padding: 2.4mm 3.5mm; margin: 2.5mm 0 3.5mm; break-inside: avoid; }
+  .plain .t { font-weight: 700; color: #333; font-size: 9.2pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 0.6mm; }
+  .plain p:last-child { margin-bottom: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .card { border: 0.7pt solid var(--line); border-top: 2.4pt solid var(--red); padding: 2.5mm 3mm; break-inside: avoid; }
+  .card h4 { margin-top: 0; color: var(--red-d); }
+  .card p { text-align: left; }
+  figure { margin: 3mm 0 4.5mm; break-inside: avoid; text-align: center; }
+  figure svg { width: 100%; height: auto; }
+  figcaption { font-size: 8.9pt; color: #444; text-align: left; margin-top: 1.2mm; }
+  figcaption b { color: var(--red-d); }
+  svg text { font-family: Calibri, "Segoe UI", Arial, sans-serif; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.1pt; margin: 1.5mm 0 4mm; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th { background: var(--red); color: #fff; text-align: left; padding: 1.4mm 2mm; font-weight: 700; }
+  td { padding: 1.2mm 2mm; border-bottom: 0.4pt solid var(--line); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #fbf4f4; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .tcap { font-size: 8.9pt; color: #444; margin: 2mm 0 0.5mm; break-after: avoid; }
+  .tcap b { color: var(--red-d); }
+  .y { color: var(--green); font-weight: 700; } .x { color: var(--red); font-weight: 700; } .p { color: #9a6a00; font-weight: 700; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 10mm; margin-bottom: 2mm; break-inside: avoid; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0.2mm; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; font-size: 9pt; text-align: center; line-height: 6.5mm; }
+  .steps > li b.h { color: var(--red-d); }
+  .toc { columns: 1; font-size: 11pt; }
+  .toc div { display: flex; border-bottom: 0.5pt dotted #bbb; padding: 1.4mm 0; }
+  .toc div span:first-child { color: var(--red); font-weight: 700; width: 10mm; }
+  .toc div span:nth-child(2) { flex: 1; }
+  .small { font-size: 9pt; color: var(--muted); }
+  .kv td:first-child { font-weight: 700; width: 32%; color: #333; }
+  body.cover-only .body-part { display: none; }
+  body.body-only .cover-part { display: none; }
+
+  /* on screen (the website's reader): page margins, and a visible break where a printed page would start */
+  @media screen {
+    body { padding: 18mm 17mm 22mm; }
+    .cover { height: auto; min-height: 175mm; padding-bottom: 14mm; }
+    .sec { margin-top: 16mm; padding-top: 12mm; border-top: 1px dashed #e3a3a3; }
+  }
+  @media screen and (max-width: 640px) { body { padding: 8mm 5mm; font-size: 10pt; } .stats { grid-template-columns: repeat(2, 1fr); } }
+</style>
+<script>
+  const part = new URLSearchParams(location.search).get('part');
+  document.addEventListener('DOMContentLoaded', () => { if (part) document.body.classList.add(part === 'cover' ? 'cover-only' : 'body-only'); });
+</script>
+</head>
+<body>
+
+<!-- ================================================================== COVER -->
+<div class="cover cover-part">
+  <div class="kicker">TECHNICAL RED PAPER</div>
+  <h1>PScode</h1>
+  <div class="tag">PeopleSoft Development in the Browser, Written Only Through Oracle's Own Tools</div>
+  <div class="rule"></div>
+  <div class="for">for PeopleSoft HCM / Financials / Campus Solutions on PeopleTools 8.5x &ndash; 8.6x &middot; Oracle and SQL Server</div>
+  <div class="stats">
+    <div><b>0</b><span>direct writes to PeopleTools tables</span></div>
+    <div><b>113,277</b><span>programs checked, zero false alarms</span></div>
+    <div><b>~1 s</b><span>search over 250 M characters of code</span></div>
+    <div><b>20</b><span>definition types generated byte-identical</span></div>
+  </div>
+  <div class="ver">Version 1.0 &middot; November 2026</div>
+  <div class="auth">Velu Angusamy</div>
+  <div class="foot">Confidential &nbsp;|&nbsp; Version 1.0 &nbsp;|&nbsp; November 2026</div>
+</div>
+
+<div class="body-part">
+
+<!-- ================================================================== CONTENTS -->
+<div>
+  <div class="label">Contents</div>
+  <h2>What This Paper Covers</h2>
+  <div class="hr"></div>
+  <div class="toc">
+    <div><span>01</span><span>Executive Summary</span></div>
+    <div><span>02</span><span>The Problem: Developing PeopleSoft Today</span></div>
+    <div><span>03</span><span>The Big Idea: Read Freely, Write Only Through Oracle's Tools</span></div>
+    <div><span>04</span><span>Architecture at a Glance</span></div>
+    <div><span>05</span><span>Inside the Server: Sign-in, Identity and Permissions</span></div>
+    <div><span>06</span><span>Drafts and Projects: Nothing Changes Until You Push</span></div>
+    <div><span>07</span><span>The Write Engine I: Generated Project Files</span></div>
+    <div><span>08</span><span>The Write Engine II: App Designer as the Compiler</span></div>
+    <div><span>09</span><span>The Push Pipeline: Backup, Write, Verify, Restore</span></div>
+    <div><span>10</span><span>Find In: Searching All Code in About a Second</span></div>
+    <div><span>11</span><span>Language Intelligence for PeopleCode</span></div>
+    <div><span>12</span><span>SQR Editor and SQL Worksheet</span></div>
+    <div><span>13</span><span>The AI Assistant: How It Thinks and What It May Do</span></div>
+    <div><span>14</span><span>End to End: One Ticket from Request to PeopleSoft</span></div>
+    <div><span>15</span><span>Security and Safety Model</span></div>
+    <div><span>16</span><span>Proof: How We Know It Works</span></div>
+    <div><span>17</span><span>Head to Head with Application Designer</span></div>
+    <div><span>18</span><span>Technical Specifications</span></div>
+    <div><span>19</span><span>Limitations and Roadmap</span></div>
+    <div><span>20</span><span>Glossary</span></div>
+  </div>
+</div>
+
+<!-- ================================================================== 01 -->
+<div class="sec">
+  <div class="label">Executive Summary</div>
+  <h2>Modern Development for PeopleSoft, Without Touching Its Engine</h2>
+  <div class="hr"></div>
+  <p>PeopleSoft customizations are built in <b>Application Designer</b>, a Windows program installed on every developer's PC. When a developer presses Save, it writes straight into PeopleSoft's internal metadata tables. There is no draft, no review, no history, no undo, and only slow, basic tools for searching and understanding the code.</p>
+  <p><b>PScode</b> moves this work into the browser and adds what is missing:
+    <ul>
+      <li><b>Drafts, reviews and safety:</b> drafts and peer review, a backup before every change, and one-click restore;</li>
+      <li><b>History:</b> version history with "who changed this line";</li>
+      <li><b>Search:</b> searching all 250 million characters of code in about a second;</li>
+      <li><b>Checks:</b> PeopleCode checked as you type;</li>
+      <li><b>Analysis:</b> the order in which a page's code runs, and impact analysis before a change;</li>
+      <li><b>More than definitions:</b> an SQR editor and a SQL worksheet;</li>
+      <li><b>AI:</b> an assistant that builds definitions from a written requirement.</li>
+    </ul>
+  </p>
+  <div class="callout"><div class="t">Core Thesis</div>
+    <p><i>PScode never writes PeopleSoft's internal tables itself. It only reads them, through a connection that can do nothing but SELECT. Every change is carried out by Oracle's own software, App Designer and its command line, signed in as the developer. So every change PScode makes is a change Oracle's tools made, exactly as if the developer had done it by hand.</i></p>
+  </div>
+  <p>Two things make this possible:
+    <ul>
+      <li><b>Generated project files.</b> PScode produces the same project files App Designer exports. For each of 20 definition types, the generated file is <b>byte-for-byte identical</b> to Oracle's own export: for example 515 of 515 pages and 613 of 613 menus.</li>
+      <li><b>App Designer as a hidden compiler.</b> For PeopleCode, which needs compiling, PScode runs App Designer itself, hidden on the server, and drives it the way a person would: open the program, paste the text, press Save.</li>
+    </ul>
+  </p>
+  <div class="grid2">
+    <div class="card"><h4>For developers</h4><p>No client install. Fast search, instant checks, navigation, history, an AI assistant, and SQR and SQL in the same place. Drafts can be reviewed and undone.</p></div>
+    <div class="card"><h4>For the organisation</h4><p>Every change backed up, verified, audited and restorable. PeopleSoft security applies unchanged. The AI can only prepare drafts; a person decides what reaches PeopleSoft.</p></div>
+  </div>
+</div>
+
+<!-- ================================================================== 02 -->
+<div class="sec">
+  <div class="label">The Problem</div>
+  <h2>Developing PeopleSoft Today</h2>
+  <div class="hr"></div>
+  <p>A PeopleSoft system holds tens of thousands of <b>definitions</b>: records (tables), fields, pages, components (groups of pages), menus, batch programs (Application Engine), integrations, and more than 100,000 <b>PeopleCode</b> programs (PeopleSoft's own programming language). All of them are stored as rows in about two hundred PeopleTools tables, not as files.</p>
+  <div class="tcap"><b>Table 1.</b> Everyday pain points with Application Designer.</div>
+  <table>
+    <thead><tr><th>Today</th><th>What it means for a team</th></tr></thead>
+    <tbody>
+      <tr><td>Windows program + PeopleTools client + database client on every PC</td><td>Installs per developer and per tools release; often a Citrix farm</td></tr>
+      <tr><td>Save writes the database immediately</td><td>No draft, no review, no conflict check, no undo</td></tr>
+      <tr><td>Only the current version of code is kept</td><td>No diff, no "who changed this", no going back to last month</td></tr>
+      <tr><td>Find In runs a slow database query</td><td>10&ndash;30 seconds per search, no regular expressions, no replace</td></tr>
+      <tr><td>No view of event order</td><td>Nobody knows which of hundreds of programs run when a user clicks Save</td></tr>
+      <tr><td>SQR reports and SQL live in other tools</td><td>Notepad for SQR, a separate SQL client, no PeopleSoft awareness</td></tr>
+      <tr><td>No safe automation interface</td><td>Scripts or AI cannot help without writing tables directly</td></tr>
+    </tbody>
+  </table>
+  <p><b>Why not fix it by writing the tables directly?</b> That would mean re-creating Oracle's compiler and storage format:
+    <ul>
+      <li>a single mistake can corrupt a production database;</li>
+      <li>Oracle's license forbids reverse engineering its software.</li>
+    </ul>
+    <b>Why not put App Designer on a remote desktop?</b> That keeps every limitation above.</p>
+</div>
+
+<!-- ================================================================== 03 -->
+<div class="sec">
+  <div class="label">The Big Idea</div>
+  <h2>Read Freely, Write Only Through Oracle's Tools</h2>
+  <div class="hr"></div>
+  <p>PScode separates <b>reading</b> from <b>writing</b>:
+    <ul>
+      <li><b>Reading</b> uses a database account that can only run SELECT queries. PScode reads all definitions, code and security from there.</li>
+      <li><b>Writing</b> never happens through that account, or through any SQL at all. It is handed to Oracle's own programs, running on the PScode server and signed in as the developer:
+        <ul>
+          <li><span class="mono">pside.exe</span>, App Designer's command line, imports project files and builds tables;</li>
+          <li>App Designer itself compiles and saves PeopleCode.</li>
+        </ul></li>
+    </ul>
+  </p>
+  <figure>
+  <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" font-size="12">
+    <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker>
+    <marker id="m1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1a6b2f"/></marker>
+    <marker id="m1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#a30d0d"/></marker></defs>
+    <rect x="10" y="70" width="190" height="110" rx="10" fill="#fdeaea" stroke="#a30d0d" stroke-width="1.5"/>
+    <text x="105" y="102" text-anchor="middle" font-weight="700" font-size="15" fill="#7a0707">PScode</text>
+    <text x="105" y="124" text-anchor="middle">browser + server</text>
+    <text x="105" y="142" text-anchor="middle">drafts, checks, search,</text>
+    <text x="105" y="158" text-anchor="middle">history, AI</text>
+    <rect x="520" y="70" width="190" height="110" rx="10" fill="#f4f4f4" stroke="#333" stroke-width="1.5"/>
+    <text x="615" y="102" text-anchor="middle" font-weight="700" font-size="15">PeopleSoft DB</text>
+    <text x="615" y="124" text-anchor="middle">PeopleTools tables</text>
+    <text x="615" y="142" text-anchor="middle">(definitions + code)</text>
+    <line x1="520" y1="88" x2="203" y2="88" stroke="#1a6b2f" stroke-width="2.2" marker-end="url(#m1g)"/>
+    <text x="362" y="80" text-anchor="middle" fill="#1a6b2f" font-weight="700">READ: SELECT-only account</text>
+    <rect x="285" y="150" width="150" height="40" rx="6" fill="#fff" stroke="#a30d0d"/>
+    <text x="360" y="167" text-anchor="middle" font-weight="700" fill="#7a0707">Oracle's own tools</text>
+    <text x="360" y="182" text-anchor="middle" font-size="10.5">pside.exe &middot; App Designer</text>
+    <path d="M200,165 L283,170" stroke="#a30d0d" stroke-width="2.2" marker-end="url(#m1r)" fill="none"/>
+    <path d="M435,170 L518,165" stroke="#a30d0d" stroke-width="2.2" marker-end="url(#m1r)" fill="none"/>
+    <text x="360" y="215" text-anchor="middle" fill="#a30d0d" font-weight="700">WRITE: only through Oracle's tools, signed in as the developer</text>
+    <text x="360" y="234" text-anchor="middle" fill="#555" font-size="11">backup before &middot; verify after &middot; one-click restore</text>
+  </svg>
+  <figcaption><b>Figure 1.</b> The core rule. Green: the only database access PScode performs itself. Red: every change, executed by Oracle's software.</figcaption>
+  </figure>
+  <div class="plain"><div class="t">In plain words</div>
+    <p>Think of PeopleSoft's tables as a bank vault. PScode has a window into the vault: it can look at everything, but it has no key. When something must change, PScode prepares the paperwork, hands it to the bank's own clerk (Oracle's tools), and the clerk makes the change, in the developer's name, after PScode has photocopied the old version.</p>
+  </div>
+  <p>This rule is enforced in four places:
+    <ol>
+      <li><b>In the code:</b> every query is checked to be SELECT / WITH before it runs.</li>
+      <li><b>In the design:</b> there is no code path that sends INSERT or UPDATE to PeopleTools tables.</li>
+      <li><b>In the SQL worksheet:</b> PeopleTools tables are always refused, even for administrators.</li>
+      <li><b>In the tests:</b> every write test ends by comparing the database byte-for-byte with its starting point.</li>
+    </ol>
+  </p>
+</div>
+
+<!-- ================================================================== 04 -->
+<div class="sec">
+  <div class="label">Architecture</div>
+  <h2>Architecture at a Glance</h2>
+  <div class="hr"></div>
+  <p>PScode is one web server on a Windows machine, next to a normal PeopleTools client installation. Developers use a browser. Optionally, a developer's own AI tool, such as Claude Code, can connect through the Model Context Protocol (MCP).</p>
+  <figure>
+  <svg viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg" font-size="11" style="width:74%">
+    <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+    <rect x="60" y="8" width="250" height="46" rx="7" fill="#fff" stroke="#333"/>
+    <text x="185" y="27" text-anchor="middle" font-weight="700">Developer's browser</text><text x="185" y="44" text-anchor="middle" fill="#444">React + Monaco code editor &middot; nothing installed</text>
+    <rect x="410" y="8" width="250" height="46" rx="7" fill="#fff" stroke="#333"/>
+    <text x="535" y="27" text-anchor="middle" font-weight="700">Developer's own AI client (optional)</text><text x="535" y="44" text-anchor="middle" fill="#444">Claude Code etc. &middot; MCP + personal token</text>
+    <line x1="185" y1="54" x2="185" y2="84" stroke="#333" marker-end="url(#m2)"/><text x="192" y="73" fill="#444">HTTPS</text>
+    <line x1="535" y1="54" x2="535" y2="84" stroke="#333" marker-end="url(#m2)"/><text x="542" y="73" fill="#444">MCP over HTTPS</text>
+    <rect x="15" y="86" width="690" height="250" rx="10" fill="#fdeaea" stroke="#a30d0d" stroke-width="1.6"/>
+    <text x="30" y="106" font-weight="700" fill="#7a0707" font-size="13">PScode server &middot; Windows, Node.js, Express, TypeScript</text>
+    <g font-size="10.3">
+      <rect x="30" y="116" width="160" height="62" rx="5" fill="#fff" stroke="#c98"/><text x="110" y="134" text-anchor="middle" font-weight="700">API gateway + guard</text><text x="110" y="149" text-anchor="middle">218 routes; every call checks</text><text x="110" y="162" text-anchor="middle">the user's PeopleSoft rights</text>
+      <rect x="198" y="116" width="160" height="62" rx="5" fill="#fff" stroke="#c98"/><text x="278" y="134" text-anchor="middle" font-weight="700">Catalog (read side)</text><text x="278" y="149" text-anchor="middle">reads 19+ definition types,</text><text x="278" y="162" text-anchor="middle">references, event flow</text>
+      <rect x="366" y="116" width="160" height="62" rx="5" fill="#fff" stroke="#c98"/><text x="446" y="134" text-anchor="middle" font-weight="700">Workspace</text><text x="446" y="149" text-anchor="middle">drafts + projects per developer;</text><text x="446" y="162" text-anchor="middle">locks, reviews</text>
+      <rect x="534" y="116" width="160" height="62" rx="5" fill="#fff" stroke="#c98"/><text x="614" y="134" text-anchor="middle" font-weight="700">Language services</text><text x="614" y="149" text-anchor="middle">syntax, members, references,</text><text x="614" y="162" text-anchor="middle">lint, navigation, refactoring</text>
+      <rect x="30" y="186" width="160" height="62" rx="5" fill="#fff" stroke="#c98"/><text x="110" y="204" text-anchor="middle" font-weight="700">Generators</text><text x="110" y="219" text-anchor="middle">project files for 20 types,</text><text x="110" y="232" text-anchor="middle">byte-identical with Oracle</text>
+      <rect x="198" y="186" width="160" height="62" rx="5" fill="#fff" stroke="#c98"/><text x="278" y="204" text-anchor="middle" font-weight="700">Job engine</text><text x="278" y="219" text-anchor="middle">push, restore, build, import;</text><text x="278" y="232" text-anchor="middle">backups, audit log</text>
+      <rect x="366" y="186" width="160" height="62" rx="5" fill="#fff" stroke="#c98"/><text x="446" y="204" text-anchor="middle" font-weight="700">App Designer pool</text><text x="446" y="219" text-anchor="middle">one hidden App Designer per</text><text x="446" y="232" text-anchor="middle">developer (PowerShell + Win32)</text>
+      <rect x="534" y="186" width="160" height="62" rx="5" fill="#fff" stroke="#c98"/><text x="614" y="204" text-anchor="middle" font-weight="700">Find In index + history</text><text x="614" y="219" text-anchor="middle">~185k texts, ~250 M chars;</text><text x="614" y="232" text-anchor="middle">every version kept</text>
+      <rect x="30" y="256" width="160" height="62" rx="5" fill="#fff" stroke="#c98"/><text x="110" y="274" text-anchor="middle" font-weight="700">SQR services</text><text x="110" y="289" text-anchor="middle">files, checks, locks,</text><text x="110" y="302" text-anchor="middle">safe compile, run</text>
+      <rect x="198" y="256" width="160" height="62" rx="5" fill="#fff" stroke="#c98"/><text x="278" y="274" text-anchor="middle" font-weight="700">SQL Worksheet</text><text x="278" y="289" text-anchor="middle">developer's own DB login,</text><text x="278" y="302" text-anchor="middle">meta-SQL, guarded changes</text>
+      <rect x="366" y="256" width="328" height="62" rx="5" fill="#fff" stroke="#c98"/><text x="530" y="274" text-anchor="middle" font-weight="700">AI subsystem</text><text x="530" y="289" text-anchor="middle">~30 tools over the same API &middot; 31 skills &middot; Claude Agent SDK</text><text x="530" y="302" text-anchor="middle">or PScode's own loop &middot; MCP endpoint &middot; DRAFTS ONLY</text>
+    </g>
+    <rect x="15" y="388" width="300" height="70" rx="8" fill="#f4f4f4" stroke="#333"/>
+    <text x="165" y="410" text-anchor="middle" font-weight="700">PeopleSoft database</text><text x="165" y="427" text-anchor="middle" fill="#444">Oracle or SQL Server &middot; PeopleTools tables</text><text x="165" y="443" text-anchor="middle" fill="#444">changed only by pside / App Designer</text>
+    <rect x="335" y="388" width="170" height="70" rx="8" fill="#f4f4f4" stroke="#333"/>
+    <text x="420" y="410" text-anchor="middle" font-weight="700">PeopleSoft web (PIA)</text><text x="420" y="427" text-anchor="middle" fill="#444">checks the password</text><text x="420" y="443" text-anchor="middle" fill="#444">at sign-in only</text>
+    <rect x="525" y="388" width="180" height="70" rx="8" fill="#f4f4f4" stroke="#333"/>
+    <text x="615" y="410" text-anchor="middle" font-weight="700">SQR folders</text><text x="615" y="427" text-anchor="middle" fill="#444">PS_CUST / APP / HOME</text><text x="615" y="443" text-anchor="middle" fill="#444">plain files</text>
+    <line x1="75" y1="336" x2="75" y2="386" stroke="#1a6b2f" stroke-width="2" marker-end="url(#m2)"/><text x="81" y="358" fill="#1a6b2f" font-weight="700">read: SELECT only</text>
+    <line x1="235" y1="336" x2="235" y2="386" stroke="#a30d0d" stroke-width="2" marker-end="url(#m2)"/><text x="241" y="358" fill="#a30d0d" font-weight="700">write: pside / App</text><text x="241" y="371" fill="#a30d0d" font-weight="700">Designer, as developer</text>
+    <line x1="420" y1="336" x2="420" y2="386" stroke="#333" marker-end="url(#m2)"/><text x="426" y="364" fill="#444">sign-on check</text>
+    <line x1="615" y1="336" x2="615" y2="386" stroke="#333" marker-end="url(#m2)"/><text x="621" y="364" fill="#444">guarded file I/O</text>
+  </svg>
+  <figcaption><b>Figure 2.</b> The complete system. One server per site serves many developers and several PeopleSoft databases ("environments") from one address.</figcaption>
+  </figure>
+  <div class="tcap"><b>Table 2.</b> The building blocks in one line each.</div>
+  <table>
+    <thead><tr><th>Block</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Browser client</td><td>Menus, toolbar, tabs and one editor per definition type (record grid, page designer, PeopleCode editor, App Engine designer, &hellip;). Code editing uses Monaco, the editor behind VS Code.</td></tr>
+      <tr><td>API gateway + guard</td><td>Receives every request, knows which database the user signed in to, and checks their PeopleSoft permissions before anything runs.</td></tr>
+      <tr><td>Catalog</td><td>Reads definitions from the PeopleTools tables through the SELECT-only account and shapes them for the editors.</td></tr>
+      <tr><td>Workspace</td><td>Keeps each developer's drafts and projects in PScode's own data folder, never in PeopleSoft.</td></tr>
+      <tr><td>Generators</td><td>Turn drafts into the exact project files App Designer's "Copy Project to File" would write.</td></tr>
+      <tr><td>Job engine</td><td>Runs pushes, restores, builds and imports one at a time, with a backup first and verification after.</td></tr>
+      <tr><td>App Designer pool</td><td>Keeps one hidden App Designer per active developer to compile and save PeopleCode.</td></tr>
+      <tr><td>Find In index + history</td><td>A disk index of all code for instant search; a store of every version of every program.</td></tr>
+      <tr><td>SQR / SQL</td><td>An SQR file editor with checks and compile; a SQL worksheet that understands PeopleSoft.</td></tr>
+      <tr><td>AI subsystem</td><td>An assistant that uses the same API as the developer and can only produce drafts.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ================================================================== 05 -->
+<div class="sec">
+  <div class="label">Identity and Permissions</div>
+  <h2>Inside the Server: Sign-in, Identity and Permissions</h2>
+  <div class="hr"></div>
+  <p>PScode has no user list of its own. Who you are and what you may do come from PeopleSoft itself.</p>
+  <figure>
+  <svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" font-size="11">
+    <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+    <g text-anchor="middle">
+      <rect x="10" y="20" width="120" height="56" rx="6" fill="#fff" stroke="#333"/><text x="70" y="42" font-weight="700">1 Sign-in page</text><text x="70" y="58">database + user ID</text><text x="70" y="70">+ password</text>
+      <rect x="160" y="20" width="130" height="56" rx="6" fill="#fff" stroke="#333"/><text x="225" y="42" font-weight="700">2 PIA sign-on</text><text x="225" y="58">PeopleSoft checks</text><text x="225" y="70">the password</text>
+      <rect x="320" y="20" width="130" height="56" rx="6" fill="#fff" stroke="#333"/><text x="385" y="42" font-weight="700">3 Access check</text><text x="385" y="58">roles &#8594; permission lists</text><text x="385" y="70">&#8594; App Designer access</text>
+      <rect x="480" y="20" width="110" height="56" rx="6" fill="#fdeaea" stroke="#a30d0d"/><text x="535" y="42" font-weight="700" fill="#7a0707">4 Session</text><text x="535" y="58">bound to one</text><text x="535" y="70">database</text>
+      <rect x="610" y="20" width="100" height="56" rx="6" fill="#fff" stroke="#333"/><text x="660" y="42" font-weight="700">5 Warm-up</text><text x="660" y="58">hidden App Designer</text><text x="660" y="70">starts (~14 s)</text>
+    </g>
+    <line x1="130" y1="48" x2="158" y2="48" stroke="#333" marker-end="url(#m3)"/>
+    <line x1="290" y1="48" x2="318" y2="48" stroke="#333" marker-end="url(#m3)"/>
+    <line x1="450" y1="48" x2="478" y2="48" stroke="#333" marker-end="url(#m3)"/>
+    <line x1="590" y1="48" x2="608" y2="48" stroke="#333" marker-end="url(#m3)"/>
+    <rect x="160" y="110" width="400" height="72" rx="8" fill="#fdeaea" stroke="#a30d0d"/>
+    <text x="360" y="132" text-anchor="middle" font-weight="700" fill="#7a0707">Password vault (memory only)</text>
+    <text x="360" y="150" text-anchor="middle">password kept AES-encrypted in server memory, never on disk;</text>
+    <text x="360" y="166" text-anchor="middle">used only to sign pside and App Designer in AS THE DEVELOPER; dropped at sign-out</text>
+    <line x1="225" y1="76" x2="260" y2="108" stroke="#a30d0d" stroke-dasharray="4 3" marker-end="url(#m3)"/>
+  </svg>
+  <figcaption><b>Figure 3.</b> Sign-in. PeopleSoft validates the password; PeopleSoft security decides what the user may open and change.</figcaption>
+  </figure>
+  <h3>How permissions are applied</h3>
+  <ul>
+    <li><b>Entry:</b> using PScode at all requires Application Designer access in that database. Without it, sign-in is refused.</li>
+    <li><b>Per definition type:</b> PeopleSoft's own definition security decides full, read-only or no access, so a read-only type opens read-only.</li>
+    <li><b>Special actions:</b> Copy to / from File needs Upgrade rights, and Build needs Data Administration rights. Security definitions, executing builds and restoring someone else's backup need the environment's administrator role.</li>
+    <li><b>Every request:</b> a function called <span class="mono">guard()</span> checks the action against these rights before it runs. A push is checked item by item.</li>
+  </ul>
+  <h3>Several databases from one address</h3>
+  <p>One PScode server can serve DEV, TEST and other databases. The sign-in page lists them. Each one gets:
+    <ul>
+      <li>its own connection and PIA address;</li>
+      <li>the matching PeopleTools client, chosen automatically from the database's tools release;</li>
+      <li>its own data folder and settings.</li>
+    </ul>
+  </p>
+</div>
+
+<!-- ================================================================== 06 -->
+<div class="sec">
+  <div class="label">Drafts and Projects</div>
+  <h2>Nothing Changes Until You Push</h2>
+  <div class="hr"></div>
+  <p>Every edit becomes a <b>draft</b>, whether a developer types it or the AI prepares it. A draft lives only in that developer's workspace, a file in PScode's data folder. It describes the definition in the shape of its PeopleSoft rows:
+    <ul>
+      <li>a record draft lists the record's settings and each field with its keys, edits and defaults;</li>
+      <li>a PeopleCode draft is the program text plus its address, the <b>program key</b>, for example <span class="mono">1:JOB|2:EMPLID|12:FieldChange</span>: record JOB, field EMPLID, event FieldChange.</li>
+    </ul>
+  </p>
+  <div class="grid2">
+    <div class="card"><h4>What drafts give you</h4><ul>
+      <li>Work for days without touching PeopleSoft</li>
+      <li>Compare with the database, line by line</li>
+      <li>Peer review before anything is saved</li>
+      <li>Conflict detection: if someone changed the definition in PeopleSoft after you started, the push stops</li></ul></div>
+    <div class="card"><h4>Projects, like App Designer</h4><ul>
+      <li>New / Open / Save Project, Development and Upgrade views</li>
+      <li>Insert definitions and related definitions (F7, Ctrl+F7)</li>
+      <li>Upgrade flags and properties</li>
+      <li>A push of the open project also saves it as a real PeopleSoft project</li></ul></div>
+  </div>
+  <div class="plain"><div class="t">In plain words</div><p>Drafts are like a word processor's unsaved document, except they survive sign-out, can be shown to a colleague, and are compared with the real thing before anything is replaced.</p></div>
+</div>
+
+<!-- ================================================================== 07 -->
+<div class="sec">
+  <div class="label">Write Engine I</div>
+  <h2>Generated Project Files, Byte-Identical with Oracle's</h2>
+  <div class="hr"></div>
+  <p>App Designer can export definitions to a file ("Copy Project to File") and import such a file into a database ("Copy Project from File"). PScode uses this standard migration route to write records, fields, pages, components, menus, Application Engine programs, integration and security definitions, and more:
+    <ol>
+      <li><b>PScode writes the file itself,</b> from the developer's drafts and the current database rows.</li>
+      <li><b>Oracle's command line imports it</b> (<span class="mono">pside -PJFF</span>), signed in as the developer.</li>
+      <li><b>Oracle's code writes the tables,</b> exactly as in any migration.</li>
+    </ol>
+  </p>
+  <h3>How the file format was learned, without reverse engineering</h3>
+  <p>Oracle does not publish the file format. PScode's generators were built by <b>comparison</b> (Figure 4):
+    <ol>
+      <li>Oracle exports a set of delivered definitions.</li>
+      <li>PScode generates the same definitions from the database rows.</li>
+      <li>The two files are compared byte by byte; every difference taught a rule.</li>
+    </ol>
+    A generator is accepted only when every instance in the sample is identical, and is then confirmed on exports that were never used during development.</p>
+  <figure>
+  <svg viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" font-size="11">
+    <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+    <rect x="10" y="60" width="130" height="50" rx="6" fill="#f4f4f4" stroke="#333"/><text x="75" y="81" text-anchor="middle" font-weight="700">PeopleSoft DB</text><text x="75" y="97" text-anchor="middle" fill="#444">delivered definitions</text>
+    <rect x="195" y="12" width="175" height="48" rx="6" fill="#fff" stroke="#a30d0d"/><text x="282" y="32" text-anchor="middle" font-weight="700" fill="#7a0707">Oracle's export</text><text x="282" y="48" text-anchor="middle" fill="#444">Copy Project to File</text>
+    <rect x="195" y="110" width="175" height="48" rx="6" fill="#fdeaea" stroke="#a30d0d"/><text x="282" y="130" text-anchor="middle" font-weight="700" fill="#7a0707">PScode generator</text><text x="282" y="146" text-anchor="middle" fill="#444">from the rows (read-only)</text>
+    <rect x="420" y="12" width="120" height="48" rx="6" fill="#fff" stroke="#333"/><text x="480" y="32" text-anchor="middle" font-weight="700">reference file</text><text x="480" y="48" text-anchor="middle" fill="#444">per definition</text>
+    <rect x="420" y="110" width="120" height="48" rx="6" fill="#fff" stroke="#333"/><text x="480" y="130" text-anchor="middle" font-weight="700">generated file</text><text x="480" y="146" text-anchor="middle" fill="#444">per definition</text>
+    <rect x="585" y="56" width="125" height="58" rx="6" fill="#eaf5ec" stroke="#1a6b2f" stroke-width="1.4"/><text x="647" y="78" text-anchor="middle" font-weight="700" fill="#1a6b2f">byte compare</text><text x="647" y="94" text-anchor="middle" fill="#444">identical?</text><text x="647" y="107" text-anchor="middle" fill="#444" font-size="9.5">(time stamps ignored)</text>
+    <line x1="140" y1="78" x2="193" y2="40" stroke="#333" marker-end="url(#m4)"/><line x1="140" y1="92" x2="193" y2="130" stroke="#333" marker-end="url(#m4)"/>
+    <line x1="370" y1="36" x2="418" y2="36" stroke="#333" marker-end="url(#m4)"/><line x1="370" y1="134" x2="418" y2="134" stroke="#333" marker-end="url(#m4)"/>
+    <line x1="540" y1="40" x2="583" y2="74" stroke="#333" marker-end="url(#m4)"/><line x1="540" y1="130" x2="583" y2="98" stroke="#333" marker-end="url(#m4)"/>
+  </svg>
+  <figcaption><b>Figure 4.</b> Black-box validation: Oracle's own export is the yardstick for every generator.</figcaption>
+  </figure>
+  <div class="tcap"><b>Table 3.</b> Generator results (reference database HR92U052, PeopleTools 8.61.11).</div>
+  <table>
+    <thead><tr><th>Definition type</th><th class="n">Identical / compared</th></tr></thead>
+    <tbody>
+      <tr><td>Records, fields, SQL, translate values</td><td class="n">5,932 / 5,933</td></tr>
+      <tr><td>Pages (classic) &middot; Fluid pages</td><td class="n">515 / 515 &middot; 171 / 171</td></tr>
+      <tr><td>Components &middot; Menus (every menu in the database)</td><td class="n">128 / 128 &middot; 613 / 613</td></tr>
+      <tr><td>Application Engine programs &middot; sections &middot; SQL</td><td class="n">280 &middot; 937 &middot; 3,014 (all identical)</td></tr>
+      <tr><td>Messages &middot; services &middot; service operations</td><td class="n">471 &middot; 500 &middot; 411 (all identical)</td></tr>
+      <tr><td>Component interfaces &middot; File layouts</td><td class="n">457 / 457 &middot; 532 / 533</td></tr>
+      <tr><td>Permission lists &middot; Roles</td><td class="n">165 / 165 &middot; 80 / 80</td></tr>
+      <tr><td>Images &middot; File references &middot; Tree structures</td><td class="n">118 &middot; 80 &middot; 20 (all identical)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ================================================================== 08 -->
+<div class="sec">
+  <div class="label">Write Engine II</div>
+  <h2>App Designer as the PeopleCode Compiler</h2>
+  <div class="hr"></div>
+  <p>PeopleCode is stored <b>compiled</b>: PeopleSoft keeps the source text, a compiled binary form, and a list of every definition the program references. Only Oracle's compiler should produce those. PScode therefore uses <b>App Designer itself</b>:
+    <ul>
+      <li>one copy per active developer, running hidden on the server;</li>
+      <li>each copy signed in with that developer's own user ID and password.</li>
+    </ul>
+  </p>
+  <figure>
+  <svg viewBox="0 0 720 268" xmlns="http://www.w3.org/2000/svg" font-size="10.8" style="width:78%">
+    <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+    <g font-weight="700" text-anchor="middle">
+      <rect x="8" y="6" width="124" height="30" rx="5" fill="#fdeaea" stroke="#a30d0d"/><text x="70" y="25" fill="#7a0707">PScode server</text>
+      <rect x="160" y="6" width="130" height="30" rx="5" fill="#fff" stroke="#333"/><text x="225" y="25">PowerShell agent</text>
+      <rect x="318" y="6" width="124" height="30" rx="5" fill="#fff" stroke="#a30d0d"/><text x="380" y="25">pside (import)</text>
+      <rect x="470" y="6" width="132" height="30" rx="5" fill="#fff" stroke="#a30d0d"/><text x="536" y="25">App Designer (hidden)</text>
+      <rect x="628" y="6" width="84" height="30" rx="5" fill="#f4f4f4" stroke="#333"/><text x="670" y="25">Database</text>
+    </g>
+    <g stroke="#ccc" stroke-dasharray="3 3"><line x1="70" y1="36" x2="70" y2="262"/><line x1="225" y1="36" x2="225" y2="262"/><line x1="380" y1="36" x2="380" y2="262"/><line x1="536" y1="36" x2="536" y2="262"/><line x1="670" y1="36" x2="670" y2="262"/></g>
+    <g stroke="#333">
+      <line x1="70" y1="58" x2="223" y2="58" marker-end="url(#m5)"/>
+      <line x1="225" y1="82" x2="378" y2="82" marker-end="url(#m5)"/>
+      <line x1="380" y1="100" x2="668" y2="100" marker-end="url(#m5)"/>
+      <line x1="225" y1="126" x2="534" y2="126" marker-end="url(#m5)"/>
+      <line x1="225" y1="152" x2="534" y2="152" marker-end="url(#m5)"/>
+      <line x1="225" y1="178" x2="534" y2="178" marker-end="url(#m5)"/>
+      <line x1="536" y1="198" x2="668" y2="198" marker-end="url(#m5)"/>
+      <line x1="225" y1="222" x2="534" y2="222" marker-end="url(#m5)"/>
+      <line x1="223" y1="248" x2="72" y2="248" marker-end="url(#m5)"/>
+    </g>
+    <g fill="#222">
+      <text x="76" y="53">1 save this program, as this developer</text>
+      <text x="231" y="77">2 import a project listing just that program</text>
+      <text x="386" y="95">project rows only (no definition copied)</text>
+      <text x="231" y="121">3 open the project, open the program from its tree</text>
+      <text x="231" y="147">4 check the window title; put the new text in the editor</text>
+      <text x="231" y="173">5 press File &gt; Save (a Win32 menu command)</text>
+      <text x="542" y="193">compile; store code + refs</text>
+      <text x="231" y="217">6 error box? read the message and the caret position</text>
+      <text x="78" y="243">7 result; PScode checks the stored version number went up</text>
+    </g>
+  </svg>
+  <figcaption><b>Figure 5.</b> Saving PeopleCode. PScode drives App Designer the way a person would: it opens the program, pastes the text and presses Save. Oracle's compiler does the rest.</figcaption>
+  </figure>
+  <h3>How the remote control works</h3>
+  <p>A small helper written in C# uses only standard Windows functions: finding windows, menus and tree lists, sending messages such as "menu command Save", and reading and writing the editor's text. Nothing is injected into App Designer and no internal function is called. A long-running PowerShell host owns the App Designer copies, and the Node server talks to it through a simple message stream.</p>
+  <div class="grid2">
+    <div class="card"><h4>Speed</h4><ul><li>Save of an open program: about 0.6 s</li><li>Another program: 4&ndash;6 s (import + open)</li><li>Started in the background at sign-in (~14 s)</li><li>Closed after 30 idle minutes or at sign-out</li></ul></div>
+    <div class="card"><h4>Traps solved</h4><ul><li>Error boxes contain a hidden default button: only visible buttons are pressed</li><li>An already open project is not reloaded: two scratch projects alternate</li><li><b>Saving empty text deletes a program:</b> empty saves are refused</li></ul></div>
+  </div>
+  <div class="plain"><div class="t">In plain words</div><p>Instead of building its own copy of Oracle's compiler, PScode borrows Oracle's: a hidden App Designer per developer, operated like a robot hand on the keyboard and mouse. That is why a program saved through PScode is identical to one saved by hand.</p></div>
+</div>
+
+<!-- ================================================================== 09 -->
+<div class="sec">
+  <div class="label">The Push Pipeline</div>
+  <h2>Backup, Write, Verify, Restore</h2>
+  <div class="hr"></div>
+  <p><b>Push</b> sends the drafts of the open project to PeopleSoft, as one job in a fixed order, because some definitions depend on others: fields before records, records before pages, pages before components, definitions before their PeopleCode.</p>
+  <figure>
+  <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" font-size="10.8">
+    <defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+    <g text-anchor="middle">
+      <rect x="6" y="20" width="96" height="46" rx="6" fill="#fff" stroke="#333"/><text x="54" y="39" font-weight="700">Edit</text><text x="54" y="55" fill="#444">person or AI</text>
+      <rect x="120" y="20" width="96" height="46" rx="6" fill="#fdeaea" stroke="#a30d0d"/><text x="168" y="39" font-weight="700" fill="#7a0707">Draft</text><text x="168" y="55" fill="#444">workspace</text>
+      <rect x="234" y="20" width="110" height="46" rx="6" fill="#fff" stroke="#333"/><text x="289" y="39" font-weight="700">Review</text><text x="289" y="55" fill="#444">compare / peer review</text>
+      <rect x="362" y="20" width="86" height="46" rx="6" fill="#a30d0d" stroke="#a30d0d"/><text x="405" y="39" font-weight="700" fill="#fff">PUSH</text><text x="405" y="55" fill="#fde">one job</text>
+    </g>
+    <line x1="102" y1="43" x2="118" y2="43" stroke="#333" marker-end="url(#m6)"/><line x1="216" y1="43" x2="232" y2="43" stroke="#333" marker-end="url(#m6)"/><line x1="344" y1="43" x2="360" y2="43" stroke="#333" marker-end="url(#m6)"/><line x1="448" y1="43" x2="468" y2="43" stroke="#333" marker-end="url(#m6)"/>
+    <rect x="470" y="6" width="244" height="246" rx="8" fill="#fafafa" stroke="#999" stroke-dasharray="4 3"/>
+    <text x="592" y="22" text-anchor="middle" font-weight="700">each stage: check &#8594; backup &#8594; write &#8594; verify</text>
+    <g text-anchor="middle">
+      <rect x="482" y="32" width="220" height="38" rx="5" fill="#fff" stroke="#a30d0d"/><text x="592" y="48" font-weight="700">1 Fields and records</text><text x="592" y="62" fill="#444">generated file &#8594; pside import</text>
+      <rect x="482" y="78" width="220" height="38" rx="5" fill="#fff" stroke="#a30d0d"/><text x="592" y="94" font-weight="700">2 Pages, components, menus, AE, &hellip;</text><text x="592" y="108" fill="#444">generated file &#8594; pside import</text>
+      <rect x="482" y="124" width="220" height="38" rx="5" fill="#fff" stroke="#a30d0d"/><text x="592" y="140" font-weight="700">3 PeopleCode</text><text x="592" y="154" fill="#444">hidden App Designer: compile + save</text>
+      <rect x="482" y="170" width="220" height="38" rx="5" fill="#fff" stroke="#a30d0d"/><text x="592" y="186" font-weight="700">4 The project itself</text><text x="592" y="200" fill="#444">saved as a PeopleSoft project</text>
+      <text x="592" y="232" fill="#444">then: audit log &middot; search index &middot; version history</text>
+    </g>
+    <line x1="592" y1="70" x2="592" y2="76" stroke="#333" marker-end="url(#m6)"/><line x1="592" y1="116" x2="592" y2="122" stroke="#333" marker-end="url(#m6)"/><line x1="592" y1="162" x2="592" y2="168" stroke="#333" marker-end="url(#m6)"/>
+    <rect x="120" y="120" width="320" height="86" rx="8" fill="#eaf5ec" stroke="#1a6b2f" stroke-width="1.4"/>
+    <text x="280" y="142" text-anchor="middle" font-weight="700" fill="#1a6b2f">Backup store and one-click Restore</text>
+    <text x="280" y="160" text-anchor="middle">before each stage: Oracle's own export of what will change;</text>
+    <text x="280" y="176" text-anchor="middle">Restore re-imports it, re-saves PeopleCode, deletes new items;</text>
+    <text x="280" y="192" text-anchor="middle">a multi-stage push is undone in one step, newest stage first</text>
+    <line x1="480" y1="150" x2="442" y2="160" stroke="#1a6b2f" stroke-dasharray="4 3" marker-end="url(#m6)"/>
+  </svg>
+  <figcaption><b>Figure 6.</b> The life of a change, from draft to PeopleSoft and, if needed, back again.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><b class="h">Conflict check.</b> Each draft remembers when the definition was last changed in PeopleSoft. If that changed in the meantime, the push stops rather than overwrite someone's work.</li>
+    <li><b class="h">Backup.</b> Oracle's own export of the definitions about to change is stored. New definitions are recorded as "delete on restore".</li>
+    <li><b class="h">Write.</b> The generated file is imported by <span class="mono">pside</span>, or the program is saved through App Designer, in the developer's name.</li>
+    <li><b class="h">Verify.</b> PScode reads the result back from the database and compares it with what it intended. For PeopleCode, it checks that the stored version number increased.</li>
+    <li><b class="h">Record.</b> The job is written to the audit log (who, what, when, which backup), the search index refreshes, and the version history stores the new texts.</li>
+  </ol>
+  <div class="callout"><div class="t">Why this matters</div><p>Any push can be undone with one click, and the restore is verified too: in tests, restored programs are byte-identical to the originals in compiled code, source text and reference list.</p></div>
+  <h3>Build: creating the tables</h3>
+  <p>New records need database tables. <b>Build</b> uses App Designer's own build settings, stored per developer. It runs <span class="mono">pside -PJB</span> to produce the SQL script to view and download. Executing the script directly is an administrator switch per database.</p>
+</div>
+
+<!-- ================================================================== 10 -->
+<div class="sec">
+  <div class="label">Find In</div>
+  <h2>Searching All Code in About a Second</h2>
+  <div class="hr"></div>
+  <p>App Designer's Find In asks the database to scan the source table with <span class="mono">LIKE</span>, which takes 10&ndash;30 seconds. PScode keeps its own copy of all code on disk, laid out for speed:
+    <ul>
+      <li>all PeopleCode (113,277 programs);</li>
+      <li>all SQL definitions, including App Engine SQL and view text;</li>
+      <li>all HTML.</li>
+    </ul>
+    That is about 185,000 texts and 250 million characters.</p>
+  <figure>
+  <svg viewBox="0 0 720 165" xmlns="http://www.w3.org/2000/svg" font-size="11">
+    <defs><marker id="m7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+    <rect x="10" y="20" width="130" height="56" rx="6" fill="#f4f4f4" stroke="#333"/><text x="75" y="42" text-anchor="middle" font-weight="700">PeopleSoft DB</text><text x="75" y="58" text-anchor="middle" fill="#444">code tables</text>
+    <text x="75" y="96" text-anchor="middle" fill="#1a6b2f" font-size="10">first build ~65 s;</text>
+    <text x="75" y="109" text-anchor="middle" fill="#1a6b2f" font-size="10">then only what changed</text>
+    <text x="75" y="122" text-anchor="middle" fill="#1a6b2f" font-size="10">(every 5 min + after pushes)</text>
+    <rect x="235" y="8" width="250" height="140" rx="8" fill="#fdeaea" stroke="#a30d0d"/>
+    <text x="360" y="28" text-anchor="middle" font-weight="700" fill="#7a0707">Index on disk (~600 MB)</text>
+    <rect x="250" y="40" width="220" height="26" rx="4" fill="#fff" stroke="#c98"/><text x="360" y="57" text-anchor="middle">text.bin &#8212; all code, end to end</text>
+    <rect x="250" y="72" width="220" height="26" rx="4" fill="#fff" stroke="#c98"/><text x="360" y="89" text-anchor="middle">lower.bin &#8212; lower case, same positions</text>
+    <rect x="250" y="104" width="220" height="26" rx="4" fill="#fff" stroke="#c98"/><text x="360" y="121" text-anchor="middle">meta.json &#8212; which program is where</text>
+    <rect x="530" y="20" width="180" height="56" rx="6" fill="#fff" stroke="#333"/><text x="620" y="42" text-anchor="middle" font-weight="700">Search</text><text x="620" y="58" text-anchor="middle" fill="#444">0.2&#8211;1.2 s; regex ~2&#8211;3 s</text>
+    <line x1="140" y1="48" x2="233" y2="48" stroke="#1a6b2f" stroke-width="1.8" marker-end="url(#m7)"/>
+    <line x1="485" y1="48" x2="528" y2="48" stroke="#333" marker-end="url(#m7)"/>
+    <rect x="530" y="92" width="180" height="56" rx="6" fill="#fff" stroke="#333"/><text x="620" y="114" text-anchor="middle" font-weight="700">Built on it</text><text x="620" y="130" text-anchor="middle" fill="#444">replace, history, classes,</text><text x="620" y="143" text-anchor="middle" fill="#444">dead code, AI scans</text>
+    <line x1="485" y1="118" x2="528" y2="118" stroke="#333" marker-end="url(#m7)"/>
+  </svg>
+  <figcaption><b>Figure 7.</b> The search index: built once, refreshed with only what changed, searched by streaming large chunks with a native byte search.</figcaption>
+  </figure>
+  <h3>What the index makes possible</h3>
+  <ul>
+    <li><b>Find &amp; Replace across programs:</b> preview every match, choose which to change. The result becomes drafts, with undo.</li>
+    <li><b>Version history and blame:</b> every changed text is stored once, compressed, including changes made in App Designer by other people, because the refresh notices them. Compare any two versions, see who changed each line, and restore an old version as a draft.</li>
+    <li><b>Class browser:</b> 12,016 Application Package classes, with their parents, children and callers.</li>
+    <li><b>Dead code finder</b> and the <b>AI's whole-system scans</b>: for example, every program that uses a table, counted in under a minute.</li>
+  </ul>
+</div>
+
+<!-- ================================================================== 11 -->
+<div class="sec">
+  <div class="label">Language Intelligence</div>
+  <h2>PeopleCode Checked While You Type</h2>
+  <div class="hr"></div>
+  <p>PScode includes its own PeopleCode <b>syntax checker</b>, a parser written from the language reference. It runs in the browser on every keystroke, in the AI tools, and on the server. Its quality bar is strict: <b>it must not complain about any program PeopleSoft delivers</b>, and it passes all 113,277 delivered programs of the reference database with zero false alarms.</p>
+  <div class="grid2">
+    <div class="card"><h4>Errors caught instantly</h4><ul>
+      <li>Syntax: missing <span class="mono">End-If</span>, missing <span class="mono">Then</span>, unclosed calls, &hellip;</li>
+      <li>Unknown <span class="mono">RECORD.FIELD</span> names (checked against the database and your drafts)</li>
+      <li>Invented statements, e.g. an inline <span class="mono">If(a, b, c)</span>, which PeopleCode has no such thing as</li>
+      <li>Wrong properties, e.g. <span class="mono">&amp;fld.OldValue</span> &#8594; "did you mean OriginalValue?"</li></ul></div>
+    <div class="card"><h4>Help while reading code</h4><ul>
+      <li>Go to definition (F12), find references, outline</li>
+      <li>Hover: field type and label, message text, translate values, SQL text</li>
+      <li>Rename (F2), extract function</li>
+      <li>Quality hints: unused variables, SQL inside loops, hard-coded table names</li></ul></div>
+  </div>
+  <h3>Learning the language from PeopleSoft's own code</h3>
+  <p>How does PScode know that a Field object has <span class="mono">OriginalValue</span> but no <span class="mono">OldValue</span>? It combines two sources:
+    <ul>
+      <li>the documented members of each class;</li>
+      <li>every member that delivered PeopleSoft code actually uses on variables of that type. Delivered code compiles, so every one of those is real.</li>
+    </ul>
+    This found 87 Field, 37 Rowset, 17 Array and 12 SQL members, including undocumented ones such as <span class="mono">Rowset.EffDt</span>.</p>
+  <h3>Understanding a component</h3>
+  <p><b>Event Flow:</b> for a page and a user action (open, change a field, add a row, save), PScode lists every PeopleCode program that runs, in the order PeopleSoft's component processor runs them. This was verified on 300 components. <b>Impact analysis</b> answers "what breaks if I change this field?" across tables, views, pages, PeopleCode, SQL, SQR, file layouts, integrations and component interfaces.</p>
+</div>
+
+<!-- ================================================================== 12 -->
+<div class="sec">
+  <div class="label">Beyond App Designer</div>
+  <h2>SQR Editor and SQL Worksheet</h2>
+  <div class="hr"></div>
+  <h3>SQR reports: files, handled with care</h3>
+  <p>SQR programs are plain files in the PeopleSoft home folders, not database rows, so PScode edits them directly, with safeguards:
+    <ul>
+      <li><b>One developer per file:</b> locks with heartbeats, released automatically when a browser disappears.</li>
+      <li><b>Never overwrite unseen changes:</b> a save is refused if the file changed on disk since it was opened; both versions are shown.</li>
+      <li><b>Safe save:</b> original encoding and line endings kept; old bytes backed up to a history; written via a temporary file, then read back.</li>
+      <li><b>Checks:</b> begin/end pairs, unknown procedures, missing include files, unknown tables. Zero false alarms on 2,312 delivered files, and 63 real problems found in them.</li>
+      <li><b>Compile without risk:</b> Oracle's SQR compiler runs on a copy in which every database-changing block is commented out. 299 of 300 delivered programs compile.</li>
+    </ul>
+  </p>
+  <h3>SQL Worksheet: a database tool that knows PeopleSoft</h3>
+  <ul>
+    <li><b>Your login only:</b> connects with the developer's own database login, kept in memory for the session only. The application's account is never used.</li>
+    <li><b>Read-only by default:</b> a single SELECT / WITH per run, inside a read-only transaction. Explain plans, export, and a schema browser that shows PeopleSoft field labels.</li>
+    <li><b>Meta-SQL:</b> PScode expands <span class="mono">%Table</span>, <span class="mono">%Bind</span>, <span class="mono">%EffDtCheck</span>, <span class="mono">%Join</span> and more, so App Engine SQL can be run and tested as written. 98% of the delivered statements tried are accepted by Oracle.</li>
+    <li><b>Optional data changes</b> (an administrator switch):
+      <ul>
+        <li>one application table at a time; never PeopleTools tables;</li>
+        <li>a restore script is saved <b>before</b> the statement runs;</li>
+        <li>nothing is committed until you commit, and every commit is audited.</li>
+      </ul></li>
+  </ul>
+</div>
+
+<!-- ================================================================== 13 -->
+<div class="sec">
+  <div class="label">The AI Assistant</div>
+  <h2>How It Thinks, and What It May Do</h2>
+  <div class="hr"></div>
+  <div class="callout"><div class="t">Design rule</div><p><i>The AI must not become a new way into PeopleSoft. It can do exactly what the developer can do through PScode's own API, under the developer's own permissions, and its only output is drafts. A person always decides what is pushed.</i></p></div>
+  <figure>
+  <svg viewBox="0 0 720 268" xmlns="http://www.w3.org/2000/svg" font-size="10.8">
+    <defs><marker id="m8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+    <rect x="8" y="16" width="120" height="52" rx="6" fill="#fff" stroke="#333"/><text x="68" y="37" text-anchor="middle" font-weight="700">Chat window</text><text x="68" y="53" text-anchor="middle" fill="#444">steps, plan, drafts</text>
+    <rect x="152" y="16" width="140" height="52" rx="6" fill="#fff" stroke="#333"/><text x="222" y="34" text-anchor="middle" font-weight="700">Gate</text><text x="222" y="49" text-anchor="middle" fill="#444">role, model, effort,</text><text x="222" y="61" text-anchor="middle" fill="#444">cost limit per answer</text>
+    <line x1="128" y1="42" x2="150" y2="42" stroke="#333" marker-end="url(#m8)" marker-start="url(#m8)"/>
+    <rect x="316" y="6" width="396" height="74" rx="8" fill="#fdeaea" stroke="#a30d0d" stroke-width="1.4"/>
+    <text x="514" y="26" text-anchor="middle" font-weight="700" fill="#7a0707">Agent loop: Claude model + Claude Agent SDK</text>
+    <text x="514" y="44" text-anchor="middle">rules of PScode + skills (31 playbooks, loaded when they match)</text>
+    <text x="514" y="61" text-anchor="middle">plan &#8594; look up &#8594; build drafts &#8594; check &#8594; answer</text>
+    <line x1="292" y1="42" x2="314" y2="42" stroke="#333" marker-end="url(#m8)" marker-start="url(#m8)"/>
+    <rect x="316" y="104" width="124" height="58" rx="6" fill="#fff" stroke="#333"/><text x="378" y="123" text-anchor="middle" font-weight="700">PScode tools</text><text x="378" y="138" text-anchor="middle" fill="#444">~30: read + draft</text><text x="378" y="151" text-anchor="middle" fill="#444">+ check_my_work</text>
+    <rect x="452" y="104" width="124" height="58" rx="6" fill="#fff" stroke="#333"/><text x="514" y="123" text-anchor="middle" font-weight="700">File tools</text><text x="514" y="138" text-anchor="middle" fill="#444">own scratch folder</text><text x="514" y="151" text-anchor="middle" fill="#444">only; no shell</text>
+    <rect x="588" y="104" width="124" height="58" rx="6" fill="#fff" stroke="#333"/><text x="650" y="123" text-anchor="middle" font-weight="700">Scripts</text><text x="650" y="138" text-anchor="middle" fill="#444">sandboxed Node,</text><text x="650" y="151" text-anchor="middle" fill="#444">read-only token</text>
+    <line x1="378" y1="80" x2="378" y2="102" stroke="#333" marker-end="url(#m8)"/><line x1="514" y1="80" x2="514" y2="102" stroke="#333" marker-end="url(#m8)"/><line x1="650" y1="80" x2="650" y2="102" stroke="#333" marker-end="url(#m8)"/>
+    <rect x="120" y="192" width="320" height="64" rx="7" fill="#fff" stroke="#a30d0d"/>
+    <text x="280" y="212" text-anchor="middle" font-weight="700" fill="#7a0707">PScode API, as the developer</text>
+    <text x="280" y="228" text-anchor="middle">PeopleSoft security, locks, SQL rules (guard)</text>
+    <text x="280" y="244" text-anchor="middle">checks: syntax, members, fields, events, quality</text>
+    <line x1="378" y1="162" x2="330" y2="190" stroke="#333" marker-end="url(#m8)"/>
+    <line x1="650" y1="162" x2="442" y2="220" stroke="#333" marker-end="url(#m8)"/>
+    <rect x="470" y="192" width="242" height="64" rx="7" fill="#eaf5ec" stroke="#1a6b2f"/>
+    <text x="591" y="214" text-anchor="middle" font-weight="700" fill="#1a6b2f">Drafts in the developer's workspace</text>
+    <text x="591" y="231" text-anchor="middle">reviewed and pushed by a person</text>
+    <text x="591" y="246" text-anchor="middle">(never written to PeopleSoft by the AI)</text>
+    <line x1="440" y1="224" x2="468" y2="224" stroke="#333" marker-end="url(#m8)"/>
+  </svg>
+  <figcaption><b>Figure 8.</b> The AI harness. Every capability passes through PScode's permission-checked API; the AI's only product is drafts.</figcaption>
+  </figure>
+  <h3>The parts</h3>
+  <ul>
+    <li><b>Tools</b> (about 30):
+      <ul>
+        <li><i>Read:</i> search definitions, open a definition, read a program, Find In, references, impact, event flow, message search, read-only SQL.</li>
+        <li><i>Draft:</i> start a project; write fields, records, SQL, pages (laid out from real delivered controls), components, menu registration, App Engine programs; write or precisely edit PeopleCode.</li>
+        <li><i>Check:</i> <span class="mono">check_my_work</span> runs the same checks a push would.</li>
+      </ul></li>
+    <li><b>Skills:</b> 31 written playbooks the AI loads when a task matches, for example build from a requirement, naming standards, setup tables, batch App Engine design, effective dating, meta-SQL, code review, impact analysis. A company can replace or add its own.</li>
+    <li><b>Engines:</b> PScode can run the AI loop itself, or embed the <b>Claude Agent SDK</b> (the engine behind Claude Code). With the SDK, the AI also gets a private scratch folder and can write small analysis scripts that run in a sandbox: workspace files only, no other programs, and a token that only reads and writes drafts.</li>
+    <li><b>Validation on every write:</b> a draft with a syntax error, an unknown field, a non-existent event or a wrong property is refused with the exact line and message, and the AI corrects itself.</li>
+    <li><b>Cost control:</b> a cost limit per answer, a choice of model and effort per question, and usage shown under every answer. A measurement found that 63% of each request was text the AI did not need; removing it cut the cost of an eight-ticket test by 61%.</li>
+    <li><b>Your own AI client:</b> the same tools are offered over MCP, so a developer can use Claude Code with a personal access token.</li>
+  </ul>
+</div>
+
+<!-- ================================================================== 14 -->
+<div class="sec">
+  <div class="label">End to End</div>
+  <h2>One Ticket, from Request to PeopleSoft</h2>
+  <div class="hr"></div>
+  <p><b>Example ticket:</b> <i>"Add an audit record for the user profile component (USERMAINT). Whenever a user profile is changed, capture an audit row. Create the record and fields if needed, and the PeopleCode."</i></p>
+  <figure>
+  <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" font-size="10.6" style="width:72%">
+    <defs><marker id="m9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>
+    <g font-weight="700" text-anchor="middle">
+      <rect x="6" y="6" width="106" height="30" rx="5" fill="#fff" stroke="#333"/><text x="59" y="25">Developer</text>
+      <rect x="130" y="6" width="110" height="30" rx="5" fill="#fdeaea" stroke="#a30d0d"/><text x="185" y="25" fill="#7a0707">AI assistant</text>
+      <rect x="258" y="6" width="120" height="30" rx="5" fill="#fff" stroke="#333"/><text x="318" y="25">PScode API</text>
+      <rect x="396" y="6" width="110" height="30" rx="5" fill="#eaf5ec" stroke="#1a6b2f"/><text x="451" y="25" fill="#1a6b2f">Drafts</text>
+      <rect x="524" y="6" width="96" height="30" rx="5" fill="#fff" stroke="#a30d0d"/><text x="572" y="25">pside / AD</text>
+      <rect x="638" y="6" width="76" height="30" rx="5" fill="#f4f4f4" stroke="#333"/><text x="676" y="25">Database</text>
+    </g>
+    <g stroke="#ccc" stroke-dasharray="3 3"><line x1="59" y1="36" x2="59" y2="294"/><line x1="185" y1="36" x2="185" y2="294"/><line x1="318" y1="36" x2="318" y2="294"/><line x1="451" y1="36" x2="451" y2="294"/><line x1="572" y1="36" x2="572" y2="294"/><line x1="676" y1="36" x2="676" y2="294"/></g>
+    <g stroke="#333">
+      <line x1="59" y1="54" x2="183" y2="54" marker-end="url(#m9)"/>
+      <line x1="185" y1="76" x2="316" y2="76" marker-end="url(#m9)"/>
+      <line x1="318" y1="90" x2="674" y2="90" stroke="#1a6b2f" marker-end="url(#m9)"/>
+      <line x1="185" y1="114" x2="316" y2="114" marker-end="url(#m9)"/>
+      <line x1="318" y1="128" x2="449" y2="128" marker-end="url(#m9)"/>
+      <line x1="185" y1="150" x2="316" y2="150" marker-end="url(#m9)"/>
+      <line x1="183" y1="172" x2="61" y2="172" marker-end="url(#m9)"/>
+      <line x1="59" y1="196" x2="449" y2="196" marker-end="url(#m9)"/>
+      <line x1="59" y1="222" x2="570" y2="222" marker-end="url(#m9)"/>
+      <line x1="572" y1="238" x2="674" y2="238" stroke="#a30d0d" marker-end="url(#m9)"/>
+      <line x1="674" y1="262" x2="61" y2="262" stroke="#1a6b2f" stroke-dasharray="5 3" marker-end="url(#m9)"/>
+    </g>
+    <g fill="#222">
+      <text x="64" y="49">1 the ticket, in plain English</text>
+      <text x="190" y="71">2 load skills; read USERMAINT, event flow</text>
+      <text x="324" y="85" fill="#1a6b2f">read-only lookups (as the developer)</text>
+      <text x="190" y="109">3 create project, fields, record, PeopleCode edit</text>
+      <text x="324" y="123">validated, then stored as drafts</text>
+      <text x="190" y="145">4 check_my_work</text>
+      <text x="64" y="167">5 answer: what was built, why, what is left</text>
+      <text x="64" y="191">6 review: Compare with DB, line by line</text>
+      <text x="64" y="217">7 PUSH: backup &#8594; import / compile &#8594; verify</text>
+      <text x="578" y="233" fill="#a30d0d">written as developer</text>
+      <text x="64" y="257" fill="#1a6b2f">8 check in App Designer: same code, "Last updated by" = developer</text>
+      <text x="64" y="285" fill="#444">9 Build creates the new table; test in PeopleSoft</text>
+    </g>
+  </svg>
+  <figcaption><b>Figure 9.</b> A ticket end to end. The AI investigates and prepares; the developer reviews and pushes; Oracle's tools write.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><b class="h">The request.</b> The developer types the ticket in the chat. PScode adds what is open on screen as context, and checks the AI is enabled, the model is allowed and the answer stays under the cost limit.</li>
+    <li><b class="h">Playbooks.</b> The AI loads the skills that match: <i>build from a requirement</i> (investigate first, build in dependency order, check, hand over) and <i>customization standards</i> (naming prefix, modification comments, reuse delivered fields).</li>
+    <li><b class="h">Investigation (read-only).</b> It opens the USERMAINT component and runs <b>Event Flow</b> for Save. This shows that audit code belongs in <span class="mono">SavePostChange</span>, after the database update, in the same transaction. It reads the existing program and the user profile record (PSOPRDEFN), and checks that the new names are free.</li>
+    <li><b class="h">Drafts.</b> It creates project <span class="mono">XX_USERMAINT_AUDIT</span>, then the audit fields, the audit record (keyed by user, time stamp and sequence), and an exact edit to the delivered SavePostChange program: only the new block is inserted. Every draft passes the syntax, field, event and property checks before it is stored. A mistake comes back with its line number and is fixed.</li>
+    <li><b class="h">Self-check and answer.</b> <span class="mono">check_my_work</span> runs on all drafts. The answer explains what was built, the design decisions (e.g. passwords never stored in the audit), what is not covered, and the next steps.</li>
+    <li><b class="h">Review.</b> The developer opens each draft and uses <b>Compare with DB</b>. Optionally a colleague reviews and approves.</li>
+    <li><b class="h">Push.</b> Fields and the record are imported by <span class="mono">pside</span> from a generated file; the PeopleCode is compiled and saved by the developer's hidden App Designer; the project is saved in PeopleSoft. Each stage is backed up and verified.</li>
+    <li><b class="h">Proof.</b> Opening the same project in a real App Designer shows the same code, with "Last updated by" naming the developer and the push time.</li>
+    <li><b class="h">Build and test.</b> Build creates the audit table. The developer tests in PeopleSoft. If anything is wrong, Restore puts everything back.</li>
+  </ol>
+</div>
+
+<!-- ================================================================== 15 -->
+<div class="sec">
+  <div class="label">Security and Safety</div>
+  <h2>The Security and Safety Model</h2>
+  <div class="hr"></div>
+  <div class="tcap"><b>Table 4.</b> Risks and the controls that address them.</div>
+  <table>
+    <thead><tr><th style="width:32%">Risk</th><th>Control in PScode</th></tr></thead>
+    <tbody>
+      <tr><td>Damage to PeopleTools tables</td><td>No write path exists: the database account is SELECT-only (checked in code); writes only through pside / App Designer; the SQL worksheet always refuses PeopleTools tables</td></tr>
+      <tr><td>Doing more than the user may</td><td>Every write signs in as the developer; every API call is checked against their PeopleSoft roles and definition security; an administrator role for sensitive actions</td></tr>
+      <tr><td>Exposed passwords</td><td>PeopleSoft and database passwords encrypted in server memory only, never on disk; AI tokens stored as hashes; the AI key never sent to browsers</td></tr>
+      <tr><td>A bad change reaches PeopleSoft</td><td>Drafts, review, conflict check, backup before every write, verification after, one-click restore, audit log, full version history</td></tr>
+      <tr><td>Two developers on one program</td><td>Edit locks for PeopleCode and SQR (others read-only), PeopleSoft change-control locks respected when enabled</td></tr>
+      <tr><td>AI overreach</td><td>Drafts only; tools act as the developer; no shell; a sandboxed scratch folder; script tokens limited to reads and drafts; cost limit per answer</td></tr>
+      <tr><td>Data mistakes in SQL</td><td>Read-only by default; optional changes one table at a time, a restore script saved first, explicit commit, audited</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><div class="t">Reverse engineering</div><p>Oracle's license forbids reverse engineering. PScode never disassembles, patches or injects into Oracle software. Everything it knows about formats comes from comparing what goes in with what comes out.</p></div>
+</div>
+
+<!-- ================================================================== 16 -->
+<div class="sec">
+  <div class="label">Proof</div>
+  <h2>How We Know It Works</h2>
+  <div class="hr"></div>
+  <p>Every feature is tested against a real PeopleSoft database (Oracle, PeopleTools 8.61.11, HCM 9.2). Tests that write use only scratch definitions and two programs set aside for testing. They always end by restoring and comparing byte-for-byte: compiled code, source text and reference list.</p>
+  <div class="tcap"><b>Table 5.</b> Read-only checks over the whole delivered system.</div>
+  <table>
+    <thead><tr><th>Check</th><th class="n">Result</th></tr></thead>
+    <tbody>
+      <tr><td>PeopleCode checker on all delivered programs</td><td class="n">113,277 / 113,277, no false alarm</td></tr>
+      <tr><td>Field reference check</td><td class="n">0 false alarms on 10,947 references</td></tr>
+      <tr><td>Records read &#8594; draft &#8594; generated, compared with database</td><td class="n">52,115 / 52,115</td></tr>
+      <tr><td>Fields read &#8594; draft &#8594; generated, compared with database</td><td class="n">89,821 / 89,821</td></tr>
+      <tr><td>Event flow: every program placed or explained</td><td class="n">300 / 300 components</td></tr>
+      <tr><td>SQR checker / SQR compile</td><td class="n">0 false alarms on 2,312 &middot; 299 / 300</td></tr>
+      <tr><td>Expanded meta-SQL accepted by Oracle</td><td class="n">98%</td></tr>
+    </tbody>
+  </table>
+  <div class="tcap"><b>Table 6.</b> AI benchmark (eight real tickets, Claude Sonnet 5.5, low effort).</div>
+  <table>
+    <thead><tr><th>Ticket</th><th class="n">Seconds</th><th class="n">Est. cost</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>Find where an error message comes from</td><td class="n">17</td><td class="n">$0.04</td><td>right message, program and conditions</td></tr>
+      <tr><td>Add a save validation to a component</td><td class="n">15</td><td class="n">$0.05</td><td>draft in the correct event</td></tr>
+      <tr><td>Trace how FTE is calculated</td><td class="n">19</td><td class="n">$0.12</td><td>full path to the formula, with lines</td></tr>
+      <tr><td>Plan a new flag on job rows</td><td class="n">43</td><td class="n">$0.15</td><td>extension-record plan with impact</td></tr>
+      <tr><td>Scan all code for a hard-coded table</td><td class="n">28</td><td class="n">$0.06</td><td>930 programs (reference 917)</td></tr>
+      <tr><td>Build a setup table end to end</td><td class="n">31</td><td class="n">$0.10</td><td>6 drafts, all checks pass</td></tr>
+      <tr><td>Code review</td><td class="n">37</td><td class="n">$0.25</td><td>line-level findings with fixes</td></tr>
+      <tr><td>Design a nightly batch program</td><td class="n">41</td><td class="n">$0.09</td><td>meta-SQL, restart and testing plan</td></tr>
+    </tbody>
+  </table>
+  <p class="small">A full developer-day test (37 checks) builds a field, record, page, component, menu, permission list, package, class and App Engine program, pushes them, and then restores everything to the starting state.</p>
+</div>
+
+<!-- ================================================================== 17 -->
+<div class="sec">
+  <div class="label">Head to Head</div>
+  <h2>PScode and Application Designer</h2>
+  <div class="hr"></div>
+  <div class="tcap"><b>Table 7.</b> Capability comparison (<span class="y">&#10003;</span> yes, <span class="p">~</span> partial, <span class="x">&#10007;</span> no).</div>
+  <table>
+    <thead><tr><th>Capability</th><th>App Designer</th><th>PScode</th></tr></thead>
+    <tbody>
+      <tr><td>Use from a browser, nothing to install; several databases at one address</td><td class="x">&#10007;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Changes written by Oracle's tools in the developer's name</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Drafts, peer review, conflict detection</td><td class="x">&#10007;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Backup before every change; one-click restore</td><td class="x">&#10007;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Version history, diff, "who changed this line"</td><td class="x">&#10007;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Search all code in about a second; regex; replace with preview</td><td class="x">&#10007;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Errors shown while typing (syntax, fields, properties)</td><td class="x">&#10007;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Order of events on a page; impact analysis incl. SQL / SQR</td><td class="p">~</td><td class="y">&#10003;</td></tr>
+      <tr><td>Class browser, dead code, customization register, diagrams, specs</td><td class="x">&#10007;</td><td class="y">&#10003;</td></tr>
+      <tr><td>SQR editor with checks, safe compile, locks</td><td class="x">&#10007;</td><td class="y">&#10003;</td></tr>
+      <tr><td>SQL worksheet with PeopleSoft meta-SQL</td><td class="x">&#10007;</td><td class="y">&#10003;</td></tr>
+      <tr><td>AI assistant (drafts only) and MCP for your own AI tools</td><td class="x">&#10007;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Open, edit and create all everyday definition types</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Copy Project to / from File, compare report, Build</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Copy a project straight to another database</td><td class="y">&#10003;</td><td class="x">&#10007; planned</td></tr>
+      <tr><td>Rename a definition with all references</td><td class="y">&#10003;</td><td class="x">&#10007; planned</td></tr>
+      <tr><td>PeopleCode debugger</td><td class="y">&#10003;</td><td class="x">&#10007; planned</td></tr>
+      <tr><td>Translations; tree / ActiveX page controls; portal registry editing</td><td class="y">&#10003;</td><td class="p">~ read-only</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ================================================================== 18 -->
+<div class="sec">
+  <div class="label">Specifications</div>
+  <h2>Technical Specifications</h2>
+  <div class="hr"></div>
+  <div class="tcap"><b>Table 8.</b> Software and platform.</div>
+  <table class="kv">
+    <tbody>
+      <tr><td>Server</td><td>Node.js 20.19+ / 22.12+, Express 5, TypeScript (run with tsx); ~74,000 lines of code, 218 API routes</td></tr>
+      <tr><td>Browser client</td><td>React 19, Vite, Monaco editor (bundled; no internet needed); Edge, Chrome, Firefox</td></tr>
+      <tr><td>Databases</td><td>Oracle (verified; thin driver, no Oracle client needed for reads); SQL Server (implemented, not yet verified)</td></tr>
+      <tr><td>PeopleTools</td><td>8.61.11 verified; one client install per tools release served, chosen automatically</td></tr>
+      <tr><td>Oracle tools used</td><td>pside.exe (import, export, build, delete), App Designer (PeopleCode), psae.exe (App Engine run, optional), sqrw.exe (SQR, optional)</td></tr>
+      <tr><td>App Designer agent</td><td>Windows PowerShell 5.1 + a C# helper (standard Win32 messages)</td></tr>
+      <tr><td>AI</td><td>Anthropic Claude via the Messages API or the Claude Agent SDK; MCP server for external AI clients</td></tr>
+      <tr><td>Operating system</td><td>Windows Server 2016+ or Windows 10/11, 64-bit, with a signed-in desktop session (App Designer needs one)</td></tr>
+      <tr><td>Memory / disk</td><td>Node 300&ndash;600 MB + ~75 MB per App Designer copy (max 10 by default); ~1 GB per database for the search index</td></tr>
+      <tr><td>Accounts</td><td>A SELECT-only database account for PScode; developers sign in with their PeopleSoft IDs; optional personal database logins for SQL</td></tr>
+    </tbody>
+  </table>
+  <div class="tcap"><b>Table 9.</b> Typical timings on the reference system.</div>
+  <table>
+    <thead><tr><th>Operation</th><th class="n">Time</th></tr></thead>
+    <tbody>
+      <tr><td>Save PeopleCode (program already open)</td><td class="n">~0.6 s</td></tr>
+      <tr><td>Save PeopleCode (another program)</td><td class="n">4&ndash;6 s</td></tr>
+      <tr><td>Push fields and records (generate, import, verify)</td><td class="n">~5 s</td></tr>
+      <tr><td>Search all code (literal / regular expression)</td><td class="n">0.2&ndash;1.2 s / 2&ndash;3 s</td></tr>
+      <tr><td>Build the search index for the first time</td><td class="n">~65 s</td></tr>
+      <tr><td>Impact analysis of a widely used field</td><td class="n">2.5&ndash;7 s</td></tr>
+      <tr><td>AI ticket (Sonnet 5.5, low effort)</td><td class="n">15&ndash;45 s, $0.04&ndash;0.25</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ================================================================== 19 -->
+<div class="sec">
+  <div class="label">Limitations and Roadmap</div>
+  <h2>Where PScode Stands, and Where It Is Going</h2>
+  <div class="hr"></div>
+  <h3>Known limitations</h3>
+  <ul>
+    <li><b>Desktop session:</b> App Designer automation needs a signed-in Windows desktop session on the server; running as a Windows service is not supported yet.</li>
+    <li><b>Verified scope:</b> verified on one environment (Oracle, PeopleTools 8.61.11). Other tools releases and SQL Server still need verification.</li>
+    <li><b>Developer identity:</b> writes were verified with one PeopleSoft user; a separate developer account is expected to behave the same.</li>
+    <li><b>Read-only by design:</b> definitions with translations, tree / ActiveX page controls and the portal registry stay read-only, because Oracle's file import drops or refuses them.</li>
+    <li><b>Business logic:</b> the checks prove syntax, names, events and quality rules, not business correctness. Human review and testing remain essential, especially for AI drafts.</li>
+    <li><b>Database health:</b> PScode depends on a healthy database. An Oracle memory exhaustion (ORA-04031) once stopped App Designer and pside until the database was restarted.</li>
+  </ul>
+  <h3>Roadmap</h3>
+  <div class="grid2">
+    <div class="card"><h4>App Designer parity</h4><ul><li>Rename with reference update</li><li>Copy project to another database, with a migration review</li><li>Validate / compile whole projects</li><li>PeopleCode debugger</li><li>Translations; portal registry editing</li></ul></div>
+    <div class="card"><h4>Platform</h4><ul><li>Policies for delivered objects and name prefixes</li><li>More tools releases; SQL Server; directory sign-on</li><li>Running without a desktop session</li><li>PScode's own compiler as a faster save path, behind a byte-identical safety check</li></ul></div>
+    <div class="card"><h4>AI</h4><ul><li>Event Mapping in the event flow</li><li>Richer page layouts (group boxes, tabs, Fluid)</li><li>A larger test suite per release</li><li>More module-specific skills</li></ul></div>
+    <div class="card"><h4>SQR and history</h4><ul><li>Compare custom SQR with delivered versions after updates</li><li>Database-aware SQL inside SQR</li><li>Record and page versions in the history</li><li>Promote SQR files between environments</li></ul></div>
+  </div>
+</div>
+
+<!-- ================================================================== 20 -->
+<div class="sec">
+  <div class="label">Glossary</div>
+  <h2>Terms Used in This Paper</h2>
+  <div class="hr"></div>
+  <table class="kv">
+    <tbody>
+      <tr><td>Application Designer</td><td>Oracle's Windows program for building PeopleSoft definitions (pside.exe)</td></tr>
+      <tr><td>pside command line</td><td>The same program run without windows: <span class="mono">-PJFF</span> import a project file, <span class="mono">-PJTF</span> export, <span class="mono">-PJB</span> build</td></tr>
+      <tr><td>Definition</td><td>A PeopleSoft object: record, field, page, component, menu, PeopleCode program, App Engine program, &hellip;</td></tr>
+      <tr><td>PeopleTools tables</td><td>The internal tables where PeopleSoft stores definitions (e.g. PSRECDEFN, PSPCMPROG)</td></tr>
+      <tr><td>PeopleCode</td><td>PeopleSoft's programming language; programs are attached to events such as FieldChange or SavePostChange</td></tr>
+      <tr><td>Component / Event Flow</td><td>A group of pages users work in / the order in which its PeopleCode runs for a user action</td></tr>
+      <tr><td>Project</td><td>A named list of definitions, used to move changes between databases</td></tr>
+      <tr><td>Draft</td><td>A PScode change that exists only in the developer's workspace until pushed</td></tr>
+      <tr><td>Push</td><td>Sending drafts to PeopleSoft through Oracle's tools, with backup and verification</td></tr>
+      <tr><td>Build</td><td>Creating or altering database tables, views and indexes from record definitions</td></tr>
+      <tr><td>Meta-SQL</td><td>PeopleSoft SQL shortcuts such as %Table, %Bind and %EffDtCheck</td></tr>
+      <tr><td>SQR</td><td>A reporting language used for PeopleSoft batch reports; programs are files</td></tr>
+      <tr><td>LASTUPDOPRID</td><td>The user ID PeopleSoft stamps on a definition when it is saved</td></tr>
+      <tr><td>MCP</td><td>Model Context Protocol: a standard way for AI tools to call another system's functions</td></tr>
+      <tr><td>Skill</td><td>A written playbook the AI loads when a task matches it</td></tr>
+      <tr><td>Claude Agent SDK</td><td>Anthropic's toolkit for building AI agents; the engine behind Claude Code</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:6mm">PeopleSoft, PeopleTools and Oracle are trademarks of Oracle Corporation. Claude is a trademark of Anthropic. PScode is an independent product and is not affiliated with Oracle.</p>
+</div>
+
+</div><!-- body-part -->
+</body>
+</html>

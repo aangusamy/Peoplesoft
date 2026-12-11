@@ -1,0 +1,10 @@
+import { chromium } from "../video-studio/node_modules/playwright-core/index.mjs";
+const [out] = process.argv.slice(2);
+const b = await chromium.launch({ channel: "msedge" });
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
+await p.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+await p.waitForTimeout(1500);
+const h = await p.evaluate(() => document.querySelector("section").getBoundingClientRect().bottom);
+await p.screenshot({ path: out, fullPage: true, clip: { x: 0, y: 0, width: 390, height: Math.ceil(h) } });
+console.log("hero height", h, "scrollWidth", await p.evaluate(() => document.documentElement.scrollWidth));
+await b.close();
